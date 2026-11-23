@@ -317,6 +317,22 @@ main{padding:14px 14px 110px}
 body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
 .lvc.sc{background:linear-gradient(90deg,rgba(255,196,0,.2),transparent);border-left:3px solid #ffc400;padding:6px 8px;border-radius:6px}
 .scAmt{color:#ffc400;font-weight:800;margin-right:6px}
+.lvc.me{background:rgba(95,227,154,.12);border-left:3px solid #5fe39a;padding:6px 8px;border-radius:6px}
+.lvc.me b{color:#5fe39a}
+.lvc.gift{background:linear-gradient(90deg,rgba(255,45,85,.2),transparent);border-left:3px solid #ff2d55;padding:6px 8px;border-radius:6px}
+.lvc.mem{background:linear-gradient(90deg,rgba(80,170,255,.22),transparent);border-left:3px solid #50aaff;padding:6px 8px;border-radius:6px}
+.lvc.brand{background:linear-gradient(90deg,rgba(180,120,255,.22),transparent);border-left:3px solid #b478ff;padding:6px 8px;border-radius:6px}
+.lvc .rtag{font-size:10px;color:#5fe39a;font-weight:800;margin-left:6px}
+#liveScBox{padding:0 14px}
+#liveScBox:empty{display:none}
+.scq{margin-top:8px;border:1px solid rgba(255,196,0,.35);background:linear-gradient(90deg,rgba(255,196,0,.14),rgba(255,196,0,.03));border-radius:12px;padding:8px 10px}
+.scq .h{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#ffc400;margin-bottom:5px}
+.scq .r{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px}
+.scq .r+.r{border-top:1px solid rgba(255,255,255,.07)}
+.scq .r .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scq .r .tx b{color:#ff8ba3;margin-right:5px}
+.scq .r .tx i{font-style:normal;color:#ffc400;font-weight:800;margin-right:5px}
+.scq .r button{flex:none;border:0;border-radius:8px;background:#ffc400;color:#2a1c00;font-weight:800;font-size:11.5px;padding:6px 11px}
 .lpoll{margin:8px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .lpq{font-weight:800;font-size:13px;margin-bottom:6px}
 .lpo{position:relative;border-radius:8px;overflow:hidden;background:#1a1a22;margin:5px 0;padding:7px 9px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
@@ -831,7 +847,7 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
       <div class="mut" style="font-size:12px;flex:1">Tap to add live thumbnail.<br><span class="dim">Full thumbnail will be shown during the live.</span></div>
     </div>
     <div class="optgrid" id="liveCatGrid" style="max-height:36vh;overflow-y:auto"></div>
-    <div id="ctLiveSetupInfo" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mut)">💬 Live comments auto-show during the stream • ⏱️ 1 real sec = 1 live minute • 📊 Poll &amp; super chats • 🚀 Viral lives</div>
+    <div id="ctLiveSetupInfo" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mut)">💬 Live comments auto-show during the stream • ⏱️ 1 real sec = 30 live sec • 📊 Poll • 💰 Super chats, gifts &amp; members pay your wallet • 🚀 Viral lives</div>
     <div style="height:16px"></div>
     <button class="btn btn-red btn-block" data-act="ls-start" disabled id="lsStart">🔴 START LIVE</button>
   </div>
@@ -853,6 +869,7 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
   <div id="liveInfoRow" style="padding:0 14px 8px;text-align:center;font-size:11.5px;color:var(--mut)"></div>
   <div class="lv-view" style="position:relative;overflow:hidden"><div class="wave"></div><div class="em" id="liveEmoji">🎮</div><img id="liveThumbImg" class="hidden" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050505" alt="Live thumbnail"></div>
   <div id="livePollBox"></div>
+  <div id="liveScBox"></div>
   <div style="padding:10px 16px 0;font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:var(--mut)">LIVE CHAT <span id="liveTimer" style="float:right;color:#ff6d8c;letter-spacing:1px">00:00</span></div>
   <div class="lv-chat" id="liveChat"></div>
   <div class="lv-foot"><button class="btn" style="flex:1;background:#1d1d27;color:#fff;font-weight:800" data-act="live-poll">📊 POLL</button><button class="btn" style="flex:2;background:#fff;color:#c40028;font-weight:800" data-act="live-end">⏹ END LIVE</button></div>
@@ -2711,7 +2728,7 @@ function openLiveSetup(){
   $("liveCatGrid").innerHTML=html;
   $("liveSetup").classList.remove("hidden");
 }
-var LIVE_X=60; /* 1 real second = 1 live minute */
+var LIVE_X=30; /* 1 real second = 30 live seconds (2 real sec = 1 live minute) */
 var LIVE_GENERIC_CHAT=["Hello bhai kaise ho? 👋","Live mein maza aa gaya 🔥","First time live dekh raha hun, mast hai","Shoutout dena bhai ❤️","Like kar diya, subscribe bhi 🔔","Sound clear hai bhai 👌","Pakistan se hun, support kar raha hun 🇵🇰","Bhai next kya karoge live mein?","Chat mein koi hai? 😄","Zabardast stream bhai 💯","Ye live miss mat karna dosto 🔥","Bhai reply do na 🙏","Quality kamal hai 😍","Aaj ki live best hai","Love from India ❤️","Bhai mera naam bolo please 😁","Kitni der live rahoge aaj?","Notification se aaya hun, awesome 🔔","Ek number bhai! 👏","Stream lag nahi kar rahi, perfect 👍"];
 var LIVE_GTA6_CHAT=["GTA VI live aa gayi finally 🔥🔥","Vice City live dekh ke rongte khade ho gaye","Rockstar ne kamal kar diya 👑","Bhai ye gameplay real lag raha hai 😱","Lucia ki entry dekhi? 😍","Map kitna bara hai bhai?","PS5 pe 60fps hai kya?","Graphics se dimagh hil gaya 🤯","Live stream trending ho gayi hai 🚀","GTA 6 live sab se pehle yahin dekhi ❤️","Bhai heist missions dikhao","Jason ki car chase 🔥","Day 1 purchase confirm hai","PC version kab aayega? 🙏","Online mode ka wait hai bas","Chat full hai, mast hype 🚀"];
 var LIVE_SC_TEXT=["Keep it up bhai! ❤️","Support from Pakistan 🇵🇰","Aap best ho 🔥","Shoutout please 🙏","Love your streams 😍","Chai pani ke liye ☕"];
@@ -2741,7 +2758,7 @@ function startLive(){
     title:title, cat:liveSel.cat, sub:liveSel.sub, startedAt:Date.now(), sec:0,
     device:window.__ctSelectedLiveDevice||"mobile", software:(($('ctLiveSoftwareSelect')||{}).value)||"CreatorTube Live",
     viewers:0, peak:0, totalViewers:0, likes:0, comments:0, subs:0, chat:[], thumbnail:liveThumb||"",
-    poll:null, polls:[], earnings:0, subCarry:0
+    poll:null, polls:[], earnings:0, subCarry:0, inc:{sc:0,gift:0,member:0,ads:0,brand:0}, scq:[], thanks:[], adCarry:0
   };
   L.tier=rollLiveTier(L);
   L.viewers=Math.max(10,Math.round(S*(isGtaLive(L)?0.01:0.002)));
@@ -2765,7 +2782,7 @@ function openLiveScreen(){
   if(limg){ if(L.thumbnail){ limg.src=L.thumbnail; limg.classList.remove("hidden"); $("liveEmoji").classList.add("hidden"); } else { limg.removeAttribute("src"); limg.classList.add("hidden"); $("liveEmoji").classList.remove("hidden"); } }
   document.body.classList.add("inLive");
   $("liveChat").innerHTML="";
-  renderLiveScreenChat(); renderLivePoll(); syncLiveUI();
+  renderLiveScreenChat(); renderLivePoll(); renderLiveSc(true); syncLiveUI();
   $("liveScreen").classList.add("on");
 }
 /* NOTE: this used to be called renderLiveChat, but the Social Center defines a function with the same name later in the file.
@@ -2775,7 +2792,7 @@ function renderLiveScreenChat(){
   var el=$("liveChat"), html="";
   for(var i=0;i<L.chat.length;i++){
     var m=L.chat[i];
-    html+='<div class="lvc'+(m.sc?' sc':'')+'"><b>'+esc(m.u)+'</b>'+(m.sc?'<span class="scAmt">$'+m.sc+'</span>':'')+esc(m.t)+'</div>';
+    html+='<div class="lvc'+(m.sc?' sc':'')+(m.me?' me':'')+(m.gift?' gift':'')+(m.mem?' mem':'')+(m.brand?' brand':'')+'"><b>'+esc(m.u)+'</b>'+(m.sc?'<span class="scAmt">$'+m.sc+'</span>':'')+esc(m.t)+(m.sc&&m.replied?'<span class="rtag">✓ replied</span>':'')+'</div>';
   }
   el.innerHTML=html;
   el.scrollTop=el.scrollHeight;
@@ -2788,9 +2805,119 @@ function syncLiveUI(){
   $("liveSubs").textContent="+"+fmt(L.subs);
   $("liveTimer").textContent=fmtClock(L.sec*LIVE_X);
   var info=$("liveInfoRow");
-  if(info) info.innerHTML='<span style="color:#ff6d8c;font-weight:800">'+liveTierLabel(L.tier)+'</span> • 👁 <b style="color:#fff">'+fmt(L.viewers)+'</b> watching now • 🔝 Peak <b style="color:#fff">'+fmt(L.peak)+'</b>'+(L.earnings?' • 💰 $'+fmt(L.earnings):'');
+  if(info) info.innerHTML='<span style="color:#ff6d8c;font-weight:800">'+liveTierLabel(L.tier)+'</span> • 👁 <b style="color:#fff">'+fmt(L.viewers)+'</b> watching now • 🔝 Peak <b style="color:#fff">'+fmt(L.peak)+'</b>'+(L.earnings?' • 💰 $'+L.earnings.toFixed(2):'');
+  renderLiveSc(false);
   if(curPage==="home") renderLiveCard();
 }
+/* ---------- live earnings (super chats, gifts, members, ads, brand deals) -> Creator Wallet ---------- */
+var LIVE_GIFT_NAMES=["Rose 🌹","Heart ❤️","Rocket 🚀","Crown 👑","Diamond 💎","Fire 🔥"];
+var LIVE_THANKS=["Thanks for the reply bhai ❤️","Shukriya! Best streamer 🔥","Reply mil gaya, maza aa gaya 😍","Love you bhai 🙏","Legend! 👑"];
+var LIVE_BRAND_TXT=["wants a shoutout on your live","sponsored this live stream","paid for an ad slot in your live"];
+function liveWalletAdd(amt,kind){
+  amt=Math.round(amt*100)/100; if(!(amt>0)) return;
+  if(!GS.ctExtra||typeof GS.ctExtra!=="object") GS.ctExtra={};
+  var x=GS.ctExtra;
+  x.walletUSD=Math.round((Number(x.walletUSD||0)+amt)*100)/100;
+  if(!x.earnings||typeof x.earnings!=="object") x.earnings={donations:0,gifts:0,memberships:0};
+  var key=kind==="sc"?"donations":kind==="gift"?"gifts":kind==="member"?"memberships":null;
+  if(key) x.earnings[key]=Math.round((Number(x.earnings[key]||0)+amt)*100)/100;
+  if(GS.monetized){ GS.earnings+=amt; bump("e",amt); }
+}
+function liveIncome(L,kind,amt){
+  L.inc=L.inc||{sc:0,gift:0,member:0,ads:0,brand:0};
+  L.inc[kind]=(L.inc[kind]||0)+amt;
+  L.earnings=Math.round(((L.earnings||0)+amt)*100)/100;
+  liveWalletAdd(amt,kind);
+}
+function liveEarnTick(L){
+  var v=L.viewers, tier=L.tier||"NORMAL";
+  /* 1) ad revenue: small steady money while people watch */
+  L.adCarry=(L.adCarry||0)+v*0.00015;
+  if(L.adCarry>=0.01){ var a=Math.floor(L.adCarry*100)/100; L.adCarry-=a; liveIncome(L,"ads",a); }
+  /* 2) super chats (you can reply to these) */
+  if(Math.random()<Math.min(0.3,0.05+v/60000)){
+    var amts=tier==="VIRAL"?[10,20,50,100,200]:tier==="TRENDING"?[5,10,20,50,100]:tier==="GOOD"?[2,5,10,20,50]:[1,2,5,5,10,20];
+    var amt=pick(amts), u=liveUser(L), id=uid(), txt=pick(LIVE_SC_TEXT);
+    liveIncome(L,"sc",amt);
+    L.chat.push({u:u,t:txt,sc:amt,id:id});
+    L.scq=L.scq||[]; L.scq.push({id:id,u:u,t:txt,amt:amt,replied:false});
+    if(L.scq.length>20) L.scq.splice(0,L.scq.length-20);
+    if(amt>=50) notify("💰","Super Chat $"+amt+" from "+u+"!",true);
+  }
+  /* 3) live gifts */
+  if(Math.random()<Math.min(0.2,0.03+v/90000)){
+    var g=pick([1,2,3,5,5,10,20]), gu=liveUser(L);
+    liveIncome(L,"gift",g);
+    L.chat.push({u:gu,t:"sent "+pick(LIVE_GIFT_NAMES)+" • +$"+g,gift:true});
+  }
+  /* 4) new channel members */
+  if(Math.random()<Math.min(0.06,0.008+v/300000)){
+    liveIncome(L,"member",4.99);
+    L.chat.push({u:liveUser(L),t:"🏅 became a channel member • +$4.99",mem:true});
+  }
+  /* 5) rare brand deal during the live */
+  if(Math.random()<0.002){
+    var br=pick(SPONSORS), ba=Math.round(25+Math.min(Math.max(1000,GS.subs),1000000)*rand(0.0002,0.0008));
+    liveIncome(L,"brand",ba);
+    L.chat.push({u:br,t:pick(LIVE_BRAND_TXT)+" • +$"+ba,brand:true});
+    notify("🤝",br+" paid $"+ba+" during your live!",true);
+  }
+}
+function liveThanksTick(L){
+  if(!L.thanks||!L.thanks.length) return;
+  var rest=[];
+  for(var i=0;i<L.thanks.length;i++){
+    var th=L.thanks[i];
+    if(L.sec>=th.at) L.chat.push({u:th.u,t:th.t}); else rest.push(th);
+  }
+  L.thanks=rest;
+}
+var scBoxSig="";
+function renderLiveSc(force){
+  var box=$("liveScBox"); if(!box) return;
+  var L=GS.live, q=(L&&L.scq||[]).filter(function(x){return !x.replied;});
+  var sig=q.map(function(x){return x.id;}).join(",");
+  if(!force&&sig===scBoxSig) return;
+  scBoxSig=sig;
+  if(!q.length){ box.innerHTML=""; return; }
+  var show=q.slice(-3).reverse(), h='<div class="scq"><div class="h">💰 SUPER CHATS — REPLY ('+q.length+')</div>';
+  for(var i=0;i<show.length;i++){
+    var m=show[i];
+    h+='<div class="r"><div class="tx"><i>$'+m.amt+'</i><b>'+esc(m.u)+'</b>'+esc(m.t)+'</div><button type="button" data-act="live-sc-reply" data-id="'+m.id+'">↩ Reply</button></div>';
+  }
+  box.innerHTML=h+'</div>';
+}
+function liveScReply(id){
+  var L=GS.live; if(!L) return;
+  var q=null, list=L.scq||[];
+  for(var i=0;i<list.length;i++) if(list[i].id===id){ q=list[i]; break; }
+  if(!q||q.replied) return;
+  var ov=document.createElement("div");
+  ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px";
+  var chip="padding:7px 10px;border-radius:99px;border:1px solid #383844;background:#1d1d27;color:#fff;font-size:12px;margin:3px 4px 0 0";
+  ov.innerHTML='<div style="background:#14141c;color:#fff;border:1px solid #383844;border-radius:16px;padding:18px;width:100%;max-width:380px">'
+    +'<div style="font-weight:800;font-size:16px;margin-bottom:8px">↩ Super Chat Reply</div>'
+    +'<div style="border-left:3px solid #ffc400;background:rgba(255,196,0,.1);padding:7px 9px;border-radius:6px;font-size:13px;margin-bottom:10px"><b style="color:#ffc400">$'+q.amt+'</b> <b style="color:#ff8ba3">'+esc(q.u)+'</b><br>'+esc(q.t)+'</div>'
+    +'<input id="scrTxt" maxlength="120" placeholder="Reply likho..." style="width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #383844;background:#0d0d13;color:#fff;font-size:14px">'
+    +'<div id="scrChips"><button type="button" class="scrc" style="'+chip+'">Thanks bhai ❤️</button><button type="button" class="scrc" style="'+chip+'">Shukriya! 🙏</button><button type="button" class="scrc" style="'+chip+'">Love you all 🔥</button></div>'
+    +'<button id="scrGo" type="button" style="width:100%;margin-top:12px;padding:12px;border-radius:10px;border:0;background:#ff2d55;color:#fff;font-weight:800">SEND REPLY</button>'
+    +'<button id="scrX" type="button" style="width:100%;margin-top:6px;padding:11px;border-radius:10px;border:0;background:#2a2a36;color:#fff">Cancel</button></div>';
+  document.body.appendChild(ov);
+  var inp=ov.querySelector("#scrTxt"), chips=ov.querySelectorAll(".scrc");
+  for(var c=0;c<chips.length;c++) chips[c].addEventListener("click",function(){ inp.value=this.textContent; inp.focus(); });
+  ov.querySelector("#scrX").addEventListener("click",function(){ ov.remove(); });
+  ov.querySelector("#scrGo").addEventListener("click",function(){
+    var t=inp.value.trim(); if(!t){ toast("Reply likho"); return; }
+    var cur=GS.live; if(!cur){ ov.remove(); return; }
+    q.replied=true;
+    for(var k=0;k<cur.chat.length;k++) if(cur.chat[k].id===q.id) cur.chat[k].replied=true;
+    cur.chat.push({u:(GS.channel&&GS.channel.name)||"You",t:"@"+q.u+" "+t,me:true});
+    cur.thanks=cur.thanks||[]; cur.thanks.push({at:cur.sec+2,u:q.u,t:pick(LIVE_THANKS)});
+    ov.remove(); renderLiveScreenChat(); renderLiveSc(true); markDirty(); save();
+    toast("✓ Reply bhej diya");
+  });
+}
+
 function liveTick(){
   var L=GS.live; if(!L) return;
   L.sec++;
@@ -2824,11 +2951,8 @@ function liveTick(){
   /* chat: comes from the category you selected (GTA 6 gets its own pool) */
   var pool=livePool(L), n=Math.max(1,Math.min(5,Math.round(L.viewers/2500)+1));
   for(var ci=0;ci<n;ci++) L.chat.push({u:liveUser(L),t:pick(pool)});
-  if(GS.monetized&&Math.random()<Math.min(0.35,0.05+L.viewers/60000)){
-    var amt=pick([2,5,5,10,20,50]);
-    L.earnings=(L.earnings||0)+amt; GS.earnings+=amt; bump("e",amt);
-    L.chat.push({u:liveUser(L),t:pick(LIVE_SC_TEXT),sc:amt});
-  }
+  liveEarnTick(L);
+  liveThanksTick(L);
   /* poll votes */
   var P=L.poll;
   if(P&&!P.ended){
@@ -2910,6 +3034,11 @@ function showLiveSummary(rec){
   var ov=document.createElement("div");
   ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px";
   function cell(v,l,c){ return '<div style="background:#1b1b24;border:1px solid #2c2c38;border-radius:12px;padding:10px 6px;text-align:center"><div style="font-size:19px;font-weight:800;'+(c?'color:'+c:'')+'">'+v+'</div><div style="font-size:9.5px;letter-spacing:1px;color:#999;margin-top:2px">'+l+'</div></div>'; }
+  var incTxt="";
+  if(rec.inc&&rec.earnings){
+    var I=rec.inc;
+    incTxt='<div style="margin-top:10px;font-size:12px;color:#bbb;line-height:1.7">💰 Super Chats: <b style="color:#fff">$'+(I.sc||0).toFixed(2)+'</b> • 🎁 Gifts: <b style="color:#fff">$'+(I.gift||0).toFixed(2)+'</b><br>🏅 Members: <b style="color:#fff">$'+(I.member||0).toFixed(2)+'</b> • 📺 Ads: <b style="color:#fff">$'+(I.ads||0).toFixed(2)+'</b>'+(I.brand?' • 🤝 Brand: <b style="color:#fff">$'+I.brand.toFixed(2)+'</b>':'')+'<br><span style="color:#5fe39a">✓ Creator Wallet mein add ho gaya</span></div>';
+  }
   var pollTxt="";
   if(rec.polls&&rec.polls.length){
     var pl=rec.polls[rec.polls.length-1], win=pl.o[0]; for(var i=1;i<pl.o.length;i++) if(pl.o[i].v>win.v) win=pl.o[i];
@@ -2921,8 +3050,8 @@ function showLiveSummary(rec){
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
     +cell(fmt(rec.peak),"🔝 PEAK VIEWERS","#ffc400")+cell(fmt(rec.totalViewers),"👁 TOTAL VIEWS")
     +cell(fmt(rec.likes),"👍 LIKES")+cell(fmt(rec.comments),"💬 COMMENTS")
-    +cell("+"+fmt(rec.subs),"👥 NEW SUBS","#5fe39a")+cell(rec.earnings?("$"+fmt(rec.earnings)):"—","💰 SUPER CHATS")
-    +'</div>'+pollTxt
+    +cell("+"+fmt(rec.subs),"👥 NEW SUBS","#5fe39a")+cell(rec.earnings?("$"+Number(rec.earnings).toFixed(2)):"—","💰 WALLET EARNED","#ffc400")
+    +'</div>'+incTxt+pollTxt
     +'<button id="lsDone" type="button" style="width:100%;margin-top:14px;padding:12px;border-radius:10px;border:0;background:#ff2d55;color:#fff;font-weight:800">DONE</button>'
     +'<button id="lsDel" type="button" style="width:100%;margin-top:6px;padding:11px;border-radius:10px;border:0;background:#2a2a36;color:#ff8094">🗑 Delete this live</button></div>';
   document.body.appendChild(ov);
@@ -2944,16 +3073,24 @@ function endLive(){
   var rec={
     id:uid(), title:L.title, cat:L.cat, sub:L.sub, date:L.startedAt, endedAt:Date.now(), analyticsLastAt:Date.now(),
     duration:L.sec*LIVE_X, liveClock:true, peak:L.peak, totalViewers:L.totalViewers, likes:L.likes, comments:L.comments, subs:L.subs,
-    tier:L.tier||"NORMAL", earnings:L.earnings||0, polls:(L.polls||[]).slice(),
+    tier:L.tier||"NORMAL", earnings:L.earnings||0, inc:L.inc||null, polls:(L.polls||[]).slice(),
     thumbnail:L.thumbnail||"", backgroundAnalytics:(L.backgroundAnalytics!==false)
   };
   GS.liveHistory.unshift(rec);
   if(GS.liveHistory.length>20) GS.liveHistory.length=20;
-  GS.live=null;
+  if(L.earnings>0){
+    try{
+      var wx=GS.ctExtra=GS.ctExtra||{}; wx.walletHistory=Array.isArray(wx.walletHistory)?wx.walletHistory:[];
+      wx.walletHistory.push({text:"Live earnings: "+L.title,amount:Math.round(L.earnings*100)/100,t:Date.now()});
+      if(wx.walletHistory.length>100) wx.walletHistory.splice(0,wx.walletHistory.length-100);
+    }catch(e){}
+  }
+  GS.live=null; scBoxSig="";
+  var scb=$("liveScBox"); if(scb) scb.innerHTML="";
   document.body.classList.remove("inLive");
   $("liveScreen").classList.remove("on");
   var pb=$("livePollBox"); if(pb) pb.innerHTML="";
-  notify("🔴","Live ended: +"+fmt(L.subs)+" subscribers gained.",true);
+  notify("🔴","Live ended: +"+fmt(L.subs)+" subscribers"+(L.earnings>0?" • $"+L.earnings.toFixed(2)+" added to wallet":"")+".",true);
   markDirty(); save();
   if(curPage==="home") renderHome();
   showLiveSummary(rec);
@@ -3507,6 +3644,7 @@ document.addEventListener("click",function(e){
     case "ls-start": startLive(); break;
     case "live-open": openLiveScreen(); break;
     case "live-end": endLive(); break;
+    case "live-sc-reply": liveScReply(el.getAttribute("data-id")); break;
     case "live-poll": openLivePollMaker(); break;
     case "live-poll-end": endLivePoll(false); break;
     case "live-poll-close": if(GS.live){ GS.live.poll=null; renderLivePoll(); markDirty(); } break;
