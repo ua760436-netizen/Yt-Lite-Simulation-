@@ -4672,9 +4672,6 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
 </div>
 <div id="ctCloudSyncBadge">☁ Cloud save: connecting…</div>
 <div id="ctCloudTools" style="position:fixed;right:10px;bottom:46px;z-index:2147482000;display:none;flex-direction:column;align-items:flex-end;gap:6px"><div id="ctToolsMenu" style="display:none;flex-direction:column;align-items:flex-end;gap:6px"><button id="ctExportBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⬇ Export backup</button><button id="ctImportFileBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⬆ Import backup file</button><button id="ctCloudSignOutBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer;color:#ff8094">Sign out</button></div><button id="ctToolsToggle" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⚙ Backup</button><input id="ctImportFile" type="file" accept=".json,application/json" style="display:none"></div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
  'use strict';
@@ -4702,6 +4699,53 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    'permission-denied':'Firestore rules access block kar rahe hain. Rules mein users/{uid} ke liye read/write allow karo.','unavailable':'Firestore se connect nahi ho paya. Internet check karo.',
    'failed-precondition':'Firestore database create nahi hui. Firebase Console > Firestore Database > Create database karo.'};
   return (m[c]||(e&&e.message)||'Unknown error')+(c?' ['+c+']':'');
+ }
+ var firebase=null; /* assigned by loadFirebase() */
+ /* WHY: the old compat SDK loads a hidden Google iframe at startup on phones and waits for it before telling us who is signed in.
+    On slow networks that wait is 30s+. The modular SDK with initializeAuth() and no resolver skips it (popup login loads it only when you tap Google). */
+ async function loadModular(){
+  var base='https://www.gstatic.com/firebasejs/10.14.1/';
+  var mods=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  var A=mods[0],AU=mods[1],FS=mods[2],app=null,authInst=null,dbInst=null;
+  var authAd={
+   get currentUser(){return authInst?authInst.currentUser:null;},
+   setPersistence:function(x){var m={l:AU.browserLocalPersistence,s:AU.browserSessionPersistence,n:AU.inMemoryPersistence};return AU.setPersistence(authInst,m[x]||AU.browserLocalPersistence);},
+   onAuthStateChanged:function(cb){return AU.onAuthStateChanged(authInst,cb);},
+   signInWithEmailAndPassword:function(e,pw){return AU.signInWithEmailAndPassword(authInst,e,pw);},
+   createUserWithEmailAndPassword:function(e,pw){return AU.createUserWithEmailAndPassword(authInst,e,pw);},
+   sendPasswordResetEmail:function(e){return AU.sendPasswordResetEmail(authInst,e);},
+   signOut:function(){return AU.signOut(authInst);},
+   signInWithPopup:function(pr){return AU.signInWithPopup(authInst,pr,AU.browserPopupRedirectResolver);}
+  };
+  function refOf(path){return {path:path,
+   collection:function(n){return refOf(path+'/'+n);},doc:function(n){return refOf(path+'/'+n);},
+   get:function(){return FS.getDoc(FS.doc(dbInst,path)).then(function(sn){return {exists:sn.exists(),data:function(){return sn.data();}};});},
+   set:function(o){return FS.setDoc(FS.doc(dbInst,path),o);},
+   delete:function(){return FS.deleteDoc(FS.doc(dbInst,path));}};}
+  var dbAd={settings:function(){},collection:function(n){return refOf(n);},
+   batch:function(){var b=FS.writeBatch(dbInst);return {set:function(r,o){b.set(FS.doc(dbInst,r.path),o);},commit:function(){return b.commit();}};}};
+  var fb={apps:[],
+   initializeApp:function(cfg){app=A.initializeApp(cfg);fb.apps.push(app);return app;},
+   auth:function(){if(!authInst)authInst=AU.initializeAuth(app,{persistence:[AU.browserLocalPersistence,AU.browserSessionPersistence,AU.inMemoryPersistence]});return authAd;},
+   firestore:function(){if(!dbInst){try{dbInst=FS.initializeFirestore(app,{experimentalAutoDetectLongPolling:true,ignoreUndefinedProperties:true});}catch(e){dbInst=FS.getFirestore(app);}}return dbAd;}
+  };
+  fb.auth.GoogleAuthProvider=AU.GoogleAuthProvider;
+  fb.auth.Auth={Persistence:{LOCAL:'l',SESSION:'s',NONE:'n'}};
+  fb.firestore.FieldValue={serverTimestamp:function(){return FS.serverTimestamp();}};
+  return fb;
+ }
+ function loadCompat(){
+  return new Promise(function(res,rej){
+   var urls=['app','auth','firestore'].map(function(n){return 'https://www.gstatic.com/firebasejs/10.14.1/firebase-'+n+'-compat.js';}),i=0;
+   (function next(){
+    if(i>=urls.length){if(window.firebase)res(window.firebase);else rej(new Error('Firebase SDK load nahi hua'));return;}
+    var sc=document.createElement('script');sc.src=urls[i++];sc.onload=next;sc.onerror=function(){rej(new Error('Firebase SDK load nahi hua'));};document.head.appendChild(sc);
+   })();
+  });
+ }
+ function loadFirebase(){
+  if(window.__ctFirebase)return Promise.resolve(window.__ctFirebase);
+  return withTimeout(loadModular(),15000,'Firebase SDK').catch(function(e){console.warn('modular SDK failed, falling back to compat',e);return withTimeout(loadCompat(),20000,'Firebase SDK');});
  }
  function showStuck(text){
   stuck=true;message(text+'\n\nRELOAD dabao. Phir bhi na chale to RESET LOGIN CACHE dabao, ya CONTINUE OFFLINE se bina cloud ke app chalao.');status('connection problem');showGate(true);
@@ -4936,7 +4980,10 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
   showGate(true);status('connecting…');
   if(configMissing){message('Firebase config abhi paste nahi hui. HTML mein "NEW FIREBASE CONFIG" wali line mein apni new Firebase web app ki values paste karo.');status('config missing');return;}
   if(location.protocol==='file:'){message('Firebase login file:// se kaam nahi karta. Is page ko hosting (Firebase Hosting / Netlify / Vercel / GitHub Pages) ya localhost par kholo.');status('open via https');return;}
-  if(!window.firebase){showStuck('Firebase SDK load nahi hua. Internet check karo.');return;}
+  message('Firebase se connect ho raha hai…');
+  loadFirebase().then(function(fbObj){firebase=fbObj;initFirebase();}).catch(function(e){console.error('Firebase SDK',e);showStuck('Firebase SDK load nahi hua ('+(e&&e.message||e)+'). Internet check karo.');});
+ }
+ function initFirebase(){
   try{
    if(!firebase.apps.length)firebase.initializeApp(config);
    auth=firebase.auth();db=firebase.firestore();
