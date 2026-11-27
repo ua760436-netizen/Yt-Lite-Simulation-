@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0e">
 <title>CreatorTube Simulator</title>
@@ -298,8 +302,7 @@ main{padding:14px 14px 110px}
 
 /* ---------- live ---------- */
 #liveScreen{position:fixed;inset:0;z-index:140;background:#0a0709;display:none;flex-direction:column;max-width:520px;margin:0 auto}
-#liveScreen.on{display:flex;overflow-y:auto}
-#liveScreen>*{flex-shrink:0}
+#liveScreen.on{display:flex}
 .lv-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
 .live-tag{display:flex;align-items:center;gap:7px;background:var(--red);border-radius:9px;padding:5px 11px;font-weight:800;font-size:13px;letter-spacing:1.5px;animation:liveblink 1.6s infinite}
 .live-tag i{width:8px;height:8px;border-radius:50%;background:#fff}
@@ -308,60 +311,19 @@ main{padding:14px 14px 110px}
 .lvs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
 .lvs .v{font-family:var(--disp);font-size:21px;letter-spacing:.5px}
 .lvs .l{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--mut);text-transform:uppercase;margin-top:1px}
-.lv-view{margin:0 14px;width:calc(100% - 28px);box-sizing:border-box;flex:none;aspect-ratio:16/9;border-radius:16px;background:radial-gradient(70% 80% at 50% 35%, #33101a, #0c0a0e);border:1px solid rgba(255,0,51,.3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.lv-view{margin:0 14px;aspect-ratio:16/9;border-radius:16px;background:radial-gradient(70% 80% at 50% 35%, #33101a, #0c0a0e);border:1px solid rgba(255,0,51,.3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .lv-view .em{font-size:56px;animation:pulse 2.2s infinite}
 .lv-view .wave{position:absolute;bottom:-40%;left:-20%;width:140%;height:80%;background:radial-gradient(50% 50% at 50% 50%, rgba(255,0,51,.25), transparent 70%);animation:pulse 3s infinite}
-.lv-chat{flex:1;min-height:150px;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.lv-chat{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
 .lvc{animation:fadeUp .25s ease;font-size:13px}
 .lvc b{color:#ff8ba3;font-size:12px;margin-right:7px}
 .lv-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
 body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
 .lvc.sc{background:linear-gradient(90deg,rgba(255,196,0,.2),transparent);border-left:3px solid #ffc400;padding:6px 8px;border-radius:6px}
 .scAmt{color:#ffc400;font-weight:800;margin-right:6px}
-.lvc.hype{background:linear-gradient(90deg,rgba(255,140,0,.25),transparent);border-left:3px solid #ff8c00;padding:6px 8px;border-radius:6px}
-.lvc.ev{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent);border-left:3px solid #fff;padding:6px 8px;border-radius:6px}
-.lv-tools{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 0;flex:none}
-.lv-tools button{flex:none;border:1px solid #383844;background:#1d1d27;color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12px}
-#liveFxBox{padding:0 14px;flex:none}
-#liveFxBox:empty{display:none}
-.fx{margin-top:8px;border-radius:12px;padding:8px 10px;font-size:12.5px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
-.fx .fxh{font-size:11px;font-weight:800;letter-spacing:1px;display:flex;justify-content:space-between;gap:8px}
-.fx .rt{font-weight:700;letter-spacing:0;color:#ddd}
-.fx .bar{height:7px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
-.fx .bar i{display:block;height:100%;width:0;border-radius:9px;transition:width .6s}
-.fx.goal{border-color:rgba(95,227,154,.4)} .fx.goal .bar i{background:#5fe39a}
-.fx.hype{border-color:rgba(255,140,0,.5);background:rgba(255,140,0,.1)} .fx.hype .bar i{background:#ff8c00}
-.fx.pin{border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.1)}
-.fx.giv{border-color:rgba(255,45,85,.45);background:rgba(255,45,85,.1)}
-.fx.ev{border-color:rgba(255,255,255,.35)}
-.fx.qa{border-color:rgba(80,170,255,.5);background:rgba(80,170,255,.1)}
-.fx .row{display:flex;align-items:center;gap:6px;margin-top:6px}
-.fx .row .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fx button{flex:none;border:0;border-radius:8px;background:#2a2a36;color:#fff;font-weight:800;font-size:11.5px;padding:6px 10px}
-.fx .evb{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-.fx .evb button{background:#fff;color:#111}
-.fx button.red{background:#ff2d55}
-.lxb{width:100%;margin-top:6px;padding:11px;border-radius:10px;border:1px solid #383844;background:#1d1d27;color:#fff;font-weight:800;font-size:13px;text-align:left}
-.lxb.red{background:#ff2d55;border:0;text-align:center}
-.lxb.gray{background:#2a2a36;border:0;text-align:center}
-.cfet{position:fixed;top:-30px;z-index:2147483601;font-size:22px;pointer-events:none;animation:cfall 2.4s linear forwards}
-@keyframes cfall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
-.lvc.me{background:rgba(95,227,154,.12);border-left:3px solid #5fe39a;padding:6px 8px;border-radius:6px}
-.lvc.me b{color:#5fe39a}
-.lvc.gift{background:linear-gradient(90deg,rgba(255,45,85,.2),transparent);border-left:3px solid #ff2d55;padding:6px 8px;border-radius:6px}
-.lvc.mem{background:linear-gradient(90deg,rgba(80,170,255,.22),transparent);border-left:3px solid #50aaff;padding:6px 8px;border-radius:6px}
-.lvc.brand{background:linear-gradient(90deg,rgba(180,120,255,.22),transparent);border-left:3px solid #b478ff;padding:6px 8px;border-radius:6px}
-.lvc .rtag{font-size:10px;color:#5fe39a;font-weight:800;margin-left:6px}
-#liveScBox{padding:0 14px}
-#liveScBox:empty{display:none}
-.scq{margin-top:8px;border:1px solid rgba(255,196,0,.35);background:linear-gradient(90deg,rgba(255,196,0,.14),rgba(255,196,0,.03));border-radius:12px;padding:8px 10px}
-.scq .h{font-size:10px;font-weight:800;letter-spacing:1.4px;color:#ffc400;margin-bottom:5px}
-.scq .r{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px}
-.scq .r+.r{border-top:1px solid rgba(255,255,255,.07)}
-.scq .r .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scq .r .tx b{color:#ff8ba3;margin-right:5px}
-.scq .r .tx i{font-style:normal;color:#ffc400;font-weight:800;margin-right:5px}
-.scq .r button{flex:none;border:0;border-radius:8px;background:#ffc400;color:#2a1c00;font-weight:800;font-size:11.5px;padding:6px 11px}
+.lvc.me{background:rgba(255,196,0,.08);border-radius:6px;padding:5px 8px}
+.scReply{margin-left:6px;padding:3px 9px;border-radius:99px;border:1px solid #ffc400;background:transparent;color:#ffc400;font-size:11px;font-weight:700}
+.scDone{margin-left:6px;color:#5fe39a;font-size:11px;font-weight:700}
 .lpoll{margin:8px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .lpq{font-weight:800;font-size:13px;margin-bottom:6px}
 .lpo{position:relative;border-radius:8px;overflow:hidden;background:#1a1a22;margin:5px 0;padding:7px 9px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
@@ -876,7 +838,7 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
       <div class="mut" style="font-size:12px;flex:1">Tap to add live thumbnail.<br><span class="dim">Full thumbnail will be shown during the live.</span></div>
     </div>
     <div class="optgrid" id="liveCatGrid" style="max-height:36vh;overflow-y:auto"></div>
-    <div id="ctLiveSetupInfo" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mut)">💬 Live comments auto-show during the stream • ⏱️ 1 real sec = 4m10s live, 2nd sec = 4m02s (alternate) • 📊 Poll • 💰 Super chats, gifts &amp; members pay your wallet • 🎯 Goals • 🚂 Hype Train • ✂️ Clips • 🚀 Viral lives</div>
+    <div id="ctLiveSetupInfo" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--mut)">💬 Live comments auto-show during the stream • ⏱️ 1 real sec = 30 live sec (30 min real = 15 hr live) • 💰 Super chats, ads, members, sponsors • 📊 Poll</div>
     <div style="height:16px"></div>
     <button class="btn btn-red btn-block" data-act="ls-start" disabled id="lsStart">🔴 START LIVE</button>
   </div>
@@ -898,11 +860,9 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
   <div id="liveInfoRow" style="padding:0 14px 8px;text-align:center;font-size:11.5px;color:var(--mut)"></div>
   <div class="lv-view" style="position:relative;overflow:hidden"><div class="wave"></div><div class="em" id="liveEmoji">🎮</div><img id="liveThumbImg" class="hidden" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050505" alt="Live thumbnail"></div>
   <div id="livePollBox"></div>
-  <div id="liveScBox"></div>
-  <div id="liveFxBox"></div>
+  <div id="liveOfferBox"></div>
   <div style="padding:10px 16px 0;font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:var(--mut)">LIVE CHAT <span id="liveTimer" style="float:right;color:#ff6d8c;letter-spacing:1px">00:00</span></div>
   <div class="lv-chat" id="liveChat"></div>
-  <div class="lv-tools" id="liveTools"><button type="button" data-act="live-goal">🎯 Goal</button><button type="button" data-act="live-giveaway">🎁 Giveaway</button><button type="button" id="ltQa" data-act="live-qa">❓ Q&amp;A: OFF</button><button type="button" data-act="live-clip">✂️ Clip</button><button type="button" data-act="live-raid">📣 Raid</button><button type="button" data-act="live-graph">📈 Graph</button></div>
   <div class="lv-foot"><button class="btn" style="flex:1;background:#1d1d27;color:#fff;font-weight:800" data-act="live-poll">📊 POLL</button><button class="btn" style="flex:2;background:#fff;color:#c40028;font-weight:800" data-act="live-end">⏹ END LIVE</button></div>
 </div>
 
@@ -2230,7 +2190,7 @@ function renderTabList(containerId,tab){
         var LL=GS.liveHistory[li];
         var thumb=LL.thumbnail?'<img src="'+esc(LL.thumbnail)+'" alt="Live thumbnail" style="width:100%;height:150px;object-fit:cover;border-radius:12px 12px 0 0;display:block">':'<div style="height:150px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#171717,#2a0b0b);font-size:52px">🔴</div>';
         var lb=LL.backgroundAnalytics!==false;
-        html+='<div class="lh-card" style="overflow:hidden;padding:0"><div>'+thumb+'</div><div style="padding:12px"><div class="tt"><span class="chip red" style="padding:2px 8px">🔴 LIVE</span>'+esc(LL.title)+'</div><div class="mt"><span>📅 '+new Date(LL.date).toLocaleDateString()+'</span><span>⏱ '+liveClock(LL.duration)+' duration</span><span>🔝 <b>'+fmt(LL.peak)+'</b> peak viewers</span><span>👁 '+fmt(LL.totalViewers)+' views</span><span>👍 '+fmt(LL.likes)+' • 💬 '+fmt(LL.comments)+' • <b style="color:#5fe39a">+'+fmt(LL.subs)+' subs</b></span></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:9px"><button class="bgVideoToggle off" data-act="live-delete" data-id="'+LL.id+'">🗑 Delete</button><button class="bgVideoToggle '+(lb?'on':'off')+'" data-live-action="1" data-id="'+LL.id+'" data-act="toggle-live-background">'+(lb?'📈 BG ON':'⏸ BG OFF')+'</button></div></div></div>';
+        html+='<div class="lh-card" style="overflow:hidden;padding:0"><div>'+thumb+'</div><div style="padding:12px"><div class="tt"><span class="chip red" style="padding:2px 8px">🔴 LIVE</span>'+esc(LL.title)+'</div><div class="mt"><span>📅 '+new Date(LL.date).toLocaleDateString()+'</span><span>⏱ '+fmtClock(LL.duration)+' duration</span><span>🔝 <b>'+fmt(LL.peak)+'</b> peak viewers</span><span>👁 '+fmt(LL.totalViewers)+' views</span><span>👍 '+fmt(LL.likes)+' • 💬 '+fmt(LL.comments)+' • <b style="color:#5fe39a">+'+fmt(LL.subs)+' subs</b></span></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:9px"><button class="bgVideoToggle off" data-act="live-delete" data-id="'+LL.id+'">🗑 Delete</button><button class="bgVideoToggle '+(lb?'on':'off')+'" data-live-action="1" data-id="'+LL.id+'" data-act="toggle-live-background">'+(lb?'📈 BG ON':'⏸ BG OFF')+'</button></div></div></div>';
       }
       html+='</div>';
     }
@@ -2271,7 +2231,7 @@ function renderLiveHistory(){
     var L=GS.liveHistory[i];
     var lb=L.backgroundAnalytics!==false;
     html+='<div class="lh-card"><div class="tt"><span class="chip red" style="padding:2px 8px">🔴 LIVE</span>'+esc(L.title)+'</div>'+
-    '<div class="mt"><span>📅 '+new Date(L.date).toLocaleDateString()+'</span><span>⏱ '+liveClock(L.duration)+' duration</span>'+
+    '<div class="mt"><span>📅 '+new Date(L.date).toLocaleDateString()+'</span><span>⏱ '+fmtClock(L.duration)+' duration</span>'+
     '<span>🔝 <b>'+fmt(L.peak)+'</b> peak viewers</span><span>👁 '+fmt(L.totalViewers)+' total views</span><span>👍 '+fmt(L.likes)+' • 💬 '+fmt(L.comments)+' • <b style="color:#5fe39a">+'+fmt(L.subs)+' subs</b></span></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:9px"><button class="bgVideoToggle off" data-act="live-delete" data-id="'+L.id+'">🗑 Delete</button><button class="bgVideoToggle '+(lb?'on':'off')+'" data-live-action="1" data-id="'+L.id+'" data-act="toggle-live-background">'+(lb?'📈 BG ON':'⏸ BG OFF')+'</button></div></div>';
   }
   $("liveHistoryList").innerHTML=html;
@@ -2759,12 +2719,7 @@ function openLiveSetup(){
   $("liveCatGrid").innerHTML=html;
   $("liveSetup").classList.remove("hidden");
 }
-/* live clock: real sec 1 = +4m10s, real sec 2 = +4m02s, sec 3 = +4m10s, sec 4 = +4m02s ... (two timings alternate) */
-function liveSecs(n){ n=Math.max(0,Math.floor(n)); return Math.floor(n/2)*(250+242)+(n%2)*250; }
-function liveClock(sec){
-  sec=Math.max(0,Math.floor(sec)); var h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
-  return h+":"+(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
-}
+var LIVE_X=30; /* 1 real second = 30 live seconds (2 real sec = 1 live minute, 30 real min = 15 live hours) */
 var LIVE_GENERIC_CHAT=["Hello bhai kaise ho? 👋","Live mein maza aa gaya 🔥","First time live dekh raha hun, mast hai","Shoutout dena bhai ❤️","Like kar diya, subscribe bhi 🔔","Sound clear hai bhai 👌","Pakistan se hun, support kar raha hun 🇵🇰","Bhai next kya karoge live mein?","Chat mein koi hai? 😄","Zabardast stream bhai 💯","Ye live miss mat karna dosto 🔥","Bhai reply do na 🙏","Quality kamal hai 😍","Aaj ki live best hai","Love from India ❤️","Bhai mera naam bolo please 😁","Kitni der live rahoge aaj?","Notification se aaya hun, awesome 🔔","Ek number bhai! 👏","Stream lag nahi kar rahi, perfect 👍"];
 var LIVE_GTA6_CHAT=["GTA VI live aa gayi finally 🔥🔥","Vice City live dekh ke rongte khade ho gaye","Rockstar ne kamal kar diya 👑","Bhai ye gameplay real lag raha hai 😱","Lucia ki entry dekhi? 😍","Map kitna bara hai bhai?","PS5 pe 60fps hai kya?","Graphics se dimagh hil gaya 🤯","Live stream trending ho gayi hai 🚀","GTA 6 live sab se pehle yahin dekhi ❤️","Bhai heist missions dikhao","Jason ki car chase 🔥","Day 1 purchase confirm hai","PC version kab aayega? 🙏","Online mode ka wait hai bas","Chat full hai, mast hype 🚀"];
 var LIVE_SC_TEXT=["Keep it up bhai! ❤️","Support from Pakistan 🇵🇰","Aap best ho 🔥","Shoutout please 🙏","Love your streams 😍","Chai pani ke liye ☕"];
@@ -2786,6 +2741,112 @@ function livePool(L){
 function liveUser(L){ var u=SUBCATS[L.cat]&&SUBCATS[L.cat].users; return pick(u&&u.length?u:ALL_USERS); }
 function liveTierLabel(t){ return t==="VIRAL"?"🚀 VIRAL":(t==="TRENDING"?"🔥 TRENDING":(t==="GOOD"?"📈 GROWING":"🔴 LIVE")); }
 
+function liveFix(L){
+  if(!L.income) L.income={ads:0,sc:0,stickers:0,members:0,sponsor:0};
+  if(typeof L.adCarry!=="number") L.adCarry=0;
+  if(!L.repliedCount) L.repliedCount=0;
+  if(!L.chatSeq) L.chatSeq=0;
+  for(var i=0;i<L.chat.length;i++){ if(!L.chat[i].n) L.chat[i].n=++L.chatSeq; else if(L.chat[i].n>L.chatSeq) L.chatSeq=L.chat[i].n; }
+}
+function liveSay(m){
+  var L=GS.live; if(!L) return null;
+  m.n=(L.chatSeq=(L.chatSeq||0)+1);
+  L.chat.push(m);
+  return m;
+}
+/* money only flows when the channel is monetized */
+function addLiveIncome(kind,amt){
+  var L=GS.live; if(!L||!GS.monetized||!(amt>0)) return false;
+  amt=Math.round(amt*100)/100;
+  liveFix(L);
+  L.income[kind]=(L.income[kind]||0)+amt; L.earnings=(L.earnings||0)+amt;
+  GS.earnings+=amt; bump("e",amt);
+  return true;
+}
+function liveMsgHTML(m){
+  var h='<div class="lvc'+(m.sc?' sc':'')+(m.creator?' me':'')+'" data-n="'+m.n+'">';
+  if(m.creator) return h+'<b style="color:#ffc400">'+esc(m.u)+'</b> '+esc(m.t)+'</div>';
+  h+='<b>'+esc(m.u)+'</b>';
+  if(m.sc) h+='<span class="scAmt">'+(m.st?m.st+' ':'')+'$'+m.sc+'</span>';
+  h+=esc(m.t);
+  if(m.sc&&!m.tip){ h+= m.replied?' <span class="scDone">✓ Replied</span>':' <button class="scReply" data-act="live-sc-reply" data-n="'+m.n+'">↩ Reply</button>'; }
+  return h+'</div>';
+}
+function renderLiveScreenChat(){
+  var L=GS.live; if(!L) return;
+  var el=$("liveChat"); if(!el) return;
+  liveFix(L);
+  var last=Number(el.getAttribute("data-last")||0), html="";
+  for(var i=0;i<L.chat.length;i++){ if(L.chat[i].n>last) html+=liveMsgHTML(L.chat[i]); }
+  if(html){ el.insertAdjacentHTML("beforeend",html); el.setAttribute("data-last",String(L.chat[L.chat.length-1].n)); }
+  while(el.children.length>60) el.removeChild(el.firstChild);
+  el.scrollTop=el.scrollHeight;
+}
+function markScReplied(n){
+  var el=$("liveChat"); if(!el) return;
+  var node=el.querySelector('[data-n="'+n+'"]'); if(!node) return;
+  var b=node.querySelector(".scReply"); if(b){ var sp=document.createElement("span"); sp.className="scDone"; sp.textContent="✓ Replied"; b.parentNode.replaceChild(sp,b); }
+}
+function openScReply(n){
+  var L=GS.live; if(!L) return;
+  var m=null; for(var i=0;i<L.chat.length;i++) if(L.chat[i].n===n) m=L.chat[i];
+  if(!m||!m.sc||m.replied){ toast("Ye super chat pehle hi reply ho chuka hai"); return; }
+  var ov=document.createElement("div");
+  ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.8);display:flex;align-items:flex-end;justify-content:center;padding:16px";
+  var chips=["Thank you bhai ❤️","Love you guys 🔥","Shoutout to you! 🙌","Support ke liye shukriya 🙏"];
+  ov.innerHTML='<div style="background:#14141c;color:#fff;border:1px solid #383844;border-radius:16px;padding:16px;width:100%;max-width:420px">'
+    +'<div style="font-weight:800;font-size:15px;margin-bottom:4px">↩ Reply to Super Chat</div>'
+    +'<div style="font-size:12px;color:#ffc400;margin-bottom:8px">'+esc(m.u)+' • $'+m.sc+'</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'+chips.map(function(c,i){return '<button type="button" class="scChip" data-i="'+i+'" style="padding:7px 10px;border-radius:99px;border:1px solid #383844;background:#1b1b24;color:#fff;font-size:12px">'+esc(c)+'</button>';}).join("")+'</div>'
+    +'<input id="scRepTxt" maxlength="120" placeholder="Apna reply likho…" style="width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #383844;background:#0d0d13;color:#fff;font-size:14px">'
+    +'<button id="scRepGo" type="button" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:0;background:#ff2d55;color:#fff;font-weight:800">SEND REPLY</button>'
+    +'<button id="scRepX" type="button" style="width:100%;margin-top:6px;padding:11px;border-radius:10px;border:0;background:#2a2a36;color:#fff">Cancel</button></div>';
+  document.body.appendChild(ov);
+  var inp=ov.querySelector("#scRepTxt");
+  Array.prototype.forEach.call(ov.querySelectorAll(".scChip"),function(b){ b.addEventListener("click",function(){ inp.value=chips[Number(b.getAttribute("data-i"))]; }); });
+  ov.querySelector("#scRepX").addEventListener("click",function(){ ov.remove(); });
+  ov.querySelector("#scRepGo").addEventListener("click",function(){
+    var t=inp.value.trim(); if(!t){ toast("Reply likho"); return; }
+    ov.remove(); sendScReply(n,t);
+  });
+}
+function sendScReply(n,text){
+  var L=GS.live; if(!L) return;
+  var m=null; for(var i=0;i<L.chat.length;i++) if(L.chat[i].n===n) m=L.chat[i];
+  if(!m||!m.sc||m.replied) return;
+  m.replied=true; L.repliedCount=(L.repliedCount||0)+1; L.scBoost=12;
+  liveSay({u:(GS.channel&&GS.channel.name)||"Creator",t:"↩ @"+m.u+" "+text,creator:true});
+  if(Math.random()<0.5){
+    var tip=Math.max(1,Math.round(m.sc*(0.5+Math.random()*1.5)));
+    addLiveIncome("sc",tip);
+    liveSay({u:m.u,t:pick(["Reply ke liye shukriya bhai ❤️","Dil jeet liya bhai 🔥","Ek aur support 🙏"]),sc:tip,tip:true});
+    toast("💰 "+m.u+" ne $"+tip+" aur diye!","green");
+  } else {
+    liveSay({u:m.u,t:pick(["Bhai ne reply kiya! ❤️","Finally reply aaya 😍","Legend bhai 👑"])});
+    toast("✓ Reply bhej diya");
+  }
+  markScReplied(n); renderLiveScreenChat(); syncLiveUI(); markDirty(); save();
+}
+/* ---------- sponsor offers ---------- */
+var LIVE_BRANDS=["GameZone","TechNova","Streamly","PixelPlay","ByteCafe","TurboKeys","NeonGear","CloudPlay"];
+function renderLiveOffer(){
+  var box=$("liveOfferBox"); if(!box) return;
+  var L=GS.live;
+  if(!L||!L.offer){ box.innerHTML=""; return; }
+  var o=L.offer;
+  box.innerHTML='<div class="lpoll" style="border-color:#ffc400"><div class="lpq">🤝 Sponsor offer: '+esc(o.brand)+'</div><div style="font-size:12px;color:var(--mut);margin-bottom:8px">Live mein '+esc(o.brand)+' ka shoutout karo aur <b style="color:#5fe39a">$'+fmt(o.amt)+'</b> kamao.</div><div class="lpf"><button class="bgVideoToggle off" data-act="live-offer-decline">Decline</button><button class="bgVideoToggle on" data-act="live-offer-accept">Accept $'+fmt(o.amt)+'</button></div></div>';
+}
+function liveOfferAnswer(accept){
+  var L=GS.live; if(!L||!L.offer) return;
+  var o=L.offer; L.offer=null;
+  if(accept){
+    addLiveIncome("sponsor",o.amt);
+    liveSay({u:"🎙 Sponsor",t:o.brand+" ka shoutout ho gaya! +$"+fmt(o.amt),creator:true});
+    toast("💰 Sponsor deal: +$"+fmt(o.amt),"green"); sfx("mile");
+  }
+  renderLiveOffer(); renderLiveScreenChat(); syncLiveUI(); markDirty(); save();
+}
+
 function startLive(){
   if(!liveSel) return;
   var title=$("liveTitle").value.trim()||("Live: "+subName(liveSel.cat,liveSel.sub));
@@ -2794,14 +2855,15 @@ function startLive(){
     title:title, cat:liveSel.cat, sub:liveSel.sub, startedAt:Date.now(), sec:0,
     device:window.__ctSelectedLiveDevice||"mobile", software:(($('ctLiveSoftwareSelect')||{}).value)||"CreatorTube Live",
     viewers:0, peak:0, totalViewers:0, likes:0, comments:0, subs:0, chat:[], thumbnail:liveThumb||"",
-    poll:null, polls:[], earnings:0, subCarry:0, inc:{sc:0,gift:0,member:0,ads:0,brand:0}, scq:[], thanks:[], adCarry:0
+    poll:null, polls:[], earnings:0, subCarry:0, adCarry:0, chatSeq:0, scBoost:0, spike:0, offer:null, repliedCount:0,
+    income:{ads:0,sc:0,stickers:0,members:0,sponsor:0}
   };
   L.tier=rollLiveTier(L);
   L.viewers=Math.max(10,Math.round(S*(isGtaLive(L)?0.01:0.002)));
   L.peak=L.viewers; L.totalViewers=L.viewers;
-  var pool0=livePool(L);
-  for(var si=0;si<3;si++) L.chat.push({u:liveUser(L),t:pick(pool0)});
   GS.live=L;
+  var pool0=livePool(L);
+  for(var si=0;si<3;si++) liveSay({u:liveUser(L),t:pick(pool0)});
   $("liveSetup").classList.add("hidden");
   openLiveScreen();
   notify("🔴",(L.tier==="VIRAL"?"You are LIVE and going VIRAL! 🚀":"You are LIVE! Viewers are joining."),true);
@@ -2811,483 +2873,53 @@ function startLive(){
 }
 function openLiveScreen(){
   var L=GS.live; if(!L){ toast("Live ended"); return; }
+  liveFix(L);
   $("liveTitleTxt").textContent=L.title;
   $("liveCatChip").textContent=subEmoji(L.cat,L.sub)+" "+subName(L.cat,L.sub);
   $("liveEmoji").textContent=subEmoji(L.cat,L.sub);
   var limg=$("liveThumbImg");
   if(limg){ if(L.thumbnail){ limg.src=L.thumbnail; limg.classList.remove("hidden"); $("liveEmoji").classList.add("hidden"); } else { limg.removeAttribute("src"); limg.classList.add("hidden"); $("liveEmoji").classList.remove("hidden"); } }
   document.body.classList.add("inLive");
-  $("liveChat").innerHTML="";
-  renderLiveScreenChat(); renderLivePoll(); renderLiveSc(true); renderLiveFx(true); syncLiveUI();
+  var ch=$("liveChat"); ch.innerHTML=""; ch.setAttribute("data-last","0");
+  renderLiveScreenChat(); renderLivePoll(); renderLiveOffer(); syncLiveUI();
   $("liveScreen").classList.add("on");
 }
 /* NOTE: this used to be called renderLiveChat, but the Social Center defines a function with the same name later in the file.
    That one replaced this one, so the live screen chat stayed empty. */
-function renderLiveScreenChat(){
-  var L=GS.live; if(!L) return;
-  var el=$("liveChat"), html="";
-  for(var i=0;i<L.chat.length;i++){
-    var m=L.chat[i];
-    html+='<div class="lvc'+(m.sc?' sc':'')+(m.me?' me':'')+(m.gift?' gift':'')+(m.mem?' mem':'')+(m.brand?' brand':'')+(m.hype?' hype':'')+(m.ev?' ev':'')+'"><b>'+esc(m.u)+'</b>'+(m.sc?'<span class="scAmt">$'+m.sc+'</span>':'')+esc(m.t)+(m.sc&&m.replied?'<span class="rtag">✓ replied</span>':'')+'</div>';
-  }
-  el.innerHTML=html;
-  el.scrollTop=el.scrollHeight;
-}
 function syncLiveUI(){
   var L=GS.live; if(!L) return;
   $("liveViewers").textContent=fmt(L.totalViewers);
   $("liveLikes").textContent=fmt(L.likes);
   $("liveComments").textContent=fmt(L.comments);
   $("liveSubs").textContent="+"+fmt(L.subs);
-  $("liveTimer").textContent=liveClock(liveSecs(L.sec));
+  $("liveTimer").textContent=fmtClock(L.sec*LIVE_X);
   var info=$("liveInfoRow");
-  if(info) info.innerHTML='<span style="color:#ff6d8c;font-weight:800">'+liveTierLabel(L.tier)+'</span> • 👁 <b style="color:#fff">'+fmt(L.viewers)+'</b> watching now • 🔝 Peak <b style="color:#fff">'+fmt(L.peak)+'</b>'+(L.earnings?' • 💰 $'+L.earnings.toFixed(2):'')+' • 👛 $'+Number((GS.ctExtra&&GS.ctExtra.walletUSD)||0).toFixed(2);
-  renderLiveSc(false);
+  if(info) info.innerHTML='<span style="color:#ff6d8c;font-weight:800">'+liveTierLabel(L.tier)+'</span> • 👁 <b style="color:#fff">'+fmt(L.viewers)+'</b> watching • 🔝 Peak <b style="color:#fff">'+fmt(L.peak)+'</b><br>'+(GS.monetized?'💰 Earned <b style="color:#5fe39a">$'+fmt(Math.round(L.earnings||0))+'</b> (ads, super chats, members, sponsors)':'💡 Paisay ke liye pehle channel Monetize karo (Wallet)');
   if(curPage==="home") renderLiveCard();
 }
-/* ---------- live earnings (super chats, gifts, members, ads, brand deals) -> Creator Wallet ---------- */
-var LIVE_GIFT_NAMES=["Rose 🌹","Heart ❤️","Rocket 🚀","Crown 👑","Diamond 💎","Fire 🔥"];
-var LIVE_THANKS=["Thanks for the reply bhai ❤️","Shukriya! Best streamer 🔥","Reply mil gaya, maza aa gaya 😍","Love you bhai 🙏","Legend! 👑"];
-var LIVE_BRAND_TXT=["wants a shoutout on your live","sponsored this live stream","paid for an ad slot in your live"];
-function liveWalletAdd(amt,kind){
-  amt=Math.round(amt*100)/100; if(!(amt>0)) return;
-  if(!GS.ctExtra||typeof GS.ctExtra!=="object") GS.ctExtra={};
-  var x=GS.ctExtra;
-  x.walletUSD=Math.round((Number(x.walletUSD||0)+amt)*100)/100;
-  if(!x.earnings||typeof x.earnings!=="object") x.earnings={donations:0,gifts:0,memberships:0};
-  var key=kind==="sc"?"donations":kind==="gift"?"gifts":kind==="member"?"memberships":null;
-  if(key) x.earnings[key]=Math.round((Number(x.earnings[key]||0)+amt)*100)/100;
-  if(GS.monetized){ GS.earnings+=amt; bump("e",amt); }
-}
-function liveIncome(L,kind,amt){
-  L.inc=L.inc||{sc:0,gift:0,member:0,ads:0,brand:0};
-  L.inc[kind]=(L.inc[kind]||0)+amt;
-  L.earnings=Math.round(((L.earnings||0)+amt)*100)/100;
-  liveWalletAdd(amt,kind);
-}
-function liveEarnTick(L){
-  var v=L.viewers, tier=L.tier||"NORMAL";
-  /* 1) ad revenue: small steady money while people watch */
-  L.adCarry=(L.adCarry||0)+v*0.0001;
-  if(L.adCarry>=0.01){ var a=Math.floor(L.adCarry*100)/100; L.adCarry-=a; liveIncome(L,"ads",a); }
-  /* 2) super chats (you can reply to these) */
-  if(Math.random()<Math.min(0.22,0.04+v/80000)){
-    var amts=tier==="VIRAL"?[7,15,35,70,140]:tier==="TRENDING"?[4,7,15,35,70]:tier==="GOOD"?[2,4,7,15,35]:[1,2,3,4,7,14];
-    var amt=pick(amts), u=liveUser(L), id=uid(), txt=pick(LIVE_SC_TEXT);
-    liveIncome(L,"sc",amt);
-    L.chat.push({u:u,t:txt,sc:amt,id:id});
-    hypeAdd(L,1+Math.floor(amt/10)); livePinMaybe(L,u,txt,amt);
-    L.scq=L.scq||[]; L.scq.push({id:id,u:u,t:txt,amt:amt,replied:false});
-    if(L.scq.length>20) L.scq.splice(0,L.scq.length-20);
-    if(amt>=50) notify("💰","Super Chat $"+amt+" from "+u+"!",true);
-  }
-  /* 3) live gifts */
-  if(Math.random()<Math.min(0.15,0.025+v/110000)){
-    var g=pick([1,1,2,3,4,7,14]), gu=liveUser(L);
-    liveIncome(L,"gift",g); hypeAdd(L,1);
-    L.chat.push({u:gu,t:"sent "+pick(LIVE_GIFT_NAMES)+" • +$"+g,gift:true});
-  }
-  /* 4) new channel members */
-  if(Math.random()<Math.min(0.04,0.006+v/400000)){
-    liveIncome(L,"member",4.99); hypeAdd(L,2);
-    L.chat.push({u:liveUser(L),t:"🏅 became a channel member • +$4.99",mem:true});
-  }
-  /* 5) rare brand deal during the live */
-  if(Math.random()<0.0015){
-    var br=pick(SPONSORS), ba=Math.round(18+Math.min(Math.max(1000,GS.subs),1000000)*rand(0.00015,0.0005));
-    liveIncome(L,"brand",ba);
-    L.chat.push({u:br,t:pick(LIVE_BRAND_TXT)+" • +$"+ba,brand:true});
-    notify("🤝",br+" paid $"+ba+" during your live!",true);
-  }
-}
-function liveThanksTick(L){
-  if(!L.thanks||!L.thanks.length) return;
-  var rest=[];
-  for(var i=0;i<L.thanks.length;i++){
-    var th=L.thanks[i];
-    if(L.sec>=th.at) L.chat.push({u:th.u,t:th.t}); else rest.push(th);
-  }
-  L.thanks=rest;
-}
-var scBoxSig="";
-function renderLiveSc(force){
-  var box=$("liveScBox"); if(!box) return;
-  var L=GS.live, q=(L&&L.scq||[]).filter(function(x){return !x.replied;});
-  var sig=q.map(function(x){return x.id;}).join(",");
-  if(!force&&sig===scBoxSig) return;
-  scBoxSig=sig;
-  if(!q.length){ box.innerHTML=""; return; }
-  var show=q.slice(-3).reverse(), h='<div class="scq"><div class="h">💰 SUPER CHATS — REPLY ('+q.length+')</div>';
-  for(var i=0;i<show.length;i++){
-    var m=show[i];
-    h+='<div class="r"><div class="tx"><i>$'+m.amt+'</i><b>'+esc(m.u)+'</b>'+esc(m.t)+'</div><button type="button" data-act="live-sc-reply" data-id="'+m.id+'">↩ Reply</button></div>';
-  }
-  box.innerHTML=h+'</div>';
-}
-function liveScReply(id){
-  var L=GS.live; if(!L) return;
-  var q=null, list=L.scq||[];
-  for(var i=0;i<list.length;i++) if(list[i].id===id){ q=list[i]; break; }
-  if(!q||q.replied) return;
-  var ov=document.createElement("div");
-  ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px";
-  var chip="padding:7px 10px;border-radius:99px;border:1px solid #383844;background:#1d1d27;color:#fff;font-size:12px;margin:3px 4px 0 0";
-  ov.innerHTML='<div style="background:#14141c;color:#fff;border:1px solid #383844;border-radius:16px;padding:18px;width:100%;max-width:380px">'
-    +'<div style="font-weight:800;font-size:16px;margin-bottom:8px">↩ Super Chat Reply</div>'
-    +'<div style="border-left:3px solid #ffc400;background:rgba(255,196,0,.1);padding:7px 9px;border-radius:6px;font-size:13px;margin-bottom:10px"><b style="color:#ffc400">$'+q.amt+'</b> <b style="color:#ff8ba3">'+esc(q.u)+'</b><br>'+esc(q.t)+'</div>'
-    +'<input id="scrTxt" maxlength="120" placeholder="Reply likho..." style="width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #383844;background:#0d0d13;color:#fff;font-size:14px">'
-    +'<div id="scrChips"><button type="button" class="scrc" style="'+chip+'">Thanks bhai ❤️</button><button type="button" class="scrc" style="'+chip+'">Shukriya! 🙏</button><button type="button" class="scrc" style="'+chip+'">Love you all 🔥</button></div>'
-    +'<button id="scrGo" type="button" style="width:100%;margin-top:12px;padding:12px;border-radius:10px;border:0;background:#ff2d55;color:#fff;font-weight:800">SEND REPLY</button>'
-    +'<button id="scrX" type="button" style="width:100%;margin-top:6px;padding:11px;border-radius:10px;border:0;background:#2a2a36;color:#fff">Cancel</button></div>';
-  document.body.appendChild(ov);
-  var inp=ov.querySelector("#scrTxt"), chips=ov.querySelectorAll(".scrc");
-  for(var c=0;c<chips.length;c++) chips[c].addEventListener("click",function(){ inp.value=this.textContent; inp.focus(); });
-  ov.querySelector("#scrX").addEventListener("click",function(){ ov.remove(); });
-  ov.querySelector("#scrGo").addEventListener("click",function(){
-    var t=inp.value.trim(); if(!t){ toast("Reply likho"); return; }
-    var cur=GS.live; if(!cur){ ov.remove(); return; }
-    q.replied=true;
-    for(var k=0;k<cur.chat.length;k++) if(cur.chat[k].id===q.id) cur.chat[k].replied=true;
-    cur.chat.push({u:(GS.channel&&GS.channel.name)||"You",t:"@"+q.u+" "+t,me:true});
-    cur.thanks=cur.thanks||[]; cur.thanks.push({at:cur.sec+2,u:q.u,t:pick(LIVE_THANKS)});
-    ov.remove(); renderLiveScreenChat(); renderLiveSc(true); markDirty(); save();
-    toast("✓ Reply bhej diya");
-  });
-}
-
-/* ================= LIVE EXTRAS: goal, hype train, trolls+mod, events, giveaway, pin, Q&A, raid, graph, clips ================= */
-var HYPE_T=[3,6,11,18,28], HYPE_WIN=30, fxSig="";
-var LIVE_QA=["Bhai ye setup kitne ka liya?","Streaming kab se kar rahe ho?","Sab se favorite game konsa hai?","Aap ka phone ya PC konsa hai?","Content ideas kahan se aate hain?","Roz kitne ghante stream karte ho?","Pehla video kab upload kiya tha?","Next live kab hogi?","Subscribers kaise barhaye jaate hain?","Face reveal kab hoga? 😄","Aap ka biggest goal kya hai?","Mujhe bhi streamer banna hai, tips do?"];
-function liveOv(inner){
-  var ov=document.createElement("div");
-  ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px";
-  ov.innerHTML='<div style="background:#14141c;color:#fff;border:1px solid #383844;border-radius:16px;padding:18px;width:100%;max-width:380px;max-height:90vh;overflow:auto">'+inner+'</div>';
-  document.body.appendChild(ov); return ov;
-}
-function liveConfetti(){
-  var e=["🎉","🎊","✨","💰","🎁","⭐"];
-  for(var i=0;i<34;i++){
-    var d=document.createElement("div"); d.className="cfet"; d.textContent=e[i%e.length];
-    d.style.left=Math.random()*100+"vw"; d.style.animationDelay=(Math.random()*0.6)+"s";
-    document.body.appendChild(d); (function(x){ setTimeout(function(){ x.remove(); },3200); })(d);
-  }
-}
-function liveWalletSpend(amt,text){
-  var x=GS.ctExtra=GS.ctExtra||{}, w=Number(x.walletUSD||0);
-  if(w<amt){ toast("Wallet mein $"+amt+" nahi hain (abhi $"+w.toFixed(2)+")"); return false; }
-  x.walletUSD=Math.round((w-amt)*100)/100; x.walletSpentUSD=Number(x.walletSpentUSD||0)+amt;
-  x.walletHistory=Array.isArray(x.walletHistory)?x.walletHistory:[];
-  x.walletHistory.push({text:text,amount:-amt,t:Date.now()});
-  if(x.walletHistory.length>100) x.walletHistory.splice(0,x.walletHistory.length-100);
-  markDirty(); return true;
-}
-function liveSubsAdd(L,n){ if(n<=0) return; L.subs+=n; GS.subs+=n; bump("s",n); checkMilestones(); checkUnlocks(); }
-function liveLikesAdd(L,n){ if(n<=0) return; L.likes+=n; GS.likes+=n; bump("l",n); }
-function liveViewBoost(L,n){ n=Math.round(n); if(n<=0) return; L.viewers+=n; L.peak=Math.max(L.peak,L.viewers); L.totalViewers+=n; GS.views+=n; bump("v",n); }
-function liveVM(L,f,msg){
-  L.viewMult=Math.min(2,Math.max(0.5,(L.viewMult||1)*f));
-  L.viewers=Math.max(5,Math.round(L.viewers*f)); L.peak=Math.max(L.peak,L.viewers);
-  return msg;
-}
-function liveFxMult(L){ var m=L.viewMult||1; if(L.giveaway&&!L.giveaway.done) m*=1.25; return m; }
-
-/* 1) Goal */
-function goalLabel(t,n){ return t==="money"?"💰 $"+n+" kamao":t==="subs"?"👥 "+n+" new subs":"👁 "+fmt(n)+" views"; }
-function goalBonus(t,n){ return t==="money"?Math.round(n*0.07):t==="subs"?Math.round(n*0.28):Math.round(n*0.007); }
-function goalCur(L,G){ return G.type==="money"?(L.earnings||0)-G.base:G.type==="subs"?L.subs-G.base:L.totalViewers-G.base; }
-function liveGoalOpen(){
-  var L=GS.live; if(!L) return;
-  var G=[["money",50],["money",100],["money",250],["money",500],["subs",10],["subs",25],["subs",100],["subs",250],["views",1000],["views",5000]];
-  var h='<div style="font-weight:800;font-size:16px;margin-bottom:4px">🎯 Live Goal</div><div style="font-size:12px;color:#aaa;margin-bottom:6px">Goal poora hone par bonus wallet mein aata hai + confetti 🎉</div>';
-  for(var i=0;i<G.length;i++) h+='<button type="button" class="lxb" data-g="'+i+'">'+goalLabel(G[i][0],G[i][1])+' <span style="float:right;color:#5fe39a">+$'+goalBonus(G[i][0],G[i][1])+'</span></button>';
-  h+='<button type="button" class="lxb gray" id="lgX">Cancel</button>';
-  var ov=liveOv(h), bs=ov.querySelectorAll("[data-g]");
-  for(var j=0;j<bs.length;j++) bs[j].addEventListener("click",function(){
-    var g=G[parseInt(this.getAttribute("data-g"),10)], cur=GS.live; if(!cur){ ov.remove(); return; }
-    cur.goal={type:g[0],target:g[1],base:g[0]==="money"?(cur.earnings||0):g[0]==="subs"?cur.subs:cur.totalViewers,done:false};
-    ov.remove(); renderLiveFx(true); markDirty(); toast("🎯 Goal set: "+goalLabel(g[0],g[1]));
-  });
-  ov.querySelector("#lgX").addEventListener("click",function(){ ov.remove(); });
-}
-
-/* 3) Hype train */
-function hypeAdd(L,pts){
-  var h=L.hype=L.hype||{pts:0,lvl:0,last:0,t0:0,max:0};
-  var tm=L.tier==="VIRAL"?2:L.tier==="TRENDING"?1.5:1;
-  if(h.lvl===0&&(h.pts===0||L.sec-h.t0>HYPE_WIN)){ h.pts=0; h.t0=L.sec; }
-  h.pts+=pts*tm; h.last=L.sec;
-  var nl=0; for(var i=0;i<HYPE_T.length;i++) if(h.pts>=HYPE_T[i]) nl=i+1;
-  if(nl>h.lvl){
-    h.lvl=nl; h.max=Math.max(h.max||0,nl);
-    var b=Math.round(nl*1.5); liveIncome(L,"bonus",b);
-    liveViewBoost(L,L.viewers*0.05*nl);
-    L.chat.push({u:"🚂 HYPE TRAIN",t:"Level "+nl+" • +$"+b+" bonus",hype:true});
-    toast("🚂 Hype Train LV "+nl+" • +$"+b,"gold");
-  }
-}
-/* 7) Pinned super chat + top super chat */
-function livePinMaybe(L,u,t,amt){
-  if(!L.topSc||amt>L.topSc.amt) L.topSc={u:u,amt:amt};
-  if(amt<10) return;
-  var p=L.pin; if(p&&L.sec<p.until&&p.amt>amt) return;
-  L.pin={u:u,t:t,amt:amt,until:L.sec+Math.min(90,10+Math.round(amt*0.6)),id:uid()};
-}
-
-/* 6) Giveaway */
-function liveGiveawayOpen(){
-  var L=GS.live; if(!L) return;
-  if(L.giveaway&&!L.giveaway.done){ toast("Giveaway pehle se chal raha hai"); return; }
-  var P=[5,10,25,50];
-  var h='<div style="font-weight:800;font-size:16px;margin-bottom:4px">🎁 Giveaway</div><div style="font-size:12px;color:#aaa;margin-bottom:6px">Prize aap ke wallet se jata hai. Viewers aur subs barhte hain, chat se winner chuna jata hai.</div>';
-  for(var i=0;i<P.length;i++) h+='<button type="button" class="lxb" data-p="'+P[i]+'">🎁 $'+P[i]+' prize</button>';
-  h+='<button type="button" class="lxb gray" id="lvX">Cancel</button>';
-  var ov=liveOv(h), bs=ov.querySelectorAll("[data-p]");
-  for(var j=0;j<bs.length;j++) bs[j].addEventListener("click",function(){
-    var pz=parseInt(this.getAttribute("data-p"),10), cur=GS.live; if(!cur){ ov.remove(); return; }
-    if(!liveWalletSpend(pz,"Live giveaway prize")) return;
-    cur.giveaway={prize:pz,end:cur.sec+20,entries:0,done:false};
-    cur.chat.push({u:"🎁 GIVEAWAY",t:"$"+pz+" giveaway shuru! Chat mein JOIN likho 🔥",gift:true});
-    ov.remove(); renderLiveScreenChat(); renderLiveFx(true); markDirty(); toast("🎁 Giveaway shuru ho gaya");
-  });
-  ov.querySelector("#lvX").addEventListener("click",function(){ ov.remove(); });
-}
-
-/* 8) Q&A */
-function liveQaToggle(){
-  var L=GS.live; if(!L) return;
-  L.qaOn=!L.qaOn;
-  L.chat.push({u:"❓ Q&A",t:L.qaOn?"Q&A mode ON — viewers sawal bhejenge, jawab do aur likes/subs lo":"Q&A mode OFF",ev:true});
-  renderLiveScreenChat(); updateLiveFxVals(); markDirty();
-}
-function liveQaAnswer(id){
-  var L=GS.live; if(!L) return;
-  var q=null, list=L.qa||[]; for(var i=0;i<list.length;i++) if(list[i].id===id){ q=list[i]; break; }
-  if(!q||q.done) return;
-  var chip="padding:7px 10px;border-radius:99px;border:1px solid #383844;background:#1d1d27;color:#fff;font-size:12px;margin:3px 4px 0 0";
-  var ov=liveOv('<div style="font-weight:800;font-size:16px;margin-bottom:8px">💬 Answer do</div>'
-    +'<div style="border-left:3px solid #50aaff;background:rgba(80,170,255,.1);padding:7px 9px;border-radius:6px;font-size:13px;margin-bottom:10px"><b style="color:#ff8ba3">'+esc(q.u)+'</b><br>'+esc(q.t)+'</div>'
-    +'<input id="qaTxt" maxlength="140" placeholder="Jawab likho (lamba jawab = zyada reward)" style="width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #383844;background:#0d0d13;color:#fff;font-size:14px">'
-    +'<div><button type="button" class="qac" style="'+chip+'">Bohat jald bataunga 😄</button><button type="button" class="qac" style="'+chip+'">Practice aur consistency se hota hai 💪</button></div>'
-    +'<button type="button" class="lxb red" id="qaGo" style="margin-top:12px">SEND ANSWER</button><button type="button" class="lxb gray" id="qaX">Cancel</button>');
-  var inp=ov.querySelector("#qaTxt"), cs=ov.querySelectorAll(".qac");
-  for(var c=0;c<cs.length;c++) cs[c].addEventListener("click",function(){ inp.value=this.textContent; inp.focus(); });
-  ov.querySelector("#qaX").addEventListener("click",function(){ ov.remove(); });
-  ov.querySelector("#qaGo").addEventListener("click",function(){
-    var t=inp.value.trim(); if(!t){ toast("Jawab likho"); return; }
-    var cur=GS.live; if(!cur){ ov.remove(); return; }
-    var qual=t.length>=25?3:(t.length>=10?2:1), lk=Math.round(cur.viewers*0.03*qual)+qual, sb=Math.floor(qual*(1+Math.random()*2));
-    q.done=true; cur.qaAns=(cur.qaAns||0)+1;
-    cur.chat.push({u:(GS.channel&&GS.channel.name)||"You",t:"@"+q.u+" "+t,me:true});
-    cur.thanks=cur.thanks||[]; cur.thanks.push({at:cur.sec+2,u:q.u,t:"👏 Great answer bhai!"});
-    liveLikesAdd(cur,lk); liveSubsAdd(cur,sb);
-    ov.remove(); renderLiveScreenChat(); renderLiveFx(false); markDirty(); save();
-    toast("✓ Answer diya • +"+lk+" likes • +"+sb+" subs");
-  });
-}
-
-/* 5) Live events */
-var LIVE_EVENTS=[
- {t:"📶 Stream lag ho raha hai!",d:2,o:[["Quality kam karo",function(L){return liveVM(L,0.95,"Quality kam ki, stream theek ho gayi 👍");}],["Stream restart karo",function(L){return Math.random()<0.5?liveVM(L,1.12,"Restart ke baad stream smooth! 🔥"):liveVM(L,0.8,"Restart mein kuch viewers chale gaye 😬");}],["Ignore karo",function(L){return liveVM(L,0.82,"Lag ki wajah se viewers kam hue 😤");}]]},
- {t:"🎁 Brand giveaway offer aaya!",d:1,o:[["Accept (+$)",function(L){var a=randInt(20,55); liveIncome(L,"bonus",a); return liveVM(L,0.97,"Brand deal accept: +$"+a+" 💰");}],["Reject karo",function(L){liveSubsAdd(L,Math.round(L.viewers*0.01)+1); return "Fans ko aap ka respect pasand aaya ❤️ (+subs)";}]]},
- {t:"👑 Famous streamer chat mein aaya!",d:1,o:[["Hi bolo 👋",function(L){liveViewBoost(L,L.viewers*0.2); liveSubsAdd(L,randInt(2,6)); return liveVM(L,1.08,"Streamer ne hi bola! Viewers aur subs barhe 🚀");}],["Ignore karo",function(L){return "Streamer chala gaya 😅";}]]},
- {t:"🎤 Mic ki awaaz kharab hai!",d:1,o:[["Settings theek karo",function(L){return Math.random()<0.7?liveVM(L,1.05,"Awaaz saaf ho gayi 🎧"):liveVM(L,0.9,"Settings se aur kharab hua 😬");}],["Aise hi chalao",function(L){return liveVM(L,0.88,"Viewers awaaz se pareshan hue 😤");}]]},
- {t:"💸 Viewers ne $35 Dare challenge diya!",d:1,o:[["Dare accept karo",function(L){if(Math.random()<0.65){liveIncome(L,"bonus",35); liveSubsAdd(L,randInt(3,8)); return "Dare complete! +$35 aur naye subs 🔥";} return liveVM(L,0.88,"Dare fail ho gaya 😂 kuch viewers gaye");}],["Decline karo",function(L){return "Dare chhod diya 🙂";}]]},
- {t:"🔥 Chat 'GG' spam kar rahi hai!",d:0,o:[["Join karo 🔥",function(L){liveLikesAdd(L,Math.round(L.viewers*0.04)+2); return liveVM(L,1.1,"Chat hype! Likes aur viewers barhe 🚀");}],["Chup raho",function(L){return "Chat shaant ho gayi";}]]}
-];
-function liveEventPick(i,auto){
-  var L=GS.live; if(!L||!L.ev) return;
-  var ev=LIVE_EVENTS[L.ev.i]; if(!ev||!ev.o[i]) i=ev?ev.d:0;
-  var msg=ev.o[i][1](L);
-  L.chat.push({u:"⚡ EVENT",t:(auto?"(time khatam) ":"")+msg,ev:true});
-  toast(msg); L.ev=null; L.nextEv=L.sec+randInt(60,110);
-  renderLiveScreenChat(); renderLiveFx(false); markDirty();
-}
-
-/* 2) Raid / Shoutout */
-function liveRaidOpen(){
-  var L=GS.live; if(!L) return;
-  var pool=(typeof ALL_USERS!=="undefined"&&ALL_USERS.length?ALL_USERS:["StreamerOne","StreamerTwo","StreamerThree","StreamerFour"]).slice(), rows=[];
-  while(rows.length<4&&pool.length) rows.push({n:pool.splice(Math.floor(Math.random()*pool.length),1)[0],v:randInt(200,5000)});
-  var h='<div style="font-weight:800;font-size:16px;margin-bottom:4px">📣 Shoutout / Raid</div><div style="font-size:12px;color:#aaa;margin-bottom:6px">Shoutout: live chalti rehti hai. Raid: apne viewers dusre streamer ko bhej kar live end hoti hai (subs + bonus milta hai).</div>';
-  for(var i=0;i<rows.length;i++) h+='<div style="border:1px solid #383844;border-radius:10px;padding:8px 10px;margin-top:6px"><b>'+esc(rows[i].n)+'</b> <span style="color:#999;font-size:11px">• '+fmt(rows[i].v)+' watching</span><div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="lxb" style="margin:0;text-align:center" data-s="'+i+'">📣 Shoutout</button><button type="button" class="lxb red" style="margin:0" data-r="'+i+'">🚀 Raid</button></div></div>';
-  h+='<button type="button" class="lxb gray" id="lrX">Cancel</button>';
-  var ov=liveOv(h), sb=ov.querySelectorAll("[data-s]"), rb=ov.querySelectorAll("[data-r]");
-  for(var a=0;a<sb.length;a++) sb[a].addEventListener("click",function(){
-    var cur=GS.live; if(!cur){ ov.remove(); return; }
-    if(cur.sec-(cur.shoutAt===undefined?-99:cur.shoutAt)<40){ toast("📣 Thori der baad dobara shoutout do"); return; }
-    var r=rows[parseInt(this.getAttribute("data-s"),10)]; cur.shoutAt=cur.sec;
-    liveSubsAdd(cur,randInt(1,3)+Math.round(cur.viewers*0.003)); liveViewBoost(cur,cur.viewers*0.03);
-    cur.viewMult=Math.min(2,(cur.viewMult||1)*1.06);
-    cur.chat.push({u:"📣 SHOUTOUT",t:"Aap ne "+r.n+" ko shoutout diya — unke fans aa gaye!",gift:true});
-    ov.remove(); renderLiveScreenChat(); markDirty(); toast("📣 Shoutout ho gaya");
-  });
-  for(var b=0;b<rb.length;b++) rb[b].addEventListener("click",function(){
-    var r=rows[parseInt(this.getAttribute("data-r"),10)];
-    if(!confirm(r.n+" ko raid karne par live end ho jayegi. Theek hai?")) return;
-    ov.remove(); liveRaidEnd(r.n);
-  });
-  ov.querySelector("#lrX").addEventListener("click",function(){ ov.remove(); });
-}
-function liveRaidEnd(name){
-  var L=GS.live; if(!L) return;
-  var sb=Math.round(L.viewers*0.03)+2, bonus=Math.min(70,Math.round(4+L.viewers*0.007));
-  liveSubsAdd(L,sb); liveIncome(L,"bonus",bonus); L.raidTo=name;
-  toast("🚀 "+name+" ko raid: +"+sb+" subs, +$"+bonus,"gold");
-  endLive();
-}
-
-/* 9) Graph */
-function liveVhSample(vh,n){
-  vh=vh||[]; if(vh.length<=n) return vh.map(function(x){return x.v;});
-  var out=[], st=vh.length/n; for(var i=0;i<n;i++) out.push(vh[Math.floor(i*st)].v); return out;
-}
-function liveGraphSvg(vals,w,h){
-  if(!vals||vals.length<2) return '<div style="font-size:12px;color:#888;padding:18px 0;text-align:center">Graph ke liye thora data chahiye...</div>';
-  var mx=1,i; for(i=0;i<vals.length;i++) if(vals[i]>mx) mx=vals[i];
-  var pts=[]; for(i=0;i<vals.length;i++) pts.push((i/(vals.length-1)*w).toFixed(1)+","+(h-3-(vals[i]/mx)*(h-10)).toFixed(1));
-  return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto;display:block"><polygon points="0,'+h+' '+pts.join(" ")+' '+w+','+h+'" fill="rgba(255,45,85,.2)"/><polyline points="'+pts.join(" ")+'" fill="none" stroke="#ff2d55" stroke-width="2"/></svg>';
-}
-function liveGraphOpen(){
-  var L=GS.live; if(!L) return;
-  var vals=liveVhSample(L.vh,80), sum=0; for(var i=0;i<vals.length;i++) sum+=vals[i];
-  var avg=vals.length?Math.round(sum/vals.length):0;
-  var ov=liveOv('<div style="font-weight:800;font-size:16px;margin-bottom:8px">📈 Live Stats</div>'
-    +liveGraphSvg(vals,340,120)
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px;color:#bbb">'
-    +'<div>👁 Abhi: <b style="color:#fff">'+fmt(L.viewers)+'</b></div><div>🔝 Peak: <b style="color:#fff">'+fmt(L.peak)+'</b></div>'
-    +'<div>📊 Average: <b style="color:#fff">'+fmt(avg)+'</b></div><div>⏱ Peak time: <b style="color:#fff">'+liveClock(L.peakAt||0)+'</b></div>'
-    +'<div>💰 Earned: <b style="color:#fff">$'+(L.earnings||0).toFixed(2)+'</b></div><div>🚂 Hype max: <b style="color:#fff">LV '+((L.hype&&L.hype.max)||0)+'</b></div></div>'
-    +'<button type="button" class="lxb gray" id="lgrX" style="margin-top:12px">Close</button>');
-  ov.querySelector("#lgrX").addEventListener("click",function(){ ov.remove(); });
-}
-
-/* 10) Clips -> Shorts when live ends */
-function liveClip(){
-  var L=GS.live; if(!L) return;
-  if(L.sec-(L.clipAt===undefined?-99:L.clipAt)<15){ toast("✂️ Thori der baad dobara clip karo"); return; }
-  L.clips=L.clips||[]; if(L.clips.length>=5){ toast("✂️ Ek live mein max 5 clips"); return; }
-  L.clipAt=L.sec; L.clips.push({sec:liveSecs(L.sec),v:L.viewers});
-  L.chat.push({u:"✂️ CLIP",t:"Clip saved at "+liveClock(liveSecs(L.sec))+" • live end par Short ban jayegi",gift:true});
-  renderLiveScreenChat(); markDirty(); toast("✂️ Clip saved");
-}
-function liveClipsToShorts(L){
-  var cl=(L.clips||[]).slice().sort(function(a,b){return b.v-a.v;}).slice(0,3), n=0;
-  for(var k=0;k<cl.length;k++){
-    var title="✂️ "+L.title+" • Clip "+(k+1);
-    var v={id:uid(),type:"short",cat:L.cat,sub:L.sub,title:title,desc:"Live clip from: "+L.title,tags:["#LiveClip","#Shorts"],videoUrl:"",thumb:L.thumbnail||defaultThumb(L.cat,L.sub,title,true),dur:randInt(15,58),createdAt:Date.now(),views:0,likes:0,comments:[],cc:0,subsGained:0,watchHours:0,earnings:0,shortsViews:0,shares:0,performance:(L.tier||"NORMAL"),viralChance:30,viralReason:"Live clip",backgroundAnalytics:true,likedByMe:false,visibility:"public",publishedAt:Date.now()};
-    GS.shorts.unshift(v); n++;
-  }
-  if(n){ notify("✂️",n+" live clip"+(n>1?"s":"")+" Shorts mein add ho gayi!",true); try{ startGrowth(); }catch(e){} }
-  return n;
-}
-
-/* ---- fx strip (goal, hype, pin, giveaway, event, trolls, Q&A) ---- */
-function renderLiveFx(force){
-  var box=$("liveFxBox"); if(!box) return;
-  var L=GS.live, parts=[], sig=[], i;
-  if(L){
-    var G=L.goal;
-    if(G){ sig.push("g"+(G.done?1:0)+G.target+G.type); parts.push(G.done?'<div class="fx goal"><div class="fxh">✅ GOAL REACHED! 🎉</div></div>':'<div class="fx goal"><div class="fxh"><span>🎯 '+goalLabel(G.type,G.target)+'</span><span class="rt" id="fxGoalTxt"></span></div><div class="bar"><i id="fxGoalBar"></i></div></div>'); }
-    if(L.hype&&L.hype.lvl>0){ sig.push("h"); parts.push('<div class="fx hype"><div class="fxh"><span>🚂 HYPE TRAIN LV <b id="fxHypeLv"></b></span><span class="rt" id="fxHypeT"></span></div><div class="bar"><i id="fxHypeBar"></i></div></div>'); }
-    if(L.pin&&L.sec<L.pin.until){ sig.push("p"+L.pin.id); parts.push('<div class="fx pin"><div class="fxh"><span>📌 PINNED $'+L.pin.amt+'</span><span class="rt" id="fxPinT"></span></div><div style="margin-top:3px"><b style="color:#ff8ba3">'+esc(L.pin.u)+'</b> '+esc(L.pin.t)+'</div></div>'); }
-    var V=L.giveaway;
-    if(V){ sig.push("v"+(V.done?1:0)); parts.push(V.done?'<div class="fx giv"><div class="fxh">🏆 '+esc(V.winner||"")+' ne $'+V.prize+' jeete!</div></div>':'<div class="fx giv"><div class="fxh"><span>🎁 GIVEAWAY $'+V.prize+'</span><span class="rt" id="fxGivT"></span></div></div>'); }
-    if(L.ev&&LIVE_EVENTS[L.ev.i]){
-      var E=LIVE_EVENTS[L.ev.i]; sig.push("e"+L.ev.id);
-      var eb=""; for(i=0;i<E.o.length;i++) eb+='<button type="button" data-act="live-ev" data-i="'+i+'">'+esc(E.o[i][0])+'</button>';
-      parts.push('<div class="fx ev"><div class="fxh"><span>⚡ '+esc(E.t)+'</span><span class="rt" id="fxEvT"></span></div><div class="evb">'+eb+'</div></div>');
-    }
-    var qa=(L.qa||[]).filter(function(x){return !x.done;}).slice(0,1);
-    if(qa.length){ sig.push("q"+qa[0].id); parts.push('<div class="fx qa"><div class="fxh">❓ VIEWER QUESTION</div><div class="row"><div class="tx"><b style="color:#ff8ba3">'+esc(qa[0].u)+'</b> '+esc(qa[0].t)+'</div><button type="button" class="red" data-act="live-qa-ans" data-id="'+qa[0].id+'">💬 Answer</button><button type="button" data-act="live-qa-skip" data-id="'+qa[0].id+'">Skip</button></div></div>'); }
-  }
-  var sg=sig.join("|"); if(!force&&sg===fxSig) return;
-  fxSig=sg; box.innerHTML=parts.join(""); updateLiveFxVals();
-}
-function updateLiveFxVals(){
-  var L=GS.live; if(!L) return;
-  function set(id,v){ var e=$(id); if(e) e.textContent=v; }
-  function wd(id,p){ var e=$(id); if(e) e.style.width=Math.max(0,Math.min(100,p))+"%"; }
-  var G=L.goal;
-  if(G&&!G.done){ var c=Math.max(0,goalCur(L,G)); set("fxGoalTxt",(G.type==="money"?"$"+c.toFixed(0)+" / $"+G.target:fmt(c)+" / "+fmt(G.target))+" • bonus $"+goalBonus(G.type,G.target)); wd("fxGoalBar",c*100/G.target); }
-  var h=L.hype;
-  if(h&&h.lvl>0){ set("fxHypeLv",h.lvl); set("fxHypeT",Math.max(0,HYPE_WIN-(L.sec-h.last))+"s"); var pv=HYPE_T[h.lvl-1], nx=HYPE_T[Math.min(h.lvl,HYPE_T.length-1)]; wd("fxHypeBar",h.lvl>=HYPE_T.length?100:(h.pts-pv)*100/(nx-pv)); }
-  if(L.pin) set("fxPinT",Math.max(0,L.pin.until-L.sec)+"s");
-  if(L.giveaway&&!L.giveaway.done) set("fxGivT",fmt(L.giveaway.entries)+" entries • "+Math.max(0,L.giveaway.end-L.sec)+"s");
-  if(L.ev) set("fxEvT",Math.max(0,L.ev.end-L.sec)+"s");
-  set("ltQa","❓ Q&A: "+(L.qaOn?"ON":"OFF"));
-}
-
-/* per-tick logic for all extras */
-function liveFeaturesTick(L){
-  var S=Math.max(1000,GS.subs), i;
-  L.vh=L.vh||[]; L.vh.push({s:L.sec,v:L.viewers});
-  if(L.vh.length>300) L.vh=L.vh.filter(function(_,k){return k%2===0;});
-  if(L.viewers>=L.peak) L.peakAt=liveSecs(L.sec);
-  L.viewMult=(L.viewMult||1)+(1-(L.viewMult||1))*0.02;
-  /* goal */
-  var G=L.goal;
-  if(G&&!G.done){ if(goalCur(L,G)>=G.target){ G.done=true; G.doneAt=L.sec; var gb=goalBonus(G.type,G.target); liveIncome(L,"bonus",gb); L.chat.push({u:"🎯 GOAL",t:"Goal poora! +$"+gb+" bonus 🎉",hype:true}); toast("🎯 Goal reached! +$"+gb,"gold"); liveConfetti(); sfx("mile"); } }
-  else if(G&&G.done&&L.sec-G.doneAt>8) L.goal=null;
-  /* hype train expiry */
-  var h=L.hype;
-  if(h){
-    if(h.lvl>0&&L.sec-h.last>HYPE_WIN){ L.chat.push({u:"🚂 HYPE TRAIN",t:"Khatam hui at LV "+h.lvl,hype:true}); h.lvl=0; h.pts=0; }
-    else if(h.lvl===0&&h.pts>0&&L.sec-h.t0>HYPE_WIN) h.pts=0;
-  }
-  /* pin expiry */
-  if(L.pin&&L.sec>=L.pin.until) L.pin=null;
-  /* giveaway */
-  var V=L.giveaway;
-  if(V&&!V.done){
-    V.entries+=Math.max(1,Math.round(L.viewers*0.04*rand(0.5,1.5)));
-    if(L.sec%5===0) L.chat.push({u:liveUser(L),t:"JOIN 🎁"});
-    if(L.sec>=V.end){
-      V.done=true; V.doneAt=L.sec; V.winner=liveUser(L);
-      var sb=Math.max(1,Math.round(V.entries*0.08)); liveSubsAdd(L,sb); liveViewBoost(L,L.viewers*0.1);
-      L.chat.push({u:"🎁 GIVEAWAY",t:V.winner+" ne $"+V.prize+" jeet liye! 🏆 (+"+sb+" new subs)",gift:true});
-      toast("🏆 Giveaway winner: "+V.winner,"gold"); liveConfetti();
-    }
-  } else if(V&&V.done&&L.sec-V.doneAt>8) L.giveaway=null;
-  /* random event */
-  if(L.nextEv===undefined) L.nextEv=L.sec+45;
-  if(!L.ev&&L.sec>=L.nextEv){
-    var ei=Math.floor(Math.random()*LIVE_EVENTS.length); L.ev={id:uid(),i:ei,end:L.sec+25};
-    L.chat.push({u:"⚡ EVENT",t:LIVE_EVENTS[ei].t,ev:true});
-  } else if(L.ev&&L.sec>=L.ev.end) liveEventPick(LIVE_EVENTS[L.ev.i].d,true);
-  /* Q&A */
-  if(L.qaOn){
-    var qp=(L.qa||[]).filter(function(x){return !x.done;});
-    if(qp.length<2&&Math.random()<0.1){ L.qa=L.qa||[]; L.qa.push({id:uid(),u:liveUser(L),t:pick(LIVE_QA),at:L.sec,done:false}); }
-  }
-  if(L.qa){ for(i=0;i<L.qa.length;i++) if(L.sec-L.qa[i].at>40) L.qa[i].done=true; L.qa=L.qa.filter(function(x){return !x.done;}); }
-  /* incoming raid */
-  if((L.raidsIn||0)<2&&Math.random()<0.004){
-    L.raidsIn=(L.raidsIn||0)+1;
-    var rn=pick(typeof ALL_USERS!=="undefined"&&ALL_USERS.length?ALL_USERS:["BigStreamer"]), rc=Math.round(Math.max(30,S*0.01)*rand(0.5,2));
-    liveViewBoost(L,rc); liveSubsAdd(L,Math.round(rc*0.02)); L.viewMult=Math.min(2,(L.viewMult||1)*1.08);
-    L.chat.push({u:"🚀 RAID",t:rn+" ne "+fmt(rc)+" viewers ke saath raid kiya!",hype:true});
-    toast("🚀 Raid from "+rn+" • +"+fmt(rc)+" viewers","gold");
-  }
-  renderLiveFx(false); updateLiveFxVals();
-}
-
 function liveTick(){
   var L=GS.live; if(!L) return;
+  liveFix(L);
   L.sec++;
   var gta=isGtaLive(L), S=Math.max(1000,GS.subs);
   /* a live can start catching fire while you stream */
-  if(!gta&&L.tier!=="VIRAL"&&L.sec%6===0&&Math.random()<0.16){
+  if(!gta&&L.tier!=="VIRAL"&&L.sec%12===0&&Math.random()<0.18){
     L.tier=L.tier==="NORMAL"?"GOOD":(L.tier==="GOOD"?"TRENDING":"VIRAL");
     if(L.tier==="TRENDING"||L.tier==="VIRAL") notify("🚀",L.tier==="VIRAL"?"Your live is going VIRAL! 🔥":"Your live is TRENDING!",true);
   }
-  var mult=liveTierMult(L.tier)*liveFxMult(L);
+  var mult=liveTierMult(L.tier);
+  /* viewers: ramp-up, slow waves (prime time), long-stream fatigue and sudden spikes (raids/shares) */
   var ramp=1-Math.exp(-L.sec/(gta?5:16));
+  var wave=1+0.18*Math.sin(L.sec/70);
+  var fatigue=L.sec>600?Math.max(0.6,1-(L.sec-600)/5000):1;
+  if(L.spike>0) L.spike--; else if(Math.random()<0.012) L.spike=6+Math.floor(Math.random()*8);
+  var boost=L.spike>0?1.45:1;
   var base=Math.max(20,S*0.012);
-  var target=Math.round(base*mult*(0.3+0.9*ramp)*(0.9+Math.random()*0.2));
+  var target=Math.round(base*mult*(0.3+0.9*ramp)*wave*fatigue*boost*(0.92+Math.random()*0.16));
   L.viewers=Math.max(5,Math.round(L.viewers+(target-L.viewers)*0.5));
   L.peak=Math.max(L.peak,L.viewers);
-  /* every number below follows the same funnel: views > likes > comments */
-  var viewGain=Math.max(1,Math.round(L.viewers*(0.06+Math.random()*0.08)));
+  /* funnel (1 tick = 30 live seconds): views > likes > comments */
+  var viewGain=Math.max(1,Math.round(L.viewers*(0.03+Math.random()*0.04)));
   var newTotal=L.totalViewers+viewGain;
   var likeGain=Math.round(viewGain*(0.04+Math.random()*0.04));
   likeGain=Math.min(likeGain,Math.max(0,Math.floor(newTotal*0.08)-L.likes));
@@ -3302,11 +2934,43 @@ function liveTick(){
   if(subGain){ checkMilestones(); checkUnlocks(); }
 
   /* chat: comes from the category you selected (GTA 6 gets its own pool) */
-  var pool=livePool(L), n=Math.max(1,Math.min(5,Math.round(L.viewers/2500)+1));
-  for(var ci=0;ci<n;ci++) L.chat.push({u:liveUser(L),t:pick(pool)});
-  liveEarnTick(L);
-  liveThanksTick(L);
-  liveFeaturesTick(L);
+  var pool=livePool(L), n=Math.max(1,Math.min(4,Math.round(L.viewers/3000)+1));
+  for(var ci=0;ci<n;ci++) liveSay({u:liveUser(L),t:pick(pool)});
+
+  /* ---- money (monetized channels only) ---- */
+  if(GS.monetized){
+    /* 1. live ads: about $2.5 per 1,000 views */
+    L.adCarry+=viewGain*0.0025*(0.7+Math.random()*0.6)*(gta?1.3:1);
+    if(L.adCarry>=0.01){ var adc=Math.floor(L.adCarry*100)/100; L.adCarry-=adc; addLiveIncome("ads",adc); }
+    var V=L.viewers, scale=1+Math.log10(Math.max(1,V/1000))*0.35;
+    /* 2. Super Chats (can be replied to; replying boosts the next ones) */
+    var pSc=Math.min(0.25,0.012+V/150000)*(L.scBoost>0?2:1);
+    if(L.scBoost>0) L.scBoost--;
+    if(Math.random()<pSc){
+      var amt=Math.max(1,Math.round(pick([1,2,5,5,10,10,20,50,100])*scale));
+      addLiveIncome("sc",amt);
+      liveSay({u:liveUser(L),t:pick(LIVE_SC_TEXT),sc:amt});
+    }
+    /* 3. Super Stickers */
+    if(Math.random()<Math.min(0.2,0.02+V/120000)){
+      var sa=Math.max(1,Math.round(pick([1,2,5,10])*scale));
+      addLiveIncome("stickers",sa);
+      liveSay({u:liveUser(L),t:pick(["Sticker bhej raha hun 🎁","Support! 💖","Mast stream 🔥"]),sc:sa,st:"🎁",tip:true});
+    }
+    /* 4. memberships and gifted memberships ($4.99 each) */
+    if(Math.random()<Math.min(0.1,0.004+V/400000)){
+      var who=liveUser(L);
+      if(Math.random()<0.15){ var gift=pick([5,10,20]), ga=Math.round(gift*4.99*100)/100; addLiveIncome("members",ga); liveSay({u:who,t:"🎁 ne "+gift+" memberships gift ki! (+$"+fmt(Math.round(ga))+")",creator:true}); }
+      else { addLiveIncome("members",4.99); liveSay({u:who,t:"🎉 channel member ban gaya! (+$4.99)",creator:true}); }
+    }
+    /* 5. sponsor offers (accept / decline) */
+    if(L.offer){ if(--L.offer.ttl<=0){ L.offer=null; renderLiveOffer(); } }
+    else if(L.sec>20&&V>=300&&Math.random()<0.006){
+      L.offer={brand:pick(LIVE_BRANDS),amt:Math.max(25,Math.round(Math.min(V,50000)*0.05*(0.6+Math.random()*0.9))),ttl:40};
+      renderLiveOffer(); notify("🤝","Sponsor offer aaya: "+L.offer.brand+" ($"+fmt(L.offer.amt)+")",true);
+    }
+  }
+
   /* poll votes */
   var P=L.poll;
   if(P&&!P.ended){
@@ -3314,12 +2978,12 @@ function liveTick(){
     for(wi=0;wi<P.w.length;wi++) wt+=P.w[wi];
     for(wi=0;wi<P.o.length;wi++) P.o[wi].v+=Math.round(add*P.w[wi]/wt*(0.7+Math.random()*0.6));
     P.total=0; for(wi=0;wi<P.o.length;wi++) P.total+=P.o[wi].v;
-    if(L.sec%4===0){ var vi=Math.floor(Math.random()*P.o.length); L.chat.push({u:liveUser(L),t:"🗳 voted: "+P.o[vi].t}); }
+    if(L.sec%4===0){ var vi=Math.floor(Math.random()*P.o.length); liveSay({u:liveUser(L),t:"🗳 voted: "+P.o[vi].t}); }
   }
   if(L.chat.length>60) L.chat.splice(0,L.chat.length-60);
   renderLiveScreenChat(); syncLiveUI(); updateLivePollBars();
   markDirty();
-  if(L.sec%5===0) save();
+  if(L.sec%10===0) save();
 }
 
 /* ---------- live poll ---------- */
@@ -3388,21 +3052,11 @@ function showLiveSummary(rec){
   var ov=document.createElement("div");
   ov.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px";
   function cell(v,l,c){ return '<div style="background:#1b1b24;border:1px solid #2c2c38;border-radius:12px;padding:10px 6px;text-align:center"><div style="font-size:19px;font-weight:800;'+(c?'color:'+c:'')+'">'+v+'</div><div style="font-size:9.5px;letter-spacing:1px;color:#999;margin-top:2px">'+l+'</div></div>'; }
-  var incTxt="";
-  if(rec.inc&&rec.earnings){
-    var I=rec.inc;
-    incTxt='<div style="margin-top:10px;font-size:12px;color:#bbb;line-height:1.7">💰 Super Chats: <b style="color:#fff">$'+(I.sc||0).toFixed(2)+'</b> • 🎁 Gifts: <b style="color:#fff">$'+(I.gift||0).toFixed(2)+'</b><br>🏅 Members: <b style="color:#fff">$'+(I.member||0).toFixed(2)+'</b> • 📺 Ads: <b style="color:#fff">$'+(I.ads||0).toFixed(2)+'</b>'+(I.brand?' • 🤝 Brand: <b style="color:#fff">$'+I.brand.toFixed(2)+'</b>':'')+(I.bonus?'<br>🏆 Bonus (goal/hype/events/raid): <b style="color:#fff">$'+I.bonus.toFixed(2)+'</b>':'')+'<br><span style="color:#5fe39a">✓ Creator Wallet mein add ho gaya</span></div>';
-  }
-  var exTxt="";
-  if(rec.vh&&rec.vh.length>1) exTxt+='<div style="margin-top:12px;font-size:10.5px;color:#999;letter-spacing:1px">📈 VIEWERS GRAPH</div>'+liveGraphSvg(rec.vh,340,90);
-  var hl=[];
-  if(rec.peakAt) hl.push('🔝 Peak time: <b style="color:#fff">'+liveClock(rec.peakAt)+'</b>');
-  if(rec.topSc) hl.push('💰 Biggest super chat: <b style="color:#fff">$'+rec.topSc.amt+'</b> from '+esc(rec.topSc.u));
-  if(rec.hypeMax) hl.push('🚂 Hype Train max: <b style="color:#fff">LV '+rec.hypeMax+'</b>');
-  if(rec.clips) hl.push('✂️ <b style="color:#fff">'+rec.clips+'</b> clip(s) Shorts mein add hui');
-  if(rec.qaAns) hl.push('❓ Q&A answers: <b style="color:#fff">'+rec.qaAns+'</b>');
-  if(rec.raid) hl.push('🚀 Raided: <b style="color:#fff">'+esc(rec.raid)+'</b>');
-  if(hl.length) exTxt+='<div style="margin-top:10px;font-size:12px;color:#bbb;line-height:1.7">'+hl.join('<br>')+'</div>';
+  function row(l,v){ return '<div style="display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0"><span style="color:#aaa">'+l+'</span><b>$'+fmt(Math.round(v))+'</b></div>'; }
+  var inc=rec.income||{ads:0,sc:0,stickers:0,members:0,sponsor:0};
+  var money='<div style="margin-top:12px;background:#1b1b24;border:1px solid #2c2c38;border-radius:12px;padding:10px 12px"><div style="font-size:10px;letter-spacing:1px;color:#999;margin-bottom:4px">💰 LIVE EARNINGS</div>'
+    +row("📺 Ads",inc.ads)+row("💬 Super Chats",inc.sc)+row("🎁 Stickers",inc.stickers)+row("⭐ Members",inc.members)+row("🤝 Sponsors",inc.sponsor)
+    +'<div style="display:flex;justify-content:space-between;font-size:14px;padding-top:6px;margin-top:4px;border-top:1px solid #2c2c38"><b>Total</b><b style="color:#5fe39a">$'+fmt(Math.round(rec.earnings||0))+'</b></div></div>';
   var pollTxt="";
   if(rec.polls&&rec.polls.length){
     var pl=rec.polls[rec.polls.length-1], win=pl.o[0]; for(var i=1;i<pl.o.length;i++) if(pl.o[i].v>win.v) win=pl.o[i];
@@ -3410,12 +3064,12 @@ function showLiveSummary(rec){
   }
   ov.innerHTML='<div style="background:#14141c;color:#fff;border:1px solid #383844;border-radius:16px;padding:18px;width:100%;max-width:380px;max-height:92vh;overflow:auto">'
     +'<div style="font-weight:800;font-size:16px">⏹ Live ended</div>'
-    +'<div style="font-size:12px;color:#aaa;margin:4px 0 12px">'+esc(rec.title)+' • ⏱ Live time '+liveClock(rec.duration)+' (H:MM:SS) • '+liveTierLabel(rec.tier)+'</div>'
+    +'<div style="font-size:12px;color:#aaa;margin:4px 0 12px">'+esc(rec.title)+' • ⏱ '+fmtClock(rec.duration)+' • '+liveTierLabel(rec.tier)+'</div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
     +cell(fmt(rec.peak),"🔝 PEAK VIEWERS","#ffc400")+cell(fmt(rec.totalViewers),"👁 TOTAL VIEWS")
     +cell(fmt(rec.likes),"👍 LIKES")+cell(fmt(rec.comments),"💬 COMMENTS")
-    +cell("+"+fmt(rec.subs),"👥 NEW SUBS","#5fe39a")+cell(rec.earnings?("$"+Number(rec.earnings).toFixed(2)):"—","💰 WALLET EARNED","#ffc400")
-    +'</div>'+incTxt+exTxt+pollTxt
+    +cell("+"+fmt(rec.subs),"👥 NEW SUBS","#5fe39a")+cell(String(rec.repliedCount||0),"↩ SC REPLIES")
+    +'</div>'+money+pollTxt
     +'<button id="lsDone" type="button" style="width:100%;margin-top:14px;padding:12px;border-radius:10px;border:0;background:#ff2d55;color:#fff;font-weight:800">DONE</button>'
     +'<button id="lsDel" type="button" style="width:100%;margin-top:6px;padding:11px;border-radius:10px;border:0;background:#2a2a36;color:#ff8094">🗑 Delete this live</button></div>';
   document.body.appendChild(ov);
@@ -3433,31 +3087,22 @@ function deleteLiveRecord(id){
 }
 function endLive(){
   var L=GS.live; if(!L) return;
+  liveFix(L);
   if(L.poll&&!L.poll.ended) endLivePoll(true);
-  var clipN=0; try{ clipN=liveClipsToShorts(L); }catch(e){ console.error(e); }
   var rec={
     id:uid(), title:L.title, cat:L.cat, sub:L.sub, date:L.startedAt, endedAt:Date.now(), analyticsLastAt:Date.now(),
-    duration:liveSecs(L.sec), liveClock:true, peak:L.peak, totalViewers:L.totalViewers, likes:L.likes, comments:L.comments, subs:L.subs,
-    tier:L.tier||"NORMAL", earnings:L.earnings||0, inc:L.inc||null, polls:(L.polls||[]).slice(),
-    thumbnail:L.thumbnail||"", backgroundAnalytics:(L.backgroundAnalytics!==false),
-    raid:L.raidTo||"", vh:liveVhSample(L.vh,60), peakAt:L.peakAt||0, topSc:L.topSc||null, hypeMax:(L.hype&&L.hype.max)||0, clips:clipN, qaAns:L.qaAns||0
+    duration:L.sec*LIVE_X, liveClock:true, peak:L.peak, totalViewers:L.totalViewers, likes:L.likes, comments:L.comments, subs:L.subs,
+    tier:L.tier||"NORMAL", earnings:L.earnings||0, income:L.income, repliedCount:L.repliedCount||0, polls:(L.polls||[]).slice(),
+    thumbnail:L.thumbnail||"", backgroundAnalytics:(L.backgroundAnalytics!==false)
   };
   GS.liveHistory.unshift(rec);
   if(GS.liveHistory.length>20) GS.liveHistory.length=20;
-  if(L.earnings>0){
-    try{
-      var wx=GS.ctExtra=GS.ctExtra||{}; wx.walletHistory=Array.isArray(wx.walletHistory)?wx.walletHistory:[];
-      wx.walletHistory.push({text:"Live earnings: "+L.title,amount:Math.round(L.earnings*100)/100,t:Date.now()});
-      if(wx.walletHistory.length>100) wx.walletHistory.splice(0,wx.walletHistory.length-100);
-    }catch(e){}
-  }
-  GS.live=null; scBoxSig=""; fxSig="";
-  var fxb=$("liveFxBox"); if(fxb) fxb.innerHTML="";
-  var scb=$("liveScBox"); if(scb) scb.innerHTML="";
+  GS.live=null;
   document.body.classList.remove("inLive");
   $("liveScreen").classList.remove("on");
   var pb=$("livePollBox"); if(pb) pb.innerHTML="";
-  notify("🔴","Live ended: +"+fmt(L.subs)+" subscribers"+(L.earnings>0?" • $"+L.earnings.toFixed(2)+" added to wallet":"")+".",true);
+  var ob=$("liveOfferBox"); if(ob) ob.innerHTML="";
+  notify("🔴","Live ended: +"+fmt(L.subs)+" subscribers"+(L.earnings?(" • $"+fmt(Math.round(L.earnings))+" earned"):"")+".",true);
   markDirty(); save();
   if(curPage==="home") renderHome();
   showLiveSummary(rec);
@@ -4011,17 +3656,10 @@ document.addEventListener("click",function(e){
     case "ls-start": startLive(); break;
     case "live-open": openLiveScreen(); break;
     case "live-end": endLive(); break;
-    case "live-sc-reply": liveScReply(el.getAttribute("data-id")); break;
-    case "live-goal": liveGoalOpen(); break;
-    case "live-giveaway": liveGiveawayOpen(); break;
-    case "live-qa": liveQaToggle(); break;
-    case "live-clip": liveClip(); break;
-    case "live-raid": liveRaidOpen(); break;
-    case "live-graph": liveGraphOpen(); break;
-    case "live-ev": liveEventPick(parseInt(el.getAttribute("data-i"),10),false); break;
-    case "live-qa-ans": liveQaAnswer(id); break;
-    case "live-qa-skip": if(GS.live){ var qs=GS.live.qa||[]; for(var qi=0;qi<qs.length;qi++) if(qs[qi].id===id) qs[qi].done=true; GS.live.qa=qs.filter(function(x){return !x.done;}); renderLiveFx(false); } break;
     case "live-poll": openLivePollMaker(); break;
+    case "live-sc-reply": openScReply(Number(el.getAttribute("data-n"))); break;
+    case "live-offer-accept": liveOfferAnswer(true); break;
+    case "live-offer-decline": liveOfferAnswer(false); break;
     case "live-poll-end": endLivePoll(false); break;
     case "live-poll-close": if(GS.live){ GS.live.poll=null; renderLivePoll(); markDirty(); } break;
     case "live-delete":{
@@ -5195,7 +4833,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  try{var pj0=document.getElementById('ctCloudProj');if(pj0)pj0.textContent='Firebase: '+config.projectId+' • site: '+location.hostname;}catch(e){}
  var gate=document.getElementById('ctCloudGate'), form=document.getElementById('ctCloudForm'), email=document.getElementById('ctCloudEmail'), pass=document.getElementById('ctCloudPassword'), submit=document.getElementById('ctCloudSubmit'), googleBtn=document.getElementById('ctCloudGoogle'), toggle=document.getElementById('ctCloudToggle'), reset=document.getElementById('ctCloudReset'), msg=document.getElementById('ctCloudMessage'), badge=document.getElementById('ctCloudSyncBadge');
  var isSignup=false, auth=null, db=null, currentUser=null, ready=false, applyingCloud=false, syncTimer=null, lastCloudJSON='', originalSave=null, retryTimer=null;
- var restoring=false, restoringUid=null, recover=document.getElementById('ctCloudRecover'), retryBtn=document.getElementById('ctCloudRetry'), switchBtn=document.getElementById('ctCloudSwitch'), outBtn=document.getElementById('ctCloudSignOutBtn'), toolsBox=document.getElementById('ctCloudTools');
+ var connTimer=null, optimistic=false, restoring=false, restoringUid=null, recover=document.getElementById('ctCloudRecover'), retryBtn=document.getElementById('ctCloudRetry'), switchBtn=document.getElementById('ctCloudSwitch'), outBtn=document.getElementById('ctCloudSignOutBtn'), toolsBox=document.getElementById('ctCloudTools');
  var lastLoadedSchema=0,pushing=false,cloudDirty=false,lastPushAt=0,lastLoadedTs=0,failNotified=false,MIN_GAP=15000,stuck=false,authHeard=false,watchdog=null,offlineBtn=document.getElementById('ctCloudOffline'),fileImpBtn=document.getElementById('ctCloudFileImport');
  function friendly(e){
   var c=(e&&e.code)||'',m={
@@ -5259,10 +4897,11 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  }
  function loadFirebase(){
   if(window.__ctFirebase)return Promise.resolve(window.__ctFirebase);
-  return withTimeout(loadModular(),15000,'Firebase SDK').catch(function(e){console.warn('modular SDK failed, falling back to compat',e);return withTimeout(loadCompat(),20000,'Firebase SDK');});
+  return withTimeout(loadModular(),12000,'Firebase SDK').catch(function(e){console.warn('modular SDK failed, falling back to compat',e);return withTimeout(loadCompat(),20000,'Firebase SDK');});
  }
  function showStuck(text){
-  stuck=true;message(text+'\n\nRELOAD dabao. Phir bhi na chale to RESET LOGIN CACHE dabao, ya CONTINUE OFFLINE se bina cloud ke app chalao.');status('connection problem');showGate(true);
+  stuck=true;clearInterval(connTimer);
+  if(optimistic){status('cloud connect nahi hua · tap = retry');message(text);return;}message(text+'\n\nRELOAD dabao. Phir bhi na chale to RESET LOGIN CACHE dabao, ya CONTINUE OFFLINE se bina cloud ke app chalao.');status('connection problem');showGate(true);
   if(retryBtn)retryBtn.textContent='RELOAD';if(switchBtn)switchBtn.textContent='RESET LOGIN CACHE';if(offlineBtn)offlineBtn.style.display='block';showRecover(true);
  }
  function clearStuck(){stuck=false;if(retryBtn)retryBtn.textContent='RETRY';if(switchBtn)switchBtn.textContent='SIGN OUT / SWITCH';if(offlineBtn)offlineBtn.style.display='none';showRecover(false);}
@@ -5491,13 +5130,16 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  }
  function start(){
   if(!gate||!form)return;
-  showGate(true);status('connecting…');
+  optimistic=!!getOwner();   /* this device was signed in before: don't block the app while Firebase connects */
+  showGate(!optimistic);status('connecting…');
   if(configMissing){message('Firebase config abhi paste nahi hui. HTML mein "NEW FIREBASE CONFIG" wali line mein apni new Firebase web app ki values paste karo.');status('config missing');return;}
   if(location.protocol==='file:'){message('Firebase login file:// se kaam nahi karta. Is page ko hosting (Firebase Hosting / Netlify / Vercel / GitHub Pages) ya localhost par kholo.');status('open via https');return;}
+  var t0=Date.now();connTimer=setInterval(function(){if(authHeard||stuck){clearInterval(connTimer);return;}var sec=Math.round((Date.now()-t0)/1000);message('Firebase se connect ho raha hai… '+sec+'s'+(sec>8?'\n(Net slow hai, thora intezar karo)':''));status('connecting… '+sec+'s');},1000);
   message('Firebase se connect ho raha hai…');
   loadFirebase().then(function(fbObj){firebase=fbObj;initFirebase();}).catch(function(e){console.error('Firebase SDK',e);showStuck('Firebase SDK load nahi hua ('+(e&&e.message||e)+'). Internet check karo.');});
  }
  function initFirebase(){
+  clearInterval(connTimer);message('Login check ho raha hai…');
   try{
    if(!firebase.apps.length)firebase.initializeApp(config);
    auth=firebase.auth();db=firebase.firestore();
@@ -5594,7 +5236,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  document.addEventListener('visibilitychange',function(){if(document.hidden)flushCloud();});
  window.addEventListener('online',function(){if(currentUser&&ready)queueCloud();});
  window.addEventListener('pagehide',function(){flushCloud();});
- if(badge){badge.style.cursor='pointer';badge.addEventListener('click',function(){if(currentUser&&ready){cancelQueue();pushCloud(true);}else if(auth&&auth.currentUser){restoreCloud(auth.currentUser);}});}
+ if(badge){badge.style.cursor='pointer';badge.addEventListener('click',function(){if(currentUser&&ready){cancelQueue();pushCloud(true);}else if(auth&&auth.currentUser){restoreCloud(auth.currentUser);}else if(stuck||!authHeard){location.reload();}});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
