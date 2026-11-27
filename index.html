@@ -4843,6 +4843,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    'auth/cancelled-popup-request':'Google window band ho gayi. Dobara try karo.',
    'auth/operation-not-supported-in-this-environment':'Ye browser Google popup login support nahi karta. Chrome mein kholo ya Email se login karo.',
    'auth/account-exists-with-different-credential':'Ye email pehle kisi aur login tareeqe (email/password) se bana hai. Pehle usi tareeqe se login karo.',
+   'timeout':'Cloud (Firestore) se jawab nahi aaya. Check karo: Firebase Console mein Firestore Database bani ho aur Rules Publish hon, aur internet theek ho.',
    'auth/popup-blocked':'Browser ne popup block kiya. Popup allow karo aur dobara try karo.',
    'auth/invalid-credential':'Email ya password match nahi hua. Agar ye account pehle Google se bana tha to "Continue with Google" use karo, ya "Forgot password?" dabao aur naya password set karo.','auth/wrong-password':'Password galat hai.','auth/user-not-found':'Is email ka account nahi mila. Create new account karo.',
    'auth/email-already-in-use':'Is email se account pehle se hai (shayad Google se bana hai). "Continue with Google" ya "Forgot password?" use karo.','auth/weak-password':'Password kam az kam 6 characters ka rakho.','auth/invalid-email':'Email sahi nahi hai.',
@@ -4915,6 +4916,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  function message(t){if(msg)msg.textContent=t;}
  function status(t){if(badge){badge.textContent='☁ '+t;badge.style.display='block';}}
  function showGate(show){if(gate)gate.style.display=show?'flex':'none';}
+ function localLooksFresh(){try{var g=window.GS;return !g||!g.channel||((g.subs||0)===0&&!(g.videos&&g.videos.length)&&!(g.shorts&&g.shorts.length)&&!(g.posts&&g.posts.length));}catch(e){return true;}}
  function localHasChannel(){try{return !!(window.GS&&GS.channel);}catch(e){return false;}}
  function linkActive(){try{var a=window.ACC;if(a&&a.items&&a.active&&a.items[a.active]){var it=a.items[a.active];it.gs=window.GS;delete it.gsRef;}}catch(e){}}
  /* ACC.items[active].gs is the same object as GS, so we save it only once (half the data) */
@@ -5058,7 +5060,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    loadMsg('Cloud se connect ho raha hai…');
    var payload=await loadState(user.uid),cloudTs=lastLoadedTs,cloudSchema=lastLoadedSchema,localTs=0;
    try{localTs=Number(localStorage.getItem('CT_LOCAL_TS'))||0;}catch(e){}
-   if(payload&&payload.gs&&getOwner()===user.uid&&localHasChannel()&&localTs>cloudTs+1000){
+   if(payload&&payload.gs&&getOwner()===user.uid&&localHasChannel()&&!localLooksFresh()&&localTs>cloudTs+1000){
     /* is device ka data cloud se naya hai (cloud save pending tha): overwrite mat karo, cloud update karo */
     ready=true;lastCloudJSON='';showGate(false);if(toolsBox)toolsBox.style.display='flex';
     if(typeof window.enterApp==='function')window.enterApp();
@@ -5130,7 +5132,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  }
  function start(){
   if(!gate||!form)return;
-  optimistic=!!getOwner();   /* this device was signed in before: don't block the app while Firebase connects */
+  optimistic=false;   /* the login/loading screen always stays up until cloud data is loaded (an empty local channel must never look like your real one) */
   showGate(!optimistic);status('connecting…');
   if(configMissing){message('Firebase config abhi paste nahi hui. HTML mein "NEW FIREBASE CONFIG" wali line mein apni new Firebase web app ki values paste karo.');status('config missing');return;}
   if(location.protocol==='file:'){message('Firebase login file:// se kaam nahi karta. Is page ko hosting (Firebase Hosting / Netlify / Vercel / GitHub Pages) ya localhost par kholo.');status('open via https');return;}
