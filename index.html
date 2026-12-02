@@ -2,16 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0e">
 <title>CreatorTube Simulator</title>
+<script>
+/* if the app has not started after a few seconds the network is slow: say so instead of sitting at 0% */
+(function(){
+  function say(t){try{var el=document.getElementById('ldStatus');if(el&&!window.__ctBooted)el.textContent=t;}catch(e){}}
+  setTimeout(function(){say('Net slow hai, page load ho raha hai… thora intezar karo, band mat karna');},7000);
+  setTimeout(function(){say('Abhi bhi load ho raha hai… agar 1 minute se zyada ho jaye to page reload karo');},25000);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#0b0b0e; --card:#16161c; --card2:#1e1e26; --line:#292933;
@@ -3283,6 +3288,7 @@ function startLoading(){
     },80);
   }
   var iv=setInterval(function(){
+    window.__ctBooted=true;
     var p=Math.min(100,(performance.now()-t0)/DUR*100);
     try{$("ldBar").style.width=p+"%";$('ldPct').textContent=Math.floor(p)+"%";}catch(e){}
     if(p>=45&&p<90)try{$('ldStatus').textContent="Loading Creator World... building your studio";}catch(e){}
@@ -4825,7 +4831,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  </div>
 </div>
 <div id="ctCloudSyncBadge">☁ Cloud save: connecting…</div>
-<div id="ctCloudTools" style="position:fixed;right:10px;bottom:46px;z-index:2147482000;display:none;flex-direction:column;align-items:flex-end;gap:6px"><div id="ctToolsMenu" style="display:none;flex-direction:column;align-items:flex-end;gap:6px"><button id="ctExportBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⬇ Export backup</button><button id="ctImportFileBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⬆ Import backup / raw files</button><button id="ctRawMenuBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#7fd1ff;cursor:pointer">🛟 Cloud raw data download</button><button id="ctCloudSignOutBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer;color:#ff8094">Sign out</button></div><button id="ctToolsToggle" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⚙ Backup</button><input id="ctImportFile" type="file" accept=".json,application/json" multiple style="display:none"></div>
+<div id="ctCloudTools" style="position:fixed;right:10px;bottom:46px;z-index:2147482000;display:none;flex-direction:column;align-items:flex-end;gap:6px"><div id="ctToolsMenu" style="display:none;flex-direction:column;align-items:flex-end;gap:6px"><button id="ctExportBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⬇ Export backup</button><button id="ctImportFileBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⬆ Import backup / raw files</button><button id="ctLoginMenuBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#ffd27f;cursor:pointer">🔑 Login / Cloud</button><button id="ctRawMenuBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#7fd1ff;cursor:pointer">🛟 Cloud raw data download</button><button id="ctCloudSignOutBtn" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer;color:#ff8094">Sign out</button></div><button id="ctToolsToggle" type="button" style="background:#171720;border:1px solid #383844;border-radius:99px;padding:8px 13px;font:12px Arial,sans-serif;color:#fff;cursor:pointer">⚙ Backup</button><input id="ctImportFile" type="file" accept=".json,application/json" multiple style="display:none"></div>
 <script>
 (function(){
  'use strict';
@@ -4835,7 +4841,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  try{var pj0=document.getElementById('ctCloudProj');if(pj0)pj0.textContent='Firebase: '+config.projectId+' • site: '+location.hostname;}catch(e){}
  var gate=document.getElementById('ctCloudGate'), form=document.getElementById('ctCloudForm'), email=document.getElementById('ctCloudEmail'), pass=document.getElementById('ctCloudPassword'), submit=document.getElementById('ctCloudSubmit'), googleBtn=document.getElementById('ctCloudGoogle'), toggle=document.getElementById('ctCloudToggle'), reset=document.getElementById('ctCloudReset'), msg=document.getElementById('ctCloudMessage'), badge=document.getElementById('ctCloudSyncBadge');
  var isSignup=false, auth=null, db=null, currentUser=null, ready=false, applyingCloud=false, syncTimer=null, lastCloudJSON='', originalSave=null, retryTimer=null;
- var connTimer=null, optimistic=false, restoring=false, restoringUid=null, recover=document.getElementById('ctCloudRecover'), retryBtn=document.getElementById('ctCloudRetry'), switchBtn=document.getElementById('ctCloudSwitch'), outBtn=document.getElementById('ctCloudSignOutBtn'), toolsBox=document.getElementById('ctCloudTools');
+ var offlineChosen=false, connTimer=null, optimistic=false, restoring=false, restoringUid=null, recover=document.getElementById('ctCloudRecover'), retryBtn=document.getElementById('ctCloudRetry'), switchBtn=document.getElementById('ctCloudSwitch'), outBtn=document.getElementById('ctCloudSignOutBtn'), toolsBox=document.getElementById('ctCloudTools');
  var lastLoadedSchema=0,pushing=false,cloudDirty=false,lastPushAt=0,lastLoadedTs=0,failNotified=false,MIN_GAP=15000,stuck=false,authHeard=false,watchdog=null,offlineBtn=document.getElementById('ctCloudOffline'),fileImpBtn=document.getElementById('ctCloudFileImport'),rawBtn=document.getElementById('ctCloudRaw');
  function friendly(e){
   var c=(e&&e.code)||'',m={
@@ -4904,6 +4910,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  }
  function showStuck(text){
   stuck=true;clearInterval(connTimer);
+  if(offlineChosen){status('offline mode · login baad mein (⚙ Backup > Login)');return;}
   if(optimistic){status('cloud connect nahi hua · tap = retry');message(text);return;}message(text+'\n\nRELOAD dabao. Phir bhi na chale to RESET LOGIN CACHE dabao, ya CONTINUE OFFLINE se bina cloud ke app chalao.');status('connection problem');showGate(true);
   if(retryBtn)retryBtn.textContent='RELOAD';if(switchBtn)switchBtn.textContent='RESET LOGIN CACHE';if(offlineBtn)offlineBtn.style.display='block';showRecover(true);
  }
@@ -5077,7 +5084,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    linkActive();try{if(typeof window.save==='function')window.save(true);}catch(e){}
   }finally{applyingCloud=false;}
   try{localStorage.setItem('CT_PENDING_IMPORT','1');}catch(e){}
-  showGate(false);if(toolsBox)toolsBox.style.display='flex';
+  offlineChosen=true;showGate(false);if(toolsBox)toolsBox.style.display='flex';
   if(typeof window.enterApp==='function')try{window.enterApp();}catch(e){}
   status('backup load hua · login karke cloud mein save karo');
   alert('Backup load ho gaya. Cloud mein save karne ke liye login karo (login par poocha jayega).');
@@ -5306,8 +5313,13 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
   if(location.protocol==='file:'){message('Firebase login file:// se kaam nahi karta. Is page ko hosting (Firebase Hosting / Netlify / Vercel / GitHub Pages) ya localhost par kholo.');status('open via https');return;}
   var t0=Date.now();connTimer=setInterval(function(){if(authHeard||stuck){clearInterval(connTimer);return;}var sec=Math.round((Date.now()-t0)/1000);message('Firebase se connect ho raha hai… '+sec+'s'+(sec>8?'\n(Net slow hai, thora intezar karo)':''));status('connecting… '+sec+'s');},1000);
   message('Firebase se connect ho raha hai…');
-  note('SDK download shuru');
-  loadFirebase().then(function(fbObj){firebase=fbObj;note('SDK ready');initFirebase();}).catch(function(e){console.error('Firebase SDK',e);showStuck('Firebase SDK load nahi hua ('+(e&&e.message||e)+'). Internet check karo.');});
+  var sdkStarted=false;
+  function goSdk(){
+   if(sdkStarted)return;sdkStarted=true;note('SDK download shuru');
+   loadFirebase().then(function(fbObj){firebase=fbObj;note('SDK ready');initFirebase();}).catch(function(e){console.error('Firebase SDK',e);showStuck('Firebase SDK load nahi hua ('+(e&&e.message||e)+'). Internet check karo.');});
+  }
+  if(document.readyState==='complete')setTimeout(goSdk,300);
+  else{window.addEventListener('load',function(){setTimeout(goSdk,300);});setTimeout(goSdk,5000);}
  }
  function initFirebase(){
   clearInterval(connTimer);message('Login check ho raha hai… (saved login verify ho raha hai)');note('login check shuru');
@@ -5326,7 +5338,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    auth.onAuthStateChanged(function(user){
     authHeard=true;clearTimeout(watchdog);note('login check complete: '+(user?'signed in':'signed out'));if(stuck)clearStuck();
     if(user){currentUser=user;message('Signed in as '+user.email+'. Loading your channel…');restoreCloud(user);}
-    else{currentUser=null;ready=false;restoring=false;showGate(true);showRecover(false);if(toolsBox)toolsBox.style.display='none';status('sign in required');message('Sign in or create an account to enable cloud saves.');}
+    else{currentUser=null;ready=false;restoring=false;if(offlineChosen){status('offline mode · login baad mein (⚙ Backup > Login)');return;}showGate(true);showRecover(false);if(toolsBox)toolsBox.style.display='none';status('sign in required');message('Sign in or create an account to enable cloud saves.');}
    });
    watchdog=setTimeout(function(){if(!authHeard)showStuck('Login service respond nahi kar rahi (Firebase se connect nahi ho pa raha).');},9000);
   }catch(e){console.error('Firebase init',e);message('Firebase setup error: '+(e.message||e));status('setup error');}
@@ -5415,9 +5427,10 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  if(spBtn)spBtn.addEventListener('click',function(){var hid=pass.type==='password';pass.type=hid?'text':'password';spBtn.textContent=hid?'🙈 Hide password':'👁 Show password';});
  if(retryBtn)retryBtn.addEventListener('click',function(){if(stuck){location.reload();return;}var u=auth&&auth.currentUser;if(u){message('Dobara load ho raha hai…');restoreCloud(u);}else{showRecover(false);message('Sign in karo.');}});
  if(switchBtn)switchBtn.addEventListener('click',function(){if(stuck){resetFirebaseCache();return;}doSignOut();});
- if(offlineBtn)offlineBtn.addEventListener('click',function(){showGate(false);if(toolsBox)toolsBox.style.display='flex';status('offline mode (no cloud)');});
+ if(offlineBtn)offlineBtn.addEventListener('click',function(){offlineChosen=true;showGate(false);if(toolsBox)toolsBox.style.display='flex';status('offline mode (no cloud)');});
  if(fileImpBtn)fileImpBtn.addEventListener('click',function(){fileIn.click();});
  if(rawBtn)rawBtn.addEventListener('click',function(){downloadRawCloud(false);});
+ var loginMenu=document.getElementById('ctLoginMenuBtn');if(loginMenu)loginMenu.addEventListener('click',function(){closeMenu();offlineChosen=false;showGate(true);var u=auth&&auth.currentUser;if(u){restoreCloud(u);}else{message('Login karo, phir data cloud mein save hoga.');}});
  var rawMenu=document.getElementById('ctRawMenuBtn');if(rawMenu)rawMenu.addEventListener('click',function(){closeMenu();downloadRawCloud(false);});
  var gExp=document.getElementById('ctGateExport'),gImp=document.getElementById('ctGateImport');
  if(gExp)gExp.addEventListener('click',function(){if(!localHasChannel()){message('Is device/browser par koi channel nahi mila (ya app abhi load ho rahi hai). Thora ruk kar dobara dabao.');note('export: koi channel nahi');return;}note('export shuru');doExport();message('Export file download ho rahi hai. Downloads mein dekho.');});
