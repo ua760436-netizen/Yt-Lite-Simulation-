@@ -20,7 +20,8 @@
   setTimeout(function(){banner('⏳ Net slow hai, page load ho raha hai… thora intezar karo, band mat karna');},6000);
   setTimeout(function(){banner('⏳ Abhi bhi load ho raha hai… 1 minute se zyada ho to page reload karo');},25000);
   var chk=setInterval(function(){if(window.__ctBooted){clearInterval(chk);try{if(bar){bar.remove();bar=null;}}catch(e){}}},800);
-  window.addEventListener('error',function(ev){if(!window.__ctBooted)banner('⚠ Startup error: '+((ev&&ev.message)||'?'),true);});
+  var bannerErrShown=false;
+  window.addEventListener('error',function(ev){if(window.__ctBooted||bannerErrShown)return;bannerErrShown=true;banner('⚠ Startup error: '+((ev&&ev.message)||'?'),true);});
   /* offline cache: reloads open instantly from the phone */
   try{
     if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
@@ -5185,10 +5186,14 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
   return ok;
  }
  var diagLines=[],diagT0=Date.now();
+ var diagPending=false,lastDiagErr='';
  function note(t){
-  try{diagLines.push(((Date.now()-diagT0)/1000).toFixed(1)+'s '+t);if(diagLines.length>7)diagLines.shift();var d=document.getElementById('ctCloudDiag');if(d)d.textContent=diagLines.join('\n');}catch(e){}
+  try{
+   diagLines.push(((Date.now()-diagT0)/1000).toFixed(1)+'s '+t);if(diagLines.length>7)diagLines.shift();
+   if(!diagPending){diagPending=true;setTimeout(function(){diagPending=false;try{var d=document.getElementById('ctCloudDiag');if(d)d.textContent=diagLines.join('\n');}catch(e){}},400);}
+  }catch(e){}
  }
- try{window.addEventListener('error',function(ev){note('JS error: '+((ev&&ev.message)||'?'));});window.addEventListener('unhandledrejection',function(ev){note('promise error: '+((ev&&ev.reason&&(ev.reason.code||ev.reason.message))||'?'));});}catch(e){}
+ try{window.addEventListener('error',function(ev){var m=(ev&&ev.message)||'?';if(m===lastDiagErr)return;lastDiagErr=m;note('JS error: '+m);});window.addEventListener('unhandledrejection',function(ev){note('promise error: '+((ev&&ev.reason&&(ev.reason.code||ev.reason.message))||'?'));});}catch(e){}
  /* Firebase re-checks a saved login with a network call at startup; on slow networks that can block "who is signed in" for 30s+.
     Cut that single call off after 7s: the SDK then keeps the saved login (treats it as a network error) and carries on. */
  function installFetchGuard(){
@@ -5556,7 +5561,8 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    var step=$('wzStep3'); if(!step||$('ctCloudinaryUpload'))return;
    var panel=document.createElement('div'); panel.id='ctCloudinaryUpload';
    panel.innerHTML='<div class="ctcu-title">☁ Upload actual video (Cloudinary)</div><div class="ctcu-help">MP4/MOV/WebM video select karo. Upload ke baad cloud URL channel data ke saath save hoga. Large videos mobile data use kar sakti hain.</div><input id="ctCloudinaryFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/*"><div id="ctCloudinaryStatus">No video selected. File select karna optional hai for demo-only uploads.</div>';
-   var title=$('wzTitleIn'); if(title&&title.parentNode)step.insertBefore(panel,title.parentNode); else step.insertBefore(panel,step.firstChild);
+   var title=$('wzTitleIn'), tp=title&&title.parentNode;
+   try{ if(tp&&tp.parentNode===step)step.insertBefore(panel,tp); else step.insertBefore(panel,step.firstChild); }catch(e){ step.appendChild(panel); }
    $('ctCloudinaryFile').addEventListener('change',function(){pickedFile=this.files&&this.files[0]||null;var st=$('ctCloudinaryStatus');if(!pickedFile){st.textContent='No video selected.';return;}if(!/^video\//i.test(pickedFile.type)){pickedFile=null;this.value='';st.textContent='Please choose a video file.';return;}if(pickedFile.size>500*1024*1024){pickedFile=null;this.value='';st.textContent='File is over 500 MB. Choose a smaller video.';return;}st.textContent='Selected: '+pickedFile.name+' ('+(pickedFile.size/1024/1024).toFixed(1)+' MB).';});
  }
  async function uploadVideo(file){
@@ -5604,7 +5610,8 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- var mo=new MutationObserver(function(){if(!$('ctCloudinaryUpload'))addPicker();});
+ var moBusy=false;
+ var mo=new MutationObserver(function(){if(moBusy)return;moBusy=true;setTimeout(function(){moBusy=false;try{if(!$('ctCloudinaryUpload'))addPicker();}catch(e){}},400);});
  if(document.documentElement)mo.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
