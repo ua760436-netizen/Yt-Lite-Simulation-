@@ -8,6 +8,7 @@
 <script>
 /* if the app has not started after a few seconds the network is slow: say so instead of sitting at 0% */
 (function(){
+  try{var bt=Number(localStorage.getItem('CT_BOOT_TRY')||0)+1;localStorage.setItem('CT_BOOT_TRY',String(bt));if(bt>=3){window.__ctSafe=true;}}catch(e){}
   function say(t){try{var el=document.getElementById('ldStatus');if(el&&!window.__ctBooted)el.textContent=t;}catch(e){}}
   setTimeout(function(){say('Net slow hai, page load ho raha hai… thora intezar karo, band mat karna');},7000);
   setTimeout(function(){say('Abhi bhi load ho raha hai… agar 1 minute se zyada ho jaye to page reload karo');},25000);
@@ -1404,8 +1405,79 @@ function persistAnalyticsPrefs(){
   }catch(e){}
 }
 
+/* ---------- storage slimming: old saved videos each carried a 300-460 KB thumbnail, which fills phone memory and makes reload hang ---------- */
+var CT_OLD_THUMBS=[{"k": "freefire", "len": 323935, "head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAA", "tail": "numZXfyNN3draxYDqUY+K1FgC/pHu22+zB/UCnZNSIT+b2Ch5dKuSu6JyU6jBoBxJC212OfU0UB//9k="}, {"k": "pubg", "len": 460415, "head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAA", "tail": "aWl/W4/HuKGyRe7xmQxvMG5DxH+/lSdR1tZbhUIkglb9sDehp9tQls4kOIZFPddnB+hHapVIF32f/9k="}, {"k": "cricket26", "len": 390043, "head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAA", "tail": "yemDTqw3LMywsNQUs6+KnSB/Oq8s2oqowe7kN4j0NRJKXUgNpfHvAZFEtx2gjyobA3DDBHwNWk0Nn//Z"}, {"k": "gta5", "len": 392563, "head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAA", "tail": "V6OSUmGT97wpy60uawRZSEmiO3OnhUrVbIWGozQEmPlbbmqPHfy2bGJjhH8DurVv35RjTilTW/qf/9k="}];
+function ctSlimThumb(str){
+  if(typeof str!=="string"||str.length<300000) return null;
+  for(var i=0;i<CT_OLD_THUMBS.length;i++){
+    var f=CT_OLD_THUMBS[i];
+    if(str.length===f.len&&str.indexOf(f.head)===0&&str.slice(-80)===f.tail){ try{ return defaultThumb("gaming",f.k,"",false); }catch(e){ return null; } }
+  }
+  return null;
+}
+function ctSafeStrip(g){
+  var blank="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+  [g.videos,g.shorts].forEach(function(arr){ if(!Array.isArray(arr)) return;
+    arr.forEach(function(v){ if(v&&typeof v.thumb==="string"&&v.thumb.length>120000){ try{ v.thumb=defaultThumb(v.cat==="celebration"?"gaming":(v.cat||"gaming"),v.sub||"othergames",v.title||"",v.type==="short"); }catch(e){ v.thumb=blank; } } });
+  });
+  (g.posts||[]).forEach(function(p){ if(p&&typeof p.img==="string"&&p.img.length>120000) p.img=blank; });
+  if(g.trash){ ["videos","shorts","posts"].forEach(function(t){ (g.trash[t]||[]).forEach(function(v){ if(v&&typeof v.thumb==="string"&&v.thumb.length>120000) v.thumb=blank; if(v&&typeof v.img==="string"&&v.img.length>120000) v.img=blank; }); }); }
+}
+function ctSlimState(g){
+  try{
+    if(window.__ctSafe) ctSafeStrip(g);
+    var lists=[g.videos,g.shorts];
+    if(g.trash){ lists.push(g.trash.videos); lists.push(g.trash.shorts); }
+    for(var a=0;a<lists.length;a++){
+      var arr=lists[a]; if(!Array.isArray(arr)) continue;
+      for(var i=0;i<arr.length;i++){ var v=arr[i]; if(v&&typeof v.thumb==="string"&&v.thumb.length>=300000){ var r=ctSlimThumb(v.thumb); if(r) v.thumb=r; } }
+    }
+  }catch(e){}
+}
+var ctSlimRunning=false;
+function ctSlimBigImages(){
+  if(ctSlimRunning) return; ctSlimRunning=true;
+  var list=[];
+  function add(o,k){ if(o&&typeof o[k]==="string"&&o[k].length>150000&&o[k].indexOf("data:image/jpeg")===0) list.push([o,k]); }
+  try{
+    var g=window.GS||{};
+    (g.videos||[]).concat(g.shorts||[]).forEach(function(v){ add(v,"thumb"); });
+    (g.posts||[]).forEach(function(p){ add(p,"img"); });
+    if(g.trash){ ["videos","shorts","posts"].forEach(function(t){ (g.trash[t]||[]).forEach(function(v){ add(v,"thumb"); add(v,"img"); }); }); }
+    (g.liveHistory||[]).forEach(function(l){ add(l,"thumbnail"); });
+  }catch(e){}
+  if(!list.length){ ctSlimRunning=false; return; }
+  var cache={}, i=0, changed=0;
+  function keyOf(s){ return s.length+":"+s.slice(120,200)+s.slice(-60); }
+  function finish(){ ctSlimRunning=false; if(changed){ try{ markDirty(); save(true); toast("🧹 "+changed+" bhari tasveerein chhoti kar di gayi (app tez ho gayi)"); }catch(e){} } }
+  function next(){
+    if(i>=list.length){ finish(); return; }
+    var it=list[i++], o=it[0], k=it[1], src=o[k];
+    if(typeof src!=="string"||src.length<=150000){ setTimeout(next,5); return; }
+    var ck=keyOf(src);
+    if(cache[ck]){ if(cache[ck]!==src){ o[k]=cache[ck]; changed++; } setTimeout(next,5); return; }
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, r=Math.min(1,640/Math.max(w,h));
+        var c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w*r)); c.height=Math.max(1,Math.round(h*r));
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        var out=c.toDataURL("image/jpeg",0.72);
+        if(out.length<src.length*0.8){ cache[ck]=out; o[k]=out; changed++; } else cache[ck]=src;
+      }catch(e){ cache[ck]=src; }
+      img.onload=img.onerror=null; setTimeout(next,80);
+    };
+    img.onerror=function(){ cache[ck]=src; setTimeout(next,10); };
+    img.src=src;
+  }
+  next();
+}
+window.ctSlimBigImages=ctSlimBigImages;
+setTimeout(ctSlimBigImages,12000);
+if(window.__ctSafe) setTimeout(function(){ try{ toast("🛟 Safe mode: app pehle kai baar band hui thi, isliye bhari tasveerein hata di gayi"); }catch(e){} },5000);
 function normalizeGS(data){
   var d=defaultGS(); data=data||{};
+  ctSlimState(data);
   for(var k in d) if(!(k in data)) data[k]=d[k];
   if(!data.settings) data.settings={sound:true,notifs:true,backgroundGrowth:false};
   if(typeof data.settings.backgroundGrowth!=="boolean") data.settings.backgroundGrowth=false;
@@ -3257,6 +3329,7 @@ function startLoading(){
   function finishBoot(){
     if(finished)return; finished=true;
     try{$("ldBar").style.width="100%";$('ldPct').textContent="100%";$('ldStatus').textContent="Ready!";}catch(e){}
+    setTimeout(function(){ try{ localStorage.removeItem('CT_BOOT_TRY'); }catch(e){} },6500);
     setTimeout(function(){
       try{$("loadingScreen").style.opacity="0";$('loadingScreen').classList.add("hidden");}catch(e){}
       /* Fast small-index bootstrap. Never parse the old huge localStorage blob here. */
@@ -5247,6 +5320,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
     if(payload.acc&&typeof payload.acc==='object')window.ACC=payload.acc;
     if(typeof window.normalizeGS==='function')window.GS=window.normalizeGS(window.GS);
     linkActive();lastCloudJSON=currentJSON()||'';cloudDirty=false;
+    if(window.ctSlimBigImages)setTimeout(window.ctSlimBigImages,4000);
     try{localStorage.setItem('CT_LOCAL_TS',String(cloudTs||1));}catch(e){}
     try{if(typeof window.save==='function')window.save(true);}catch(e){}
     applyingCloud=false;
