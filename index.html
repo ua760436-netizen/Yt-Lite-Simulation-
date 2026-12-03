@@ -5,13 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0e">
 <title>CreatorTube Simulator</title>
+<style>html,body{background:#08080a}#loadingScreen{display:none!important}</style>
 <script>
-/* if the app has not started after a few seconds the network is slow: say so instead of sitting at 0% */
 (function(){
   try{var bt=Number(localStorage.getItem('CT_BOOT_TRY')||0)+1;localStorage.setItem('CT_BOOT_TRY',String(bt));if(bt>=3){window.__ctSafe=true;}}catch(e){}
-  function say(t){try{var el=document.getElementById('ldStatus');if(el&&!window.__ctBooted)el.textContent=t;}catch(e){}}
-  setTimeout(function(){say('Net slow hai, page load ho raha hai… thora intezar karo, band mat karna');},7000);
-  setTimeout(function(){say('Abhi bhi load ho raha hai… agar 1 minute se zyada ho jaye to page reload karo');},25000);
+  var bar=null;
+  function banner(t,err){
+    try{
+      if(window.__ctBooted&&!err)return;
+      if(!bar){bar=document.createElement('div');bar.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:10px 14px;font:13px Arial,sans-serif;color:#fff;background:#8a1230;text-align:center';(document.body||document.documentElement).appendChild(bar);}
+      bar.textContent=t;
+    }catch(e){}
+  }
+  setTimeout(function(){banner('⏳ Net slow hai, page load ho raha hai… thora intezar karo, band mat karna');},6000);
+  setTimeout(function(){banner('⏳ Abhi bhi load ho raha hai… 1 minute se zyada ho to page reload karo');},25000);
+  var chk=setInterval(function(){if(window.__ctBooted){clearInterval(chk);try{if(bar){bar.remove();bar=null;}}catch(e){}}},800);
+  window.addEventListener('error',function(ev){if(!window.__ctBooted)banner('⚠ Startup error: '+((ev&&ev.message)||'?'),true);});
+  /* offline cache: reloads open instantly from the phone */
+  try{
+    if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+      window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+      navigator.serviceWorker.addEventListener('message',function(ev){if(ev&&ev.data&&ev.data.type==='ct-updated'){banner('🔄 Naya version tayyar hai — page reload karo',true);setTimeout(function(){try{if(bar){bar.remove();bar=null;}}catch(e){}},9000);}});
+    }
+  }catch(e){}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3325,7 +3341,7 @@ function startLoading(){
   /* Ultra-safe startup: show the app first, then recover large IndexedDB data asynchronously.
      This prevents a large/slow storage read from freezing the loading bar at 37-39%. */
   requestPersistentStorage();
-  var t0=performance.now(), DUR=900, finished=false;
+  var t0=performance.now(), DUR=1, finished=false;
   function finishBoot(){
     if(finished)return; finished=true;
     try{$("ldBar").style.width="100%";$('ldPct').textContent="100%";$('ldStatus').textContent="Ready!";}catch(e){}
