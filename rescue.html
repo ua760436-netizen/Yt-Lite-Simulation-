@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreatorTube Rescue</title>
+<style>
+body{margin:0;background:#0b0b10;color:#f2f2f5;font:16px Arial,sans-serif;padding:18px}
+h1{font-size:20px;margin:6px 0 4px}p{color:#aaa;font-size:13px;line-height:1.5}
+button{display:block;width:100%;margin:10px 0;padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:#ff2d55;color:#fff}
+button.alt{background:#2a2a36}
+#log{white-space:pre-wrap;font-size:13px;color:#ffd27f;background:#14141c;border-radius:10px;padding:12px;margin-top:10px;min-height:60px}
+</style></head><body>
+<h1>🛟 CreatorTube Rescue</h1>
+<p>Ye chhota page app ke bina chalta hai. Ye isi site ke browser mein saved aapka channel data seedha nikaal kar file mein download karta hai. Kuch delete nahi hota.</p>
+<button id="go">⬇ Mera channel data download karo</button>
+<button id="peek" class="alt">🔍 Pehle dekho ke kya saved hai</button>
+<div id="log">Tayyar. Ek button dabao.</div>
+<script>
+var DB_NAME="CreatorTubePersistentDB",STORE_ACC="accounts",STORE_META="meta";
+var log=document.getElementById("log");
+function say(t){log.textContent=t;}
+function readAll(cb){
+  if(!window.indexedDB){cb("IndexedDB is browser mein nahi hai",null);return;}
+  var req=indexedDB.open(DB_NAME);
+  req.onerror=function(){cb("Database khul nahi saka",null);};
+  req.onsuccess=function(){
+    var db=req.result;
+    if(!db.objectStoreNames.contains(STORE_ACC)){db.close();cb(null,{rows:[],meta:{}});return;}
+    try{
+      var tx=db.transaction([STORE_ACC,"state"],"readonly");
+      var metaReq=tx.objectStore("state").get("meta");
+      var allReq=tx.objectStore(STORE_ACC).getAll();
+      tx.oncomplete=function(){db.close();cb(null,{rows:allReq.result||[],meta:metaReq.result||{}});};
+      tx.onerror=tx.onabort=function(){db.close();cb("Data padhne mein error",null);};
+    }catch(e){db.close();cb("Error: "+e.message,null);}
+  };
+}
+function summary(rows){
+  return rows.map(function(a){
+    var g=a&&a.gs||{};
+    return "• "+(a&&a.name||"?")+": "+(g.subs||0)+" subs, "+((g.videos||[]).length)+" videos, "+((g.shorts||[]).length)+" shorts, "+((g.posts||[]).length)+" posts";
+  }).join("\n");
+}
+document.getElementById("peek").onclick=function(){
+  say("Padh raha hun…");
+  readAll(function(err,r){
+    if(err){say("⚠ "+err);return;}
+    if(!r.rows.length){say("Is browser/site mein koi channel data nahi mila.\n(Ye wohi site honi chahiye jahan channel chalta tha.)");return;}
+    say("✅ Mila:\n"+summary(r.rows));
+  });
+};
+document.getElementById("go").onclick=function(){
+  say("Padh raha hun…");
+  readAll(function(err,r){
+    if(err){say("⚠ "+err);return;}
+    if(!r.rows.length){say("Is browser/site mein koi channel data nahi mila.\n(Ye wohi site honi chahiye jahan channel chalta tha.)");return;}
+    var items={},active=r.meta&&r.meta.active;
+    r.rows.forEach(function(a){if(a&&a.id&&a.gs)items[a.id]={id:a.id,name:a.name||"Account",gs:a.gs};});
+    var ids=Object.keys(items);
+    if(!active||!items[active])active=ids[0];
+    var out={app:"CreatorTube",backupVersion:1,exportedAt:new Date().toISOString(),gs:items[active].gs,acc:{active:active,items:items}};
+    var text=JSON.stringify(out),nm=(items[active].name||"channel").replace(/[^\w\-]+/g,"_");
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+    a.download="creatortube-"+nm+"-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a);a.click();
+    say("✅ Download shuru ho gaya ("+(text.length/1048576).toFixed(1)+" MB).\n"+summary(r.rows)+"\n\nFile Downloads mein dekho aur sambhal kar rakho. Baad mein app mein ⚙ Backup > Import se wapas load hoti hai.");
+  });
+};
+</script></body></html>
