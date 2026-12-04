@@ -1823,7 +1823,7 @@ function tickViews(which,offline){
   var c=TIERS[getTier(GS.subs)];
   var amt=growthAmount(c,"views",which);
   addViewsTo(v,amt);
-  if(!offline && Math.random()<0.05) notify("🔥","Your video \""+v.title.slice(0,34)+"\" is getting views!");
+  if(!offline && Math.random()<0.05) notify("🔥","Your video \""+String(v.title||"").slice(0,34)+"\" is getting views!");
   afterGrow(offline);
 }
 function tickLikes(which,offline){
@@ -4917,7 +4917,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
   <div id="ctGateTools" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="ctGateExport" type="button" style="flex:1;background:#10303f;color:#7fd1ff;font-size:12px">⬇ Is device ka data export</button><button id="ctGateImport" type="button" style="flex:1;background:#10303f;color:#7fd1ff;font-size:12px">⬆ Backup file import</button></div>
   <div id="ctCloudNote">Use an email and password you can access later. Your Firebase web config is not a password; access must be protected by Firebase Authentication and Firestore rules.</div>
   <div id="ctCloudProj" style="font-size:10.5px;color:#666672;margin-top:8px;word-break:break-all"></div>
-  <div id="ctCloudDiag" style="font-size:10px;color:#555563;margin-top:4px;word-break:break-all;white-space:pre-wrap"></div>
+  <div style="margin-top:10px;background:#0d0d13;border:1px solid #2a2a36;border-radius:10px;padding:8px 10px"><div style="font-size:11px;color:#8aa0b8;font-weight:700;margin-bottom:3px">PROCESS</div><div id="ctCloudDiag" style="font-size:11.5px;line-height:1.5;color:#b7c4d6;word-break:break-all;white-space:pre-wrap"></div></div>
  </div>
 </div>
 <div id="ctCloudSyncBadge">☁ Cloud save: connecting…</div>
@@ -5189,7 +5189,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  var diagPending=false,lastDiagErr='';
  function note(t){
   try{
-   diagLines.push(((Date.now()-diagT0)/1000).toFixed(1)+'s '+t);if(diagLines.length>7)diagLines.shift();
+   diagLines.push('✓ '+((Date.now()-diagT0)/1000).toFixed(1)+'s  '+t);if(diagLines.length>8)diagLines.shift();
    if(!diagPending){diagPending=true;setTimeout(function(){diagPending=false;try{var d=document.getElementById('ctCloudDiag');if(d)d.textContent=diagLines.join('\n');}catch(e){}},400);}
   }catch(e){}
  }
@@ -5201,9 +5201,9 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
    var f0=window.fetch;if(!f0||f0.__ctGuard)return;
    var g=function(input,init){
     var url='';try{url=typeof input==='string'?input:((input&&input.url)||String(input||''));}catch(e){}
-    if(url.indexOf('identitytoolkit.googleapis.com')>=0&&url.indexOf('accounts:lookup')>=0){
+    if((url.indexOf('identitytoolkit.googleapis.com')>=0&&url.indexOf('accounts:lookup')>=0)||(url.indexOf('securetoken.googleapis.com')>=0&&url.indexOf('/v1/token')>=0)){
      return new Promise(function(res,rej){
-      var done=false,t=setTimeout(function(){if(!done){done=true;note('saved-login check slow: 7s par kaat diya');rej(new TypeError('Failed to fetch'));}},7000);
+      var done=false,t=setTimeout(function(){if(!done){done=true;note('saved login ka network check slow tha: 7s par kaat diya');rej(new TypeError('Failed to fetch'));}},7000);
       f0.call(window,input,init).then(function(r){if(!done){done=true;clearTimeout(t);res(r);}},function(e){if(!done){done=true;clearTimeout(t);rej(e);}});
      });
     }
@@ -5418,6 +5418,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
  }
  function initFirebase(){
   clearInterval(connTimer);message('Login check ho raha hai… (saved login verify ho raha hai)');note('login check shuru');
+  var tAuth=Date.now();connTimer=setInterval(function(){if(authHeard||stuck){clearInterval(connTimer);return;}var sc=Math.round((Date.now()-tAuth)/1000);message('⏳ Saved login verify ho raha hai… '+sc+'s'+(sc>5?'\n(Net slow hai. 9 second baad app khud theek karne ki koshish karegi)':''));status('login check… '+sc+'s');},1000);
   try{
    if(!firebase.apps.length)firebase.initializeApp(config);
    auth=firebase.auth();db=firebase.firestore();
@@ -5435,7 +5436,7 @@ setInterval(function(){try{wrapPublish();addTechItems();}catch(e){}},1500);
     if(user){currentUser=user;message('Signed in as '+user.email+'. Loading your channel…');restoreCloud(user);}
     else{currentUser=null;ready=false;restoring=false;if(offlineChosen){status('offline mode · login baad mein (⚙ Backup > Login)');return;}showGate(true);showRecover(false);if(toolsBox)toolsBox.style.display='none';status('sign in required');message('Sign in or create an account to enable cloud saves.');}
    });
-   watchdog=setTimeout(function(){if(!authHeard)showStuck('Login service respond nahi kar rahi (Firebase se connect nahi ho pa raha).');},9000);
+   watchdog=setTimeout(function(){if(!authHeard)if(!offlineChosen){var done=false;try{done=sessionStorage.getItem('CT_AUTO_RESET')==='1';}catch(e){}if(!done){try{sessionStorage.setItem('CT_AUTO_RESET','1');}catch(e){}note('login check atak gaya: saved login cache saaf karke dobara try');message('Login check atak gaya. Saaf karke dobara try ho raha hai…');resetFirebaseCache();return;}}showStuck('Login service respond nahi kar rahi (Firebase se connect nahi ho pa raha).');},9000);
   }catch(e){console.error('Firebase init',e);message('Firebase setup error: '+(e.message||e));status('setup error');}
  }
  form.addEventListener('submit',async function(ev){
