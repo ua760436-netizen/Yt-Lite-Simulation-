@@ -1815,7 +1815,9 @@ function addViewsTo(v,amt){
 }
 function growthAmount(c,key,which){
   var a=c.amounts[key][which];
-  return Array.isArray(a)?randInt(a[0],a[1]):a;
+  var v=Array.isArray(a)?randInt(a[0],a[1]):a;
+  var m=window.__ctOffMult||1;
+  return m>1?Math.round(v*m):v;
 }
 function tickViews(which,offline){
   if(contentCount()===0) return;
@@ -1845,7 +1847,8 @@ function tickComments(which,offline){
   var pool=v.type==="promotion"?promoPool:getVideoCommentPool(v);
   v.comments=v.comments||[];
   v.comments.push({id:uid(),user:pick(SUBCATS[v.cat]?SUBCATS[v.cat].users:ALL_USERS),text:pick(pool),likes:randInt(0,Math.max(2,Math.floor(v.views*0.01))),likedByMe:false,t:Date.now(),replies:[]});
-  v.cc=(v.cc||0)+1; GS.comments++; bump("c",1);
+  var cm=Math.max(1,Math.round(window.__ctOffMult||1));
+  v.cc=(v.cc||0)+cm; GS.comments+=cm; bump("c",cm);
   if(!offline && Math.random()<0.1) notify("💬","New comments on your video!");
   afterGrow(offline);
 }
@@ -1929,19 +1932,11 @@ function backgroundContentCount(){ return GS.videos.concat(GS.shorts).filter(fun
 function runOfflineGrowth(seconds){
   if(backgroundContentCount()===0 || seconds<=0) return;
   offlineGrowthRunning=true;
-  var remaining=Math.min(seconds,7*86400);
-  var safety=0;
-  while(remaining>0 && safety<200000){
-    var c=TIERS[getTier(GS.subs)];
-    var pc=pollConfig();
-    var next=Math.min(c.timers.views[0],c.timers.views[1],c.timers.likes[0],c.timers.likes[1],c.timers.comments[0],c.timers.comments[1],c.timers.subs[0],c.timers.subs[1],pc.timers[0],pc.timers[1]);
-    var step=Math.min(remaining,next);
-    if(step<=0) break;
-    remaining-=step;
-    safety++;
-    if(safety%Math.max(1,Math.floor(remaining/Math.max(1,next))+1)===0){}
-    // Aggregate by elapsed time; each timer contributes its own completed cycles.
-    var before=remaining+step;
+  /* The old version replayed every single timer tick of the whole absence (up to 7 days = millions of ticks),
+     which froze the page and crashed phones. Now the work is capped: fewer ticks run, each one counts for many. */
+  var total=Math.min(seconds,7*86400);
+  try{
+    var c=TIERS[getTier(GS.subs)], pc=pollConfig();
     var timers=[
       ["views",0,c.timers.views[0]],["views",1,c.timers.views[1]],
       ["likes",0,c.timers.likes[0]],["likes",1,c.timers.likes[1]],
@@ -1949,10 +1944,13 @@ function runOfflineGrowth(seconds){
       ["subs",0,c.timers.subs[0]],["subs",1,c.timers.subs[1]],
       ["polls",0,pc.timers[0]],["polls",1,pc.timers[1]]
     ];
-    for(var i=0;i<timers.length;i++){
-      var key=timers[i][0], which=timers[i][1], interval=timers[i][2];
-      var n=Math.floor(before/interval)-Math.floor(remaining/interval);
-      for(var j=0;j<n;j++){
+    var MAXCALLS=1500, est=0, i;
+    for(i=0;i<timers.length;i++) est+=Math.floor(total/Math.max(1,timers[i][2]));
+    var ratio=Math.min(1,MAXCALLS/Math.max(1,est));
+    window.__ctOffMult=1/ratio;
+    for(i=0;i<timers.length;i++){
+      var key=timers[i][0], which=timers[i][1], n=Math.floor(total/Math.max(1,timers[i][2])), calls=Math.ceil(n*ratio);
+      for(var j=0;j<calls;j++){
         if(key==="views") tickViews(which,true);
         else if(key==="likes") tickLikes(which,true);
         else if(key==="comments") tickComments(which,true);
@@ -1960,8 +1958,8 @@ function runOfflineGrowth(seconds){
         else tickSubs(which,true);
       }
     }
-    if(remaining<=0) break;
-  }
+  }catch(e){ console.warn("offline growth",e); }
+  window.__ctOffMult=1;
   offlineGrowthRunning=false;
   checkUnlocks(); checkMilestones();
   markDirty(); syncUI();
