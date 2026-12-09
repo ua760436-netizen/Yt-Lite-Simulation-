@@ -947,7 +947,7 @@ var VU=["VlogFan","TravelBhai","FoodieAli","DailyWatcher","DesiVlogger","UrbanEx
 
 var SUBCATS={
  gaming:{label:"Gaming",emoji:"🎮",users:GU,items:[
-  {id:"freefire",n:"Free Fire",e:"🔥"},{id:"pubg",n:"PUBG",e:"🪂"},{id:"gta5",n:"GTA 5",e:"🚗"},{id:"gta6",n:"GTA 6",e:"🎬"},{id:"cricket26",n:"Cricket 26",e:"🏏"},{id:"gc5",n:"Game Changer 5",e:"🕹️"},{id:"minecraft",n:"Minecraft",e:"⛏️"},{id:"efootball",n:"eFootball",e:"⚽"},{id:"othergames",n:"Other Games",e:"🎮"}]},
+  {id:"freefire",n:"Free Fire",e:"🔥"},{id:"pubg",n:"PUBG",e:"🪂"},{id:"gta5",n:"GTA 5",e:"🚗"},{id:"gta6",n:"GTA 6",e:"🎬"},{id:"cricket26",n:"Cricket 26",e:"🏏"},{id:"gc5",n:"Game Changer 5",e:"🕹️"},{id:"minecraft",n:"Minecraft",e:"⛏️"},{id:"efootball",n:"eFootball",e:"⚽"},{id:"sheru",n:"Sheru Bhai (Skorax)",e:"🦁"},{id:"othergames",n:"Other Games",e:"🎮"}]},
  tech:{label:"Tech",emoji:"💻",users:TU,items:[
   {id:"mobile",n:"Mobile",e:"📱"},{id:"pc",n:"PC",e:"💻"},{id:"hardware",n:"Hardware",e:"🖥️"},{id:"ai",n:"AI",e:"🤖"},{id:"apps",n:"Apps",e:"📦"},{id:"tutorials",n:"Tutorials",e:"🔧"},{id:"othertech",n:"Other Tech",e:"🎯"}]},
  asmr:{label:"ASMR",emoji:"🎧",users:AU,items:[
@@ -1019,6 +1019,10 @@ var CELEBRATION_POOLS={"ramadan": ["Bhai video dekh kar dil khush ho gaya ❤️
 
 var GTA6_TRAILER_COMMENTS=["GTA 6 trailer dekh ke goosebumps aa gaye 🔥","Rockstar ne phir se kamal kar diya bhai 🎮","Vice City wapas aa gaya, bachpan yaad aa gaya ❤️","Graphics dekh ke dimagh ghoom gaya 😍","Lucia aur Jason ki story ka wait nahi ho raha","Ye game GOTY hone wala hai 100%","Bhai ye gameplay hai ya real life? 🤯","Vice City ka map kitna bara hoga, excited hun","GTA 6 ke liye PC version kab aayega? 🙏","Rockstar ka kaam hamesha next level hota hai 👑","Is trailer ko 50 baar dekh chuka hun","Soundtrack bhi mast hai, song konsa hai?","Pakistan se bhi koi GTA 6 ka wait kar raha hai? 🇵🇰","Bhai next video bhi GTA 6 ki banao please","Mere liye ye year ki best video hai 🔥","Details notice ki? Water physics kamal hai","Ye game release hote hi pehle din le lunga","Vice City ke neon lights ❤️🔥","Bhai aapka channel GTA 6 content ke liye best hai","GTA 6 hype real hai, sab dekh rahe hain 🚀","Trailer 3 kab aayega Rockstar?","Aapki editing aur commentary dono mast 👌","Pehle GTA 5 aur ab GTA 6, kya zamana hai 😎","Subscribe kar diya GTA 6 updates ke liye 🔔","Bhai leak ki baat sach hai kya?","Ye video viral hone wali hai, likh ke lelo 🔥","Online mode ka wait hai bas 😍","Cars ki detail dekho, bilkul real lag rahi hain","Mere PS5 ko ready kar liya hai 🎮","Bhai GTA 6 mobile pe aayegi kya?"];
 function getVideoCommentPool(v){if(v&&(v.cat==="shoutout"||v.sub==="shoutout")){return SHOUTOUT_COMMENTS;} var base=(v&&(v.category==="gta6"||v.sub==="gta6"||/gta\s*6/i.test(v.title||"")))?(typeof GTA6_TRAILER_COMMENTS!=="undefined"?GTA6_TRAILER_COMMENTS:COMMUNITY_COMMENTS):getPool(v&&(v.sub||v.category)); return base.concat(COMMUNITY_COMMENTS);}
+/* ---- Sheru Bhai (Skorax): its own 160+ Roman Urdu comments, mostly viral ---- */
+var CT_GAME_R=[" kamaal hai 🔥", " ek number hai bhai", " OP hai 😍", " next level hai", " bohat mast hai", " dil jeet leta hai ❤️", " top class hai", " fire hai 🔥🔥", " zabardast hai bhai", " dekh kar maza aa gaya", " bar bar dekhne ka dil karta hai", " viral hone wali hai 🚀"];
+var CT_VIRAL_GAMES=[];
+POOLS.sheru={m:["bhai Sheru Bhai ka game dekh ke maza aa gaya 🦁", "safed sher ka swag alag hi level ka hai", "Skorax ne kamaal game banaya hai", "ye game offline bhi chal jata hai, best hai", "phone se car bulane wala idea OP hai 😂", "mahal tak pohanchne ka safar mast tha", "Sheru ka suit dekh ke dil khush ho gaya", "next mission ki video jaldi lao bhai", "ye Sheru Bhai trend poora viral hai 🔥", "bhai game ka link description mein daalo", "open world bohat bara hai, explore karne mein maza aata hai", "richest lion banne ke liye kitne mission hain?", "bhai outfits ki list bhi dikhao", "Sheru ki voice bohat zabardast hai", "bhai gold wali car kahan se milti hai?", "ye game GTA jaisa lagta hai lekin desi swag ke saath 😎", "ek number gameplay tha, subscribe kar diya", "baki games chor ke Sheru Bhai khelna shuru kar diya 😂", "aise hi aur Sheru Bhai videos lao", "Sheru Bhai ke saath sab ka din ban gaya ❤️"],s:["Sheru Bhai ki entry", "safed sher ka white-gold suit", "Sheru ka swag", "jungle se mahal tak ki kahani", "gold wali car", "in-game phone se car bulana", "outfit change wala part", "island ka open world", "richest lion banne wala mission", "Sheru ke desi Bhai dialogues", "game ka offline mode", "Sheru ki driving"],r:CT_GAME_R};
 function getPool(sub){
   if(CELEBRATION_POOLS[sub]) return CELEBRATION_POOLS[sub];
   var p=POOLS[sub]; if(!p) return POST_POOL;
@@ -2691,6 +2695,7 @@ function publishContent(){
   /* Viral chance system: GTA 6, celebrations and gaming clips get stronger
      discovery odds, while every upload still has a random outcome. */
   if(WZ.sub==="gta6"||/gta\s*(6|vi)\b/i.test(title)) { viralChance=100; viralReason="GTA 6 hype"; performance="VIRAL"; }
+  else if(WZ.sub==="sheru"||/sheru\s*bhai/i.test(title)) { viralChance=92; viralReason="Sheru Bhai trend"; performance=roll<0.92?"VIRAL":(roll<0.98?"TRENDING":"GOOD"); }
   else if(WZ.kind==="celebration") { viralChance=78; viralReason="Milestone celebration"; performance=roll<0.78?"VIRAL":roll<0.94?"TRENDING":"NORMAL"; }
   else if(WZ.cat==="gaming" || WZ.kind==="short") { viralChance=48; viralReason="Gaming discovery"; performance=roll<0.48?"VIRAL":roll<0.75?"TRENDING":roll<0.92?"GOOD":"NORMAL"; }
   else if(WZ.sub==="othergames") { viralChance=55; viralReason="New game discovery"; performance=roll<0.55?"VIRAL":roll<0.82?"TRENDING":"NORMAL"; }
@@ -2819,6 +2824,7 @@ function isGtaLive(L){ return L.sub==="gta6"||/gta\s*(6|vi)\b/i.test(L.title||""
 function liveTierMult(t){ return t==="VIRAL"?6:t==="TRENDING"?2.6:t==="GOOD"?1.5:1; }
 function rollLiveTier(L){
   if(isGtaLive(L)) return "VIRAL";
+  if(L.sub==="sheru"||/sheru\s*bhai/i.test(L.title||"")) return Math.random()<0.9?"VIRAL":"TRENDING";
   var r=Math.random();
   if(L.cat==="celebration") return r<0.55?"VIRAL":(r<0.8?"TRENDING":"GOOD");
   if(L.cat==="gaming") return r<0.35?"VIRAL":(r<0.65?"TRENDING":(r<0.85?"GOOD":"NORMAL"));
