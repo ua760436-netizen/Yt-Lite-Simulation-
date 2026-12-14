@@ -184,6 +184,7 @@ main{padding:14px 14px 110px}
 .vdur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.82);border-radius:6px;font-size:10.5px;font-weight:700;padding:2px 6px;letter-spacing:.4px}
 .vbadge{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.4px}
 .vbadge.t{background:rgba(255,90,0,.9)} .vbadge.v{background:linear-gradient(145deg,#ff2952,#c40028)}
+.vbadge.sv{background:linear-gradient(135deg,#ffb300,#ff2d55 55%,#7b1fff);color:#fff;box-shadow:0 0 10px rgba(255,120,0,.7)}
 .vbody{padding:10px 12px 12px}
 .vtitle{font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
 .vmeta{font-size:11px;color:var(--mut);margin-top:5px;display:flex;flex-wrap:wrap;gap-x:7px;gap-y:2px}
@@ -1023,6 +1024,16 @@ function getVideoCommentPool(v){if(v&&(v.cat==="shoutout"||v.sub==="shoutout")){
 var CT_GAME_R=[" kamaal hai 🔥", " ek number hai bhai", " OP hai 😍", " next level hai", " bohat mast hai", " dil jeet leta hai ❤️", " top class hai", " fire hai 🔥🔥", " zabardast hai bhai", " dekh kar maza aa gaya", " bar bar dekhne ka dil karta hai", " viral hone wali hai 🚀"];
 var CT_VIRAL_GAMES=[];
 POOLS.sheru={m:["bhai Sheru Bhai ka game dekh ke maza aa gaya 🦁", "safed sher ka swag alag hi level ka hai", "Skorax ne kamaal game banaya hai", "ye game offline bhi chal jata hai, best hai", "phone se car bulane wala idea OP hai 😂", "mahal tak pohanchne ka safar mast tha", "Sheru ka suit dekh ke dil khush ho gaya", "next mission ki video jaldi lao bhai", "ye Sheru Bhai trend poora viral hai 🔥", "bhai game ka link description mein daalo", "open world bohat bara hai, explore karne mein maza aata hai", "richest lion banne ke liye kitne mission hain?", "bhai outfits ki list bhi dikhao", "Sheru ki voice bohat zabardast hai", "bhai gold wali car kahan se milti hai?", "ye game GTA jaisa lagta hai lekin desi swag ke saath 😎", "ek number gameplay tha, subscribe kar diya", "baki games chor ke Sheru Bhai khelna shuru kar diya 😂", "aise hi aur Sheru Bhai videos lao", "Sheru Bhai ke saath sab ka din ban gaya ❤️"],s:["Sheru Bhai ki entry", "safed sher ka white-gold suit", "Sheru ka swag", "jungle se mahal tak ki kahani", "gold wali car", "in-game phone se car bulana", "outfit change wala part", "island ka open world", "richest lion banne wala mission", "Sheru ke desi Bhai dialogues", "game ka offline mode", "Sheru ki driving"],r:CT_GAME_R};
+/* SUPER VIRAL: a rare jump above VIRAL. Only an upload that already rolled VIRAL can become SUPER VIRAL. */
+function ctSuperUpgrade(performance,sub,title,kind){
+  if(performance!=="VIRAL") return performance;
+  var p=0.10;
+  if(sub==="gta6"||/gta\s*(6|vi)\b/i.test(title||"")) p=0.25;
+  else if(sub==="sheru"||/sheru\s*bhai/i.test(title||"")) p=0.30;
+  else if(kind==="celebration") p=0.20;
+  else if(sub) p=0.12;
+  return Math.random()<p?"SUPERVIRAL":"VIRAL";
+}
 function getPool(sub){
   if(CELEBRATION_POOLS[sub]) return CELEBRATION_POOLS[sub];
   var p=POOLS[sub]; if(!p) return POST_POOL;
@@ -1074,7 +1085,7 @@ var POLL_TIERS=[
 ];
 function pollConfig(){ return POLL_TIERS[getTier(GS.subs)]||POLL_TIERS[POLL_TIERS.length-1]; }
 
-var PERF={NORMAL:1,GOOD:1.7,TRENDING:2.8,VIRAL:5};
+var PERF={NORMAL:1,GOOD:1.7,TRENDING:2.8,VIRAL:5,SUPERVIRAL:12};
 var LEVELS=[[0,"New Creator"],[50,"Rookie"],[100,"Rising Star"],[500,"Content Pro"],[1000,"Verified Creator"],[5000,"Trending Maker"],[10000,"Channel Star"],[50000,"Influencer"],[100000,"Mega Creator"],[500000,"Legend"],[1000000,"Icon"]];
 var SPONSORS=["NitroBoost Energy","PixelGear","CloudNine Hosting","SnackAttack","TurboVPN","GlowSkin","GameFuel","ByteBank","HyperX Desks","CrickStar"];
 
@@ -1506,7 +1517,7 @@ function normalizeGS(data){
   if(data.channel){ data.channel.verified=!!data.channel.verified; data.channel.verificationApplied=!!data.channel.verificationApplied; }
   data.videos=Array.isArray(data.videos)?data.videos:[]; data.shorts=Array.isArray(data.shorts)?data.shorts:[];
   data.liveHistory=Array.isArray(data.liveHistory)?data.liveHistory:[];
-  [data.videos,data.shorts].forEach(function(arr){arr.forEach(function(x){ if(x&&x.type!=="promotion"&&(x.sub==="gta6"||/gta\s*(6|vi)\b/i.test(x.title||""))&&x.performance!=="VIRAL"){ x.performance="VIRAL"; x.viralChance=100; x.viralReason="GTA 6 hype"; } });});
+  [data.videos,data.shorts].forEach(function(arr){arr.forEach(function(x){ if(x&&x.type!=="promotion"&&(x.sub==="gta6"||/gta\s*(6|vi)\b/i.test(x.title||""))&&x.performance!=="VIRAL"&&x.performance!=="SUPERVIRAL"){ x.performance="VIRAL"; x.viralChance=100; x.viralReason="GTA 6 hype"; } });});
   for(var bi=0;bi<data.videos.length;bi++) if(typeof data.videos[bi].backgroundAnalytics!=="boolean") data.videos[bi].backgroundAnalytics=true;
   for(var bj=0;bj<data.shorts.length;bj++) if(typeof data.shorts[bj].backgroundAnalytics!=="boolean") data.shorts[bj].backgroundAnalytics=true;
   for(var bl=0;bl<data.liveHistory.length;bl++){
@@ -1805,6 +1816,7 @@ function pickContent(backgroundOnly){
   return all[all.length-1];
 }
 function addViewsTo(v,amt){
+  if(v.performance==="SUPERVIRAL") amt=Math.round(amt*2.5);   /* SUPER VIRAL videos gain 2.5x views per tick */
   v.views=ctAdd(v.views,amt); GS.views=ctAdd(GS.views,amt); bump("v",amt);
   /* Watch time: average 50% of each video's duration is counted.
      This keeps analytics consistent with the timed view growth. */
@@ -1838,6 +1850,7 @@ function tickLikes(which,offline){
   var c=TIERS[getTier(GS.subs)];
   var amt=growthAmount(c,"likes",which);
   var cap=Math.max(0,Math.floor(v.views*0.35)-v.likes);
+  if(v.performance==="SUPERVIRAL") amt=Math.round(amt*2.5);
   amt=Math.min(Math.max(0,amt),cap);
   if(amt<=0) return;
   v.likes=ctAdd(v.likes,amt); GS.likes=ctAdd(GS.likes,amt); bump("l",amt);
@@ -1852,6 +1865,7 @@ function tickComments(which,offline){
   v.comments=v.comments||[];
   v.comments.push({id:uid(),user:pick(SUBCATS[v.cat]?SUBCATS[v.cat].users:ALL_USERS),text:pick(pool),likes:randInt(0,Math.max(2,Math.floor(v.views*0.01))),likedByMe:false,t:Date.now(),replies:[]});
   var cm=Math.max(1,Math.round(window.__ctOffMult||1));
+  if(v.performance==="SUPERVIRAL") cm*=2;
   v.cc=(v.cc||0)+cm; GS.comments+=cm; bump("c",cm);
   if(!offline && Math.random()<0.1) notify("💬","New comments on your video!");
   afterGrow(offline);
@@ -1887,7 +1901,7 @@ function tickSubs(which,offline){
      Viral gets the biggest boost, Trending/Good get smaller boosts, and
      Shorts keep their modest format bonus. The target weighting above also
      makes high-performing content more likely to receive the subscriber event. */
-  var perfGain={VIRAL:2.0,TRENDING:1.35,GOOD:1.15,NORMAL:1};
+  var perfGain={SUPERVIRAL:3.5,VIRAL:2.0,TRENDING:1.35,GOOD:1.15,NORMAL:1};
   var gain=baseGain*(perfGain[target.performance]||1);
   if(target.type==="short") gain*=1.25;
   gain=Math.max(1,Math.round(gain));
@@ -2084,6 +2098,7 @@ function renderHeader(){
   else $("homeAbout").classList.add("hidden");
 }
 function perfBadge(v){
+  if(v.performance==="SUPERVIRAL") return '<span class="vbadge sv">⚡ SUPER VIRAL</span>';
   if(v.performance==="VIRAL") return '<span class="vbadge v">🚀 VIRAL</span>';
   if(v.performance==="TRENDING") return '<span class="vbadge t">🔥 TRENDING</span>';
   return "";
@@ -2348,7 +2363,7 @@ function renderTrending(){
   var html="";
   for(var i=0;i<scored.length;i++){
     var v=scored[i].v;
-    var badge=v.performance==="VIRAL"?'<span class="chip red" style="padding:2px 7px">🚀 Viral</span>':(v.performance==="TRENDING"?'<span class="chip red" style="padding:2px 7px">🔥 Trending</span>':'');
+    var badge=v.performance==="SUPERVIRAL"?'<span class="chip red" style="padding:2px 7px;background:linear-gradient(135deg,#ffb300,#ff2d55,#7b1fff);color:#fff">⚡ Super Viral</span>':v.performance==="VIRAL"?'<span class="chip red" style="padding:2px 7px">🚀 Viral</span>':(v.performance==="TRENDING"?'<span class="chip red" style="padding:2px 7px">🔥 Trending</span>':'');
     html+='<div class="trow" data-act="open-video" data-id="'+v.id+'"><span class="trend-n">'+(i+1)+'</span><img src="'+v.thumb+'" alt="">'+
       '<div style="min-width:0;flex:1"><div class="tt">'+esc(v.title)+'</div><div class="mm">'+esc(GS.channel.name)+' • 👁 '+fmt(v.views)+' • 👍 '+fmt(v.likes)+'</div><div style="margin-top:4px">'+badge+'</div></div></div>';
   }
@@ -2700,6 +2715,7 @@ function publishContent(){
   else if(WZ.cat==="gaming" || WZ.kind==="short") { viralChance=48; viralReason="Gaming discovery"; performance=roll<0.48?"VIRAL":roll<0.75?"TRENDING":roll<0.92?"GOOD":"NORMAL"; }
   else if(WZ.sub==="othergames") { viralChance=55; viralReason="New game discovery"; performance=roll<0.55?"VIRAL":roll<0.82?"TRENDING":"NORMAL"; }
   else performance=roll<0.05?"VIRAL":roll<0.15?"TRENDING":roll<0.38?"GOOD":"NORMAL";
+  performance=ctSuperUpgrade(performance,WZ.sub,title,WZ.kind);
   var v={
     id:uid(), type:WZ.kind, cat:WZ.cat, sub:WZ.sub, title:title, desc:desc, tags:tags,
     videoUrl:window.__ctCloudinaryVideoUrl||"", thumb:thumb, dur:dur, createdAt:Date.now(), views:0, likes:0, comments:[], cc:0,
@@ -2720,7 +2736,8 @@ function publishContent(){
   /* no instant burst anymore — views, likes and comments all arrive only through
      the normal tier-timed growth ticks below, exactly like a real upload */
   if(performance==="TRENDING") notify("🔥","Your new upload is TRENDING!",true);
-  if(performance==="VIRAL") notify("🚀","Your new upload is going VIRAL! • "+viralReason,true);
+  if(performance==="SUPERVIRAL") notify("⚡","Your new upload is going SUPER VIRAL!! 🔥🔥 "+(viralReason?"• "+viralReason:""),true);
+  else if(performance==="VIRAL") notify("🚀","Your new upload is going VIRAL! • "+viralReason,true);
   else if(performance==="TRENDING") notify("🔥","Your upload is TRENDING! Viral chance: "+viralChance+"%",true);
   markDirty(); save();
   startGrowth();
@@ -4831,7 +4848,7 @@ function render(){
  var top=tv.slice().sort(function(a,b){return n(b.views)-n(a.views);}).slice(0,5);
  h+='<div class="ctTechPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔥 Tech Trending</b><span class="dim">'+(top.length?'Based on simulated performance':'Upload Tech content to start')+'</span></div>';
  if(!top.length)h+='<div class="dim" style="margin-top:8px">Mobile reviews, comparisons, AI tools aur website reviews yahan trend karenge.</div>';
- top.forEach(function(v){var score=n(v.views)+n(v.likes)*3+n(v.cc)*4;var st=score>100000?'VIRAL':score>25000?'TRENDING':score>5000?'GOOD':'NORMAL';h+='<div class="ctTrend"><span>'+E(v.title||'Tech Video')+'</span><b>'+st+'</b><small>'+fmt(v.views||0)+' views • +'+fmt(v.subsGained||0)+' subs</small></div>';});h+='</div>';
+ top.forEach(function(v){var score=n(v.views)+n(v.likes)*3+n(v.cc)*4;var st=score>400000?'SUPER VIRAL':score>100000?'VIRAL':score>25000?'TRENDING':score>5000?'GOOD':'NORMAL';h+='<div class="ctTrend"><span>'+E(v.title||'Tech Video')+'</span><b>'+st+'</b><small>'+fmt(v.views||0)+' views • +'+fmt(v.subsGained||0)+' subs</small></div>';});h+='</div>';
  h+='<div class="ctTechPanel"><b>💡 Recommendations</b>'; if(!top.length)h+='<div class="ctRec">Start with a Mobile Review, Phone Comparison or Website Review.</div>'; else {var best=top[0];h+='<div class="ctRec">“'+E(best.title||'Your Tech video')+'” is your current top Tech content. Next try a comparison or follow-up test.</div><div class="ctRec">Tech polls aur questions se engagement build karo.</div><div class="ctRec">Battery + Camera + Gaming tests ko ek detailed review mein combine karo.</div>';} h+='</div>';
  h+='<div class="ctTechPanel"><b>📊 Tech Reviews & Tools</b>'; if(!lib.length)h+='<div class="dim" style="margin-top:8px">Abhi koi review tool result saved nahi.</div>'; lib.slice().reverse().slice(0,8).forEach(function(x){h+='<div class="ctLibrary"><div><b>'+E(x.title)+'</b><div class="dim">'+E(x.type)+' • '+(x.rating?Number(x.rating).toFixed(1)+'/10':'No rating')+'</div></div><button class="ctTechBtn" data-tech-publish="'+E(x.id)+'">Publish</button></div>';}); h+='</div>';
  h+='<div class="ctTechPanel"><b>📊 Live Tech Polls</b>'; (t.polls||[]).slice().reverse().slice(0,4).forEach(function(p){var total=(p.votes||[]).reduce(function(s,v){return s+n(v);},0);h+='<div class="ctPoll"><b>'+E(p.q)+'</b><div class="dim">'+fmt(total)+' simulated votes</div>';(p.options||[]).forEach(function(o,i){var pct=total?Math.round(n((p.votes||[])[i])/total*100):0;h+='<div class="ctPollOpt"><span>'+E(o)+'</span><b>'+pct+'%</b></div><div class="ctBar"><i style="width:'+pct+'%"></i></div>';});h+='</div>';}); if(!(t.polls||[]).length)h+='<div class="dim">No Tech polls yet.</div>'; h+='</div>';
