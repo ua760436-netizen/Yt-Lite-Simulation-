@@ -185,6 +185,39 @@ main{padding:14px 14px 110px}
 .vbadge{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.4px}
 .vbadge.t{background:rgba(255,90,0,.9)} .vbadge.v{background:linear-gradient(145deg,#ff2952,#c40028)}
 .vbadge.sv{background:linear-gradient(135deg,#ffb300,#ff2d55 55%,#7b1fff);color:#fff;box-shadow:0 0 10px rgba(255,120,0,.7)}
+#ctInbox{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:2000000;background:var(--bg,#0b0b10);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:30px}
+.ibx-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:rgba(11,11,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ibx-title{flex:1;font:22px/1 "Bebas Neue",Arial,sans-serif;letter-spacing:1px}
+.ibx-back,.ibx-refresh{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:18px;cursor:pointer}
+.ibx-kind{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:rgba(255,45,85,.15);color:#ff6d8c}
+.ibx-stats{display:flex;gap:8px;padding:12px 14px 4px}.ibx-stats>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.ibx-stats b{display:block;font-size:17px}.ibx-stats b.g{color:#5fe39a}.ibx-stats span{font-size:10px;letter-spacing:.6px;color:var(--mut)}
+.ibx-tabs{display:flex;gap:7px;padding:10px 14px;overflow-x:auto}
+.ibx-tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer}
+.ibx-tab.on{background:linear-gradient(135deg,#ff2d55,#c40028);color:#fff;border-color:transparent}.ibx-tab i{font-style:normal;background:rgba(255,255,255,.22);border-radius:99px;padding:1px 6px;margin-left:3px;font-size:11px}
+.ibx-list{padding:4px 14px}
+.ibx-item{display:flex;gap:12px;align-items:flex-start;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:9px 0;cursor:pointer}
+.ibx-item.unread{border-color:rgba(255,45,85,.55);box-shadow:0 0 0 1px rgba(255,45,85,.15) inset}.ibx-item.unread:after{content:"";position:absolute;right:12px;top:14px;width:9px;height:9px;border-radius:50%;background:#ff2d55;box-shadow:0 0 8px #ff2d55}
+.ibx-av{flex:0 0 auto;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ibx-mid{flex:1;min-width:0}.ibx-top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding-right:16px}.ibx-top span{font-size:11px;color:var(--mut);flex:0 0 auto}
+.ibx-sub{font-size:12.5px;color:#cfcfd8;margin:3px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibx-tags{display:flex;flex-wrap:wrap;gap:6px}.ibx-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.07);color:#cfcfd8}
+.ibx-tag.pay{background:rgba(95,227,154,.15);color:#5fe39a}.ibx-tag.new{background:#ff2d55;color:#fff}.ibx-tag.ok{background:rgba(95,227,154,.15);color:#5fe39a}.ibx-tag.no{background:rgba(255,255,255,.06);color:#8a8a96}
+.ibx-empty{text-align:center;color:var(--mut);padding:50px 20px;font-size:13.5px;line-height:1.6}
+.ibx-detail{padding:14px}.ibx-who{display:flex;gap:13px;align-items:center;margin-bottom:12px}.ibx-pn{font-size:16px;font-weight:800;line-height:1.25}.ibx-mut{font-size:12px;color:var(--mut);margin-top:3px}
+.ibx-thread{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}.ibx-bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.55}
+.ibx-bub.them{background:var(--card);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}.ibx-bub.me{background:linear-gradient(135deg,#ff2d55,#c40028);border-top-right-radius:4px;align-self:flex-end;color:#fff}
+.ibx-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.ibx-sec{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--mut);margin-bottom:10px}.ibx-sec2{font-size:12px;font-weight:800;margin:10px 0 4px}
+.ibx-prod{display:flex;gap:12px;align-items:center}.ibx-pe{font-size:38px;width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border-radius:16px}
+.ibx-p{font-size:13px;line-height:1.6;color:#cfcfd8;margin:10px 0 0}.ibx-ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#e4e4ea}
+.ibx-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-top:1px solid var(--line);margin-top:8px}.ibx-row span{color:var(--mut)}
+.ibx-paycard{background:linear-gradient(135deg,rgba(95,227,154,.14),rgba(0,178,255,.08));border-color:rgba(95,227,154,.4);text-align:center}.ibx-pay{font:42px/1 "Bebas Neue",Arial,sans-serif;color:#5fe39a;letter-spacing:1px}
+.ibx-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}.ibx-btn{border:0;border-radius:14px;padding:15px;font-weight:800;font-size:14px;color:#fff;cursor:pointer}
+.ibx-btn.go{background:linear-gradient(135deg,#00c985,#009e68)}.ibx-btn.mid{background:#2a2a36;color:#ffd27f}.ibx-btn.no{background:#1b1b24;color:#ff8094;border:1px solid var(--line)}
+.ibx-done{text-align:center;padding:16px;border-radius:14px;font-weight:800;margin-top:12px}.ibx-done.ok{background:rgba(95,227,154,.14);color:#5fe39a}.ibx-done.no{background:rgba(255,255,255,.05);color:#8a8a96}
+.ibx-badge{display:inline-block;min-width:20px;padding:2px 7px;border-radius:99px;background:#ff2d55;color:#fff;font:700 12px Arial,sans-serif;text-align:center;vertical-align:middle;margin-left:6px}
+.vbadge.sd{background:linear-gradient(120deg,#00e5ff,#7b1fff 45%,#ff2d95 75%,#ffd000);background-size:200% 200%;animation:ctSdShine 2.4s linear infinite;color:#fff;font-weight:900;box-shadow:0 0 14px rgba(0,229,255,.75),0 0 22px rgba(255,45,149,.5)}
+@keyframes ctSdShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 .vbody{padding:10px 12px 12px}
 .vtitle{font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
 .vmeta{font-size:11px;color:var(--mut);margin-top:5px;display:flex;flex-wrap:wrap;gap-x:7px;gap-y:2px}
@@ -342,7 +375,7 @@ main{padding:14px 14px 110px}
 .lvc{animation:fadeUp .25s ease;font-size:13px}
 .lvc b{color:#ff8ba3;font-size:12px;margin-right:7px}
 .lv-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
-body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
+body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge,body.inInbox #ctCloudTools,body.inInbox #ctCloudSyncBadge{display:none!important}
 .lvc.sc{background:linear-gradient(90deg,rgba(255,196,0,.2),transparent);border-left:3px solid #ffc400;padding:6px 8px;border-radius:6px}
 .scAmt{color:#ffc400;font-weight:800;margin-right:6px}
 .lvc.me{background:rgba(255,196,0,.08);border-radius:6px;padding:5px 8px}
@@ -603,6 +636,12 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge{display:none!important}
     <!-- SETTINGS -->
     <section class="page" id="pg-settings">
       <div class="sec-t" style="margin-bottom:14px">⚙️ SETTINGS</div>
+      <div class="setcard ibx-card-set" data-act="open-inbox" style="cursor:pointer;border-color:rgba(255,45,85,.4);background:linear-gradient(135deg,rgba(255,45,85,.12),rgba(123,31,255,.10))">
+        <div style="display:flex;align-items:center;gap:13px"><div style="font-size:32px">📩</div>
+          <div style="flex:1;min-width:0"><div class="sec-t" style="font-size:16px;margin:0">MESSAGES <span id="inboxCardBadge" class="ibx-badge" style="display:none"></span></div>
+          <div class="mut" id="inboxCardInfo" style="font-size:12px;margin-top:3px"></div></div>
+          <div style="font-size:24px;color:var(--mut)">›</div></div>
+      </div>
       <div class="setcard">
         <div class="sec-t" style="font-size:17px;margin-bottom:4px">CHANNEL SETTINGS</div>
         <div style="display:flex;gap:14px;align-items:center;margin:12px 0">
@@ -1025,14 +1064,17 @@ var CT_GAME_R=[" kamaal hai 🔥", " ek number hai bhai", " OP hai 😍", " next
 var CT_VIRAL_GAMES=[];
 POOLS.sheru={m:["bhai Sheru Bhai ka game dekh ke maza aa gaya 🦁", "safed sher ka swag alag hi level ka hai", "Skorax ne kamaal game banaya hai", "ye game offline bhi chal jata hai, best hai", "phone se car bulane wala idea OP hai 😂", "mahal tak pohanchne ka safar mast tha", "Sheru ka suit dekh ke dil khush ho gaya", "next mission ki video jaldi lao bhai", "ye Sheru Bhai trend poora viral hai 🔥", "bhai game ka link description mein daalo", "open world bohat bara hai, explore karne mein maza aata hai", "richest lion banne ke liye kitne mission hain?", "bhai outfits ki list bhi dikhao", "Sheru ki voice bohat zabardast hai", "bhai gold wali car kahan se milti hai?", "ye game GTA jaisa lagta hai lekin desi swag ke saath 😎", "ek number gameplay tha, subscribe kar diya", "baki games chor ke Sheru Bhai khelna shuru kar diya 😂", "aise hi aur Sheru Bhai videos lao", "Sheru Bhai ke saath sab ka din ban gaya ❤️"],s:["Sheru Bhai ki entry", "safed sher ka white-gold suit", "Sheru ka swag", "jungle se mahal tak ki kahani", "gold wali car", "in-game phone se car bulana", "outfit change wala part", "island ka open world", "richest lion banne wala mission", "Sheru ke desi Bhai dialogues", "game ka offline mode", "Sheru ki driving"],r:CT_GAME_R};
 /* SUPER VIRAL: a rare jump above VIRAL. Only an upload that already rolled VIRAL can become SUPER VIRAL. */
+function ctIsDuperGame(sub,title){
+  return sub==="gta6"||sub==="sheru"||sub==="gta5"||/gta\s*(6|vi|5|v)\b/i.test(title||"")||/sheru\s*bhai/i.test(title||"");
+}
 function ctSuperUpgrade(performance,sub,title,kind){
+  /* GTA 6, Sheru Bhai and GTA 5: 95% Duper Viral chance. */
+  if(ctIsDuperGame(sub,title)){ var r=Math.random(); return r<0.95?"SUPERDUPER":(r<0.98?"SUPERVIRAL":"VIRAL"); }
   if(performance!=="VIRAL") return performance;
   var p=0.10;
-  if(sub==="gta6"||/gta\s*(6|vi)\b/i.test(title||"")) p=0.25;
-  else if(sub==="sheru"||/sheru\s*bhai/i.test(title||"")) p=0.30;
-  else if(kind==="celebration") p=0.20;
-  else if(sub) p=0.12;
-  return Math.random()<p?"SUPERVIRAL":"VIRAL";
+  if(kind==="celebration") p=0.20; else if(sub) p=0.12;
+  if(Math.random()>=p) return "VIRAL";
+  return Math.random()<0.08?"SUPERDUPER":"SUPERVIRAL";   /* everyone else: super duper is rare */
 }
 function getPool(sub){
   if(CELEBRATION_POOLS[sub]) return CELEBRATION_POOLS[sub];
@@ -1085,14 +1127,14 @@ var POLL_TIERS=[
 ];
 function pollConfig(){ return POLL_TIERS[getTier(GS.subs)]||POLL_TIERS[POLL_TIERS.length-1]; }
 
-var PERF={NORMAL:1,GOOD:1.7,TRENDING:2.8,VIRAL:5,SUPERVIRAL:12};
+var PERF={NORMAL:1,GOOD:1.7,TRENDING:2.8,VIRAL:5,SUPERVIRAL:10,SUPERDUPER:70};
 var LEVELS=[[0,"New Creator"],[50,"Rookie"],[100,"Rising Star"],[500,"Content Pro"],[1000,"Verified Creator"],[5000,"Trending Maker"],[10000,"Channel Star"],[50000,"Influencer"],[100000,"Mega Creator"],[500000,"Legend"],[1000000,"Icon"]];
 var SPONSORS=["NitroBoost Energy","PixelGear","CloudNine Hosting","SnackAttack","TurboVPN","GlowSkin","GameFuel","ByteBank","HyperX Desks","CrickStar"];
 
 /* ---------------- state ---------------- */
 function defaultGS(){ return {
   channel:null, subs:0, views:0, likes:0, comments:0, watchHours:0, shortsViews:0,
-  earnings:0, monetized:false, sponsorUnlocked:false, sponsors:[], liveNotified:false,
+  earnings:0, monetized:false, sponsorUnlocked:false, sponsors:[], inbox:[], liveNotified:false,
   videos:[], shorts:[], posts:[], pinnedVideos:[], liveHistory:[], live:null,
   trash:{videos:[],shorts:[],posts:[]},
   notifs:[], unseen:0, settings:{sound:true, notifs:true, backgroundGrowth:false},
@@ -1517,7 +1559,8 @@ function normalizeGS(data){
   if(data.channel){ data.channel.verified=!!data.channel.verified; data.channel.verificationApplied=!!data.channel.verificationApplied; }
   data.videos=Array.isArray(data.videos)?data.videos:[]; data.shorts=Array.isArray(data.shorts)?data.shorts:[];
   data.liveHistory=Array.isArray(data.liveHistory)?data.liveHistory:[];
-  [data.videos,data.shorts].forEach(function(arr){arr.forEach(function(x){ if(x&&x.type!=="promotion"&&(x.sub==="gta6"||/gta\s*(6|vi)\b/i.test(x.title||""))&&x.performance!=="VIRAL"&&x.performance!=="SUPERVIRAL"){ x.performance="VIRAL"; x.viralChance=100; x.viralReason="GTA 6 hype"; } });});
+  data.inbox=Array.isArray(data.inbox)?data.inbox:[];
+  [data.videos,data.shorts].forEach(function(arr){arr.forEach(function(x){ if(x&&x.type!=="promotion"&&(x.sub==="gta6"||/gta\s*(6|vi)\b/i.test(x.title||""))&&x.performance!=="VIRAL"&&x.performance!=="SUPERVIRAL"&&x.performance!=="SUPERDUPER"){ x.performance="VIRAL"; x.viralChance=100; x.viralReason="GTA 6 hype"; } });});
   for(var bi=0;bi<data.videos.length;bi++) if(typeof data.videos[bi].backgroundAnalytics!=="boolean") data.videos[bi].backgroundAnalytics=true;
   for(var bj=0;bj<data.shorts.length;bj++) if(typeof data.shorts[bj].backgroundAnalytics!=="boolean") data.shorts[bj].backgroundAnalytics=true;
   for(var bl=0;bl<data.liveHistory.length;bl++){
@@ -1815,8 +1858,9 @@ function pickContent(backgroundOnly){
   for(var j=0;j<all.length;j++){ r-=ws[j]; if(r<=0) return all[j]; }
   return all[all.length-1];
 }
+function ctPerfMult(p){ return p==="SUPERDUPER"?14:(p==="SUPERVIRAL"?2:1); }   /* Super Viral = 2x Viral; Duper Viral = 7x Super Viral. */
 function addViewsTo(v,amt){
-  if(v.performance==="SUPERVIRAL") amt=Math.round(amt*2.5);   /* SUPER VIRAL videos gain 2.5x views per tick */
+  amt=Math.round(amt*ctPerfMult(v.performance));
   v.views=ctAdd(v.views,amt); GS.views=ctAdd(GS.views,amt); bump("v",amt);
   /* Watch time: average 50% of each video's duration is counted.
      This keeps analytics consistent with the timed view growth. */
@@ -1850,7 +1894,7 @@ function tickLikes(which,offline){
   var c=TIERS[getTier(GS.subs)];
   var amt=growthAmount(c,"likes",which);
   var cap=Math.max(0,Math.floor(v.views*0.35)-v.likes);
-  if(v.performance==="SUPERVIRAL") amt=Math.round(amt*2.5);
+  amt=Math.round(amt*ctPerfMult(v.performance));
   amt=Math.min(Math.max(0,amt),cap);
   if(amt<=0) return;
   v.likes=ctAdd(v.likes,amt); GS.likes=ctAdd(GS.likes,amt); bump("l",amt);
@@ -1865,7 +1909,7 @@ function tickComments(which,offline){
   v.comments=v.comments||[];
   v.comments.push({id:uid(),user:pick(SUBCATS[v.cat]?SUBCATS[v.cat].users:ALL_USERS),text:pick(pool),likes:randInt(0,Math.max(2,Math.floor(v.views*0.01))),likedByMe:false,t:Date.now(),replies:[]});
   var cm=Math.max(1,Math.round(window.__ctOffMult||1));
-  if(v.performance==="SUPERVIRAL") cm*=2;
+  if(v.performance==="SUPERVIRAL") cm*=2; else if(v.performance==="SUPERDUPER") cm*=14;
   v.cc=(v.cc||0)+cm; GS.comments+=cm; bump("c",cm);
   if(!offline && Math.random()<0.1) notify("💬","New comments on your video!");
   afterGrow(offline);
@@ -1901,7 +1945,7 @@ function tickSubs(which,offline){
      Viral gets the biggest boost, Trending/Good get smaller boosts, and
      Shorts keep their modest format bonus. The target weighting above also
      makes high-performing content more likely to receive the subscriber event. */
-  var perfGain={SUPERVIRAL:3.5,VIRAL:2.0,TRENDING:1.35,GOOD:1.15,NORMAL:1};
+  var perfGain={SUPERDUPER:14,SUPERVIRAL:2,VIRAL:2.0,TRENDING:1.35,GOOD:1.15,NORMAL:1};
   var gain=baseGain*(perfGain[target.performance]||1);
   if(target.type==="short") gain*=1.25;
   gain=Math.max(1,Math.round(gain));
@@ -1977,6 +2021,7 @@ function runOfflineGrowth(seconds){
       }
     }
   }catch(e){ console.warn("offline growth",e); }
+  try{ ctInboxCatchUp(total); }catch(e){}
   window.__ctOffMult=1;
   offlineGrowthRunning=false;
   checkUnlocks(); checkMilestones();
@@ -2016,6 +2061,199 @@ function checkMilestones(){
   }
 }
 
+/* ================= BRAND & COLLAB MESSAGES (Settings > Messages) ================= */
+var CT_CATS=[{"k": "mouse", "e": "🖱️", "l": "Gaming Mouse", "kind": "tech", "min": 25, "max": 95, "names": ["Viper X Wireless", "Razor Edge Pro", "Titan Click 8K", "Phantom Glide", "Nova Strike Lite", "Cobra Swift RGB"], "feats": ["26000 DPI sensor", "80 ghante ki battery", "ultra light 59g body", "RGB lighting", "programmable side buttons"]}, {"k": "keyboard", "e": "⌨️", "l": "Mechanical Keyboard", "kind": "tech", "min": 40, "max": 150, "names": ["Mech Storm 75", "TurboKeys K1", "Thunder TKL", "Aurora Silent 68", "Blaze Hot-Swap", "Quartz Pro 87"], "feats": ["hot-swappable switches", "PBT keycaps", "wireless aur wired dono", "per-key RGB", "gasket mount typing feel"]}, {"k": "headset", "e": "🎧", "l": "Gaming Headset", "kind": "tech", "min": 30, "max": 140, "names": ["Echo Storm 7.1", "Phantom Pulse Pro", "Titan Wave X", "Nova Whisper", "Viper Link H3", "Orbit Surround"], "feats": ["7.1 surround sound", "noise cancelling mic", "memory foam ear cups", "low latency wireless", "40 ghante battery"]}, {"k": "mic", "e": "🎙️", "l": "Streaming Microphone", "kind": "tech", "min": 35, "max": 170, "names": ["StreamCast USB", "Podium Pro Mic", "VoiceMax One", "Crystal Talk 24", "Studio Spark", "Orca Condenser"], "feats": ["plug and play USB", "cardioid pickup", "mute touch button", "built-in pop filter", "studio quality 24-bit audio"]}, {"k": "webcam", "e": "📷", "l": "Webcam", "kind": "tech", "min": 30, "max": 130, "names": ["ClearView 4K", "StreamEye Pro", "Lumen Cam 1080", "Hawk Vision", "FocusCam Plus", "Pixel Face HD"], "feats": ["4K 30fps video", "auto focus", "low light correction", "privacy shutter", "dual noise cancelling mics"]}, {"k": "light", "e": "💡", "l": "Streaming Light", "kind": "tech", "min": 20, "max": 90, "names": ["GlowRing 18", "Aura Panel Duo", "SoftBox Mini", "Lumina Stream Kit", "RGB Wall Strips", "Halo Desk Light"], "feats": ["3 color temperatures", "dimmable 10 levels", "phone holder included", "app control", "USB powered"]}, {"k": "capture", "e": "🎥", "l": "Capture and Streaming Gear", "kind": "tech", "min": 60, "max": 260, "names": ["CaptureX 4K", "StreamDeck Mini", "Frame Grabber Pro", "LiveBox One", "Switchly Hub", "GameCast Elite"], "feats": ["4K 60fps passthrough", "zero latency", "OBS ready", "HDMI 2.1 support", "one-click scene switching"]}, {"k": "chair", "e": "🪑", "l": "Gaming Chair", "kind": "tech", "min": 120, "max": 420, "names": ["Throne X Pro", "ErgoKing 300", "Racer Elite", "Comfy Gamer Max", "Titan Seat 9", "Zen Lounge Chair"], "feats": ["4D armrests", "lumbar support pillow", "breathable leather", "180 degree recline", "heavy duty steel frame"]}, {"k": "monitor", "e": "🖥️", "l": "Gaming Monitor", "kind": "tech", "min": 130, "max": 550, "names": ["UltraSharp 27 144Hz", "CurveView 32", "PixelWave 24 Pro", "Vision Max 4K", "SpeedView 240", "Wide Edge 34"], "feats": ["144Hz refresh rate", "1ms response time", "HDR support", "eye care mode", "ultra thin bezels"]}, {"k": "laptop", "e": "💻", "l": "Laptop", "kind": "tech", "min": 450, "max": 1900, "names": ["ZenBook Creator 15", "Falcon Gaming G7", "AirLite Slim 14", "TurboBook Pro", "Nimbus Student 13", "Apex Workstation"], "feats": ["latest gen processor", "16GB RAM", "fast NVMe SSD", "144Hz display", "backlit keyboard"]}, {"k": "phone", "e": "📱", "l": "Smartphone", "kind": "tech", "min": 150, "max": 1100, "names": ["Nova X12 5G", "Pixelon Pro Max", "Zephyr Lite 5G", "Orbit S24 Plus", "Halo Note Fold", "Vertex Play 8"], "feats": ["120Hz AMOLED screen", "108MP camera", "5000mAh battery", "fast charging", "5G ready"]}, {"k": "earbuds", "e": "🎵", "l": "Wireless Earbuds", "kind": "tech", "min": 18, "max": 110, "names": ["BassBuds Pro", "SilentPods ANC", "Pulse Air 2", "Echo Buds Lite", "Zen TWS Max", "Rhythm Fit Buds"], "feats": ["active noise cancelling", "low latency game mode", "30 ghante playback", "IPX5 water resistant", "touch controls"]}, {"k": "power", "e": "🔋", "l": "Power Bank and Charger", "kind": "tech", "min": 12, "max": 75, "names": ["VoltMax 20000", "FastCharge 65W", "SolarPack Go", "PocketPower 10K", "ChargeStation 4in1", "MagSnap Wireless"], "feats": ["20000mAh capacity", "65W fast charging", "dual USB-C ports", "LED battery indicator", "travel safe design"]}, {"k": "watch", "e": "⌚", "l": "Smartwatch", "kind": "tech", "min": 25, "max": 220, "names": ["Chrono Fit 5", "Orbit Watch S", "PulseBand Pro", "Titan Ranger Watch", "Zen Active 2", "Nova Time AMOLED"], "feats": ["AMOLED display", "heart rate tracking", "14 din battery", "100+ sports modes", "calls aur messages support"]}, {"k": "router", "e": "📶", "l": "WiFi Router", "kind": "tech", "min": 30, "max": 180, "names": ["Turbo Mesh X", "FiberSpeed AX", "StreamLink 6E", "HomeNet Pro", "BoostBox 5G", "Wave Router Z"], "feats": ["WiFi 6 speed", "gaming priority mode", "covers 2000 sq ft", "parental controls", "easy app setup"]}, {"k": "ssd", "e": "💾", "l": "Storage Drive", "kind": "tech", "min": 20, "max": 200, "names": ["FlashDrive 1TB", "SpeedCore NVMe", "PocketSSD Go", "DataVault 2TB", "SwiftStick 256", "Titan Portable SSD"], "feats": ["3500MB/s read speed", "shock resistant", "compact pocket size", "5 saal warranty", "plug and play"]}, {"k": "pad", "e": "🎮", "l": "Game Controller", "kind": "tech", "min": 20, "max": 120, "names": ["ProPad Elite", "Quantum Gamepad", "Mobile Trigger Set", "FlexGrip Controller", "ArcadeStick Mini", "Pulse Pad X"], "feats": ["hall effect sticks", "back paddles", "mobile and PC support", "40 ghante battery", "custom button mapping"]}, {"k": "drone", "e": "🚁", "l": "Drone and VR", "kind": "tech", "min": 60, "max": 480, "names": ["SkyEye Drone 4K", "ImmerseVR 2", "Falcon Mini Drone", "AeroCam Pro", "Phantom Lite Drone", "VR Nova One"], "feats": ["4K stabilized camera", "30 minute flight time", "GPS return home", "foldable design", "carrying case included"]}, {"k": "camera", "e": "📸", "l": "Vlogging Camera", "kind": "tech", "min": 80, "max": 900, "names": ["Vlogger Cam Z", "ActionPro 5K", "PocketMirrorless", "Lens Master 50", "Gimbal Smooth 3", "Travel Cam Mini"], "feats": ["4K 60fps video", "flip screen", "in-body stabilization", "fast autofocus", "USB-C webcam mode"]}, {"k": "desk", "e": "🧩", "l": "Desk Accessories", "kind": "tech", "min": 8, "max": 80, "names": ["MegaDesk Mat XL", "CableTidy Kit", "Monitor Riser Pro", "Under-Desk LED", "Wrist Rest Gel", "Dual Arm Stand"], "feats": ["extra large surface", "anti-slip base", "premium finish", "easy installation", "clean cable management"]}, {"k": "energy", "e": "⚡", "l": "Energy Drink", "kind": "food", "min": 1, "max": 4, "names": ["NitroBoost Zero", "Thunder Can", "VoltRush Mango", "GameFuel Blue", "Turbo Lime Fizz", "Sprint Berry"], "feats": ["zero sugar formula", "200mg caffeine", "B-vitamins", "ice cold taste", "250ml can"]}, {"k": "snack", "e": "🍿", "l": "Snacks", "kind": "food", "min": 1, "max": 6, "names": ["CrunchMax Masala", "SnackAttack Cheese", "Spicy Chaska Chips", "Nacho Blast", "PopCorn Desi", "Biscoo Choco"], "feats": ["desi masala flavour", "extra crunchy", "no artificial colour", "family pack", "halal certified"]}, {"k": "drink", "e": "🥤", "l": "Soft Drink and Juice", "kind": "food", "min": 1, "max": 5, "names": ["FruitRush Mango", "Cool Lemon Fizz", "Zing Cola", "Pulp Orange", "Peach Spark", "Mint Mojito Cooler"], "feats": ["real fruit pulp", "chilled refreshing taste", "1.5 litre bottle", "low sugar option", "halal certified"]}, {"k": "fastfood", "e": "🍔", "l": "Fast Food Deal", "kind": "food", "min": 3, "max": 25, "names": ["Burger Bhai Combo", "Crispy Wings Box", "Pizza Planet Large", "Shawarma King", "Zinger Max Meal", "BBQ Roll Deal"], "feats": ["fresh ingredients", "special sauce", "free fries", "home delivery", "limited time discount"]}, {"k": "chai", "e": "☕", "l": "Tea and Coffee", "kind": "food", "min": 2, "max": 12, "names": ["Chai Boost Sachet", "ColdBrew Can", "Karak Chai Mix", "Mocha Mate", "Latte Rush", "Green Tea Fresh"], "feats": ["premium blend", "instant mix", "rich aroma", "no preservatives", "gift box available"]}, {"k": "protein", "e": "💪", "l": "Health and Fitness Supplement", "kind": "food", "min": 10, "max": 70, "names": ["MuscleFuel Whey", "VitaPack Daily", "FitBar Choco", "Hydra Electrolyte", "Omega Care", "Creatine Pro"], "feats": ["lab tested", "25g protein per serving", "mixes easily", "no added sugar", "authentic sealed pack"]}, {"k": "clothes", "e": "👕", "l": "Clothing", "kind": "fashion", "min": 10, "max": 90, "names": ["Streamer Hoodie", "GamerFit Tee", "Urban Cargo Pants", "Oversized Hoodie Pro", "Creator Cap", "Winter Puffer Jacket"], "feats": ["soft cotton fabric", "trendy fit", "wash safe print", "all sizes available", "free delivery"]}, {"k": "shoes", "e": "👟", "l": "Sneakers", "kind": "fashion", "min": 20, "max": 140, "names": ["AirStride Runner", "StreetKick High", "Turbo Sneaker X", "CloudWalk Slip-on", "Sprint Pro Trainers", "Retro Court Shoes"], "feats": ["lightweight sole", "breathable mesh", "all day comfort", "anti-slip grip", "stylish colours"]}, {"k": "perfume", "e": "🧴", "l": "Perfume and Attar", "kind": "fashion", "min": 8, "max": 90, "names": ["Midnight Oud", "Ocean Breeze Spray", "Royal Musk", "Citrus Splash", "Black Edition Attar", "Fresh Sport Mist"], "feats": ["long lasting 12 ghante", "alcohol free option", "premium glass bottle", "gift ready box", "signature scent"]}, {"k": "skin", "e": "🧼", "l": "Skincare and Grooming", "kind": "fashion", "min": 4, "max": 45, "names": ["GlowSkin Face Wash", "SunShield SPF 50", "BeardCare Kit", "HydraGlow Serum", "AcneClear Gel", "Fresh Face Scrub"], "feats": ["dermatologist tested", "non greasy formula", "suitable for all skin", "visible results in 2 hafte", "made with natural extracts"]}, {"k": "bag", "e": "🎒", "l": "Bags and Accessories", "kind": "fashion", "min": 8, "max": 85, "names": ["Gamer Backpack Pro", "Laptop Sling Bag", "Classic Leather Wallet", "Sunshade Shades", "Travel Duffel", "Anti-theft Daypack"], "feats": ["water resistant", "padded laptop sleeve", "hidden zip pockets", "USB charging port", "1 saal warranty"]}, {"k": "ride", "e": "🛵", "l": "Bike and Scooter", "kind": "fashion", "min": 30, "max": 900, "names": ["E-Scooter Z9", "Mountain Bike X", "Helmet Pro Shield", "City Cruiser Bike", "Electric Cycle Lite", "Bike Light Duo"], "feats": ["45km range", "foldable frame", "disc brakes", "LED headlight", "easy assembly"]}, {"k": "vpn", "e": "🔐", "l": "VPN and Security App", "kind": "app", "min": 2, "max": 15, "names": ["TurboVPN Max", "SafeSurf Shield", "PrivacyBox", "Guardian Pass", "NetVeil", "LockDown Pro"], "feats": ["no logs policy", "1000+ servers", "gaming optimised", "works on 5 devices", "30 din money back"]}, {"k": "editor", "e": "🎬", "l": "Video Editing App", "kind": "app", "min": 3, "max": 25, "names": ["CutFlow Editor", "ClipMagic Pro", "ReelMaker Studio", "ThumbForge", "Subtitle Genie AI", "VoiceClean AI"], "feats": ["AI auto captions", "4K export", "thousands of templates", "no watermark pro plan", "easy timeline for beginners"]}, {"k": "music", "e": "🎶", "l": "Music and Podcast App", "kind": "app", "min": 2, "max": 12, "names": ["BeatStream Premium", "Rhythm Radio", "PodCast Plus", "MoodTunes", "Lyric Live", "Sound Wave Family"], "feats": ["ad free music", "offline downloads", "high quality audio", "family plan", "new Pakistani and Indian songs"]}, {"k": "wallet", "e": "💳", "l": "Wallet and Payment App", "kind": "app", "min": 0, "max": 10, "names": ["ByteBank Wallet", "PaySwift", "CashLink", "QuickSend Pro", "Savvy Savings App", "CardZero"], "feats": ["instant money transfer", "zero fees on first month", "cashback rewards", "secure biometric login", "bill payments in one tap"]}, {"k": "shopapp", "e": "🛍️", "l": "Shopping and Delivery App", "kind": "app", "min": 0, "max": 10, "names": ["FoodExpress App", "QuickMart Delivery", "DealDhamaka", "CartKing Shop", "RideNow Bike Taxi", "ParcelPal"], "feats": ["30 minute delivery", "daily discounts", "easy returns", "cash on delivery", "live order tracking"]}, {"k": "course", "e": "📚", "l": "Online Course", "kind": "app", "min": 5, "max": 90, "names": ["CreatorAcademy Pro", "CodeStart Bootcamp", "English Fast Course", "Freelance Masterclass", "Graphic Design 101", "Stock Market Basics"], "feats": ["video lessons in Urdu", "lifetime access", "certificate on completion", "live Q and A", "practical projects"]}, {"k": "hosting", "e": "☁️", "l": "Hosting and Website Tools", "kind": "app", "min": 3, "max": 40, "names": ["CloudNine Hosting", "SiteBuilder Easy", "DomainDen", "PortfolioPage", "StoreLaunch Kit", "MailBox Business"], "feats": ["99.9% uptime", "free SSL", "one click setup", "24 ghante support", "free domain first year"]}, {"k": "telecom", "e": "📞", "l": "Mobile Data Package", "kind": "app", "min": 1, "max": 20, "names": ["MegaData 100GB", "Night Pack Unlimited", "Gamer SIM 5G", "Family Data Plan", "Social Pack Plus", "Roaming Lite"], "feats": ["high speed 5G data", "low ping for games", "unlimited night usage", "easy recharge", "no hidden charges"]}, {"k": "mobilegame", "e": "📱", "l": "Mobile Game", "kind": "game", "min": 0, "max": 5, "names": ["Dragon Clash Mobile", "Racing Fever 3D", "Zombie Siege", "Ludo Royale", "Soccer Stars Pro", "Battle Arena Legends"], "feats": ["free to play", "multiplayer with friends", "weekly events", "great graphics on low end phones", "daily login rewards"]}, {"k": "pcgame", "e": "🖥️", "l": "PC Game", "kind": "game", "min": 10, "max": 60, "names": ["Shadow Realms", "Neon Drift 2088", "Fortress Defenders", "Steel Legion", "Pixel Quest PC", "Galaxy Tactics"], "feats": ["story mode aur multiplayer", "controller support", "4K graphics", "co-op missions", "regular free updates"]}, {"k": "topup", "e": "💎", "l": "Game Top-up and Gift Cards", "kind": "game", "min": 2, "max": 50, "names": ["Diamond Top-up Pack", "Gift Card Hub", "Battle Pass Bundle", "Coin Boost Pack", "Season Pass Deal", "Skin Crate Offer"], "feats": ["instant delivery", "official secure top-up", "bonus diamonds", "discount code for fans", "24 ghante support"]}];
+var CT_BRANDS={tech:["NovaTech","PixelGear","TurboKeys","Voltix","Zenbyte","Aurora Labs","HyperDesk","StreamForge","IonWorks","ByteForge"],food:["NitroBoost","SnackAttack","GameFuel","CrunchCo","FreshPulse","DesiBite","FuelUp Foods","TastyZone"],fashion:["UrbanThread","StreetNest","GlowSkin","NoorLabs","VelvetCo","PrimeWear","SoleHouse","AttarHouse"],app:["TurboVPN","CutFlow","ByteBank","QuickMart","CloudNine","EduSpark","BeatStream","PaySwift Labs"],game:["PixelRealm Games","GameVault","TopUp Hub","NeonLabs Games","StarForge Studio","Arena Works"]};
+var CT_AGENCIES=["AdWorks Media","CreatorLink Agency","ReachUp Digital","InfluenceHub PK","BrandBridge","ViralNest Agency"];
+var CT_SHOPS=["Karachi Gadget House","Lahore Sneaker Point","Rawalpindi Mobile Mart","Peshawar Attar Corner","Multan Game Zone","Islamabad Tech Bazaar","Faisalabad Fashion Hub","Quetta Dry Fruit Mart"];
+var CT_CREATORS=["Raza Gaming","Hira Plays","Bilal Vlogs","TechWithZain","Maria Mobile Gamer","Ali PUBG Pro","Sana Creates","Faisal Streams","Noor Plays","King Hamza","Ayesha Gaming","Usama Reacts"];
+var CT_AVCOL=[["#ff2d55","#ff8a00"],["#7b1fff","#ff2d55"],["#00b2ff","#7b1fff"],["#00c985","#00b2ff"],["#ffb300","#ff2d55"],["#ff4d94","#7b1fff"],["#13c4a3","#2d6cff"],["#ff6a00","#ee0979"]];
+var CT_DELIVER={tech:["1 video mein 60 second ka honest review","1 Short mein unboxing aur first look","Live stream mein 10 minute ka demo","Video ke description mein product ka link"],food:["Video mein taste test aur mention","Short mein reaction challenge","Community post mein shoutout","Video ke description mein discount code"],fashion:["Video mein styling aur try-on","Short mein unboxing aur outfit show","Community post mein photo shoutout","Video ke description mein link aur code"],app:["Video mein app demo (30 se 60 second)","Short mein 'maine ye try kiya' wala clip","Live mein app ka mention","Description mein download link"],game:["Video mein gameplay aur mention","Live stream mein 15 minute gameplay","Short mein first impression","Description mein download aur top-up link"]};
+var CT_KINDMULT={tech:1,food:0.8,fashion:0.9,app:1.1,game:1.2};
+var CT_COLLABS=[["Duo Gaming Stream","aap aur hum ek saath 1 ghante ki duo live stream karte hain"],["1v1 Challenge Video","dono channels par ek 1v1 challenge video upload karte hain"],["Reaction Video","hum ek dusre ki video par reaction dete hain"],["Podcast Episode","ek gaming podcast episode record karte hain"],["Shoutout Exchange","dono ek dusre ke channel ka video mein shoutout dete hain"],["Giveaway Collab","mil kar ek giveaway chalate hain taake dono ki audience barhe"],["Squad Tournament","teen creators ka ek chhota tournament rakhte hain"],["Challenge: Noob vs Pro","ek noob vs pro series banate hain"]];
+var CT_FLAT=(function(){var a=[];CT_CATS.forEach(function(c){c.names.forEach(function(n){a.push({name:n,cat:c});});});return a;})();
+
+function ctMoney(x){ return "$"+Math.round(x).toLocaleString("en-US"); }
+function ctRoundPay(x){ if(x<100) return Math.max(5,Math.round(x/5)*5); if(x<1000) return Math.round(x/10)*10; if(x<10000) return Math.round(x/50)*50; return Math.round(x/100)*100; }
+function ctPayFor(mult){ var subs=Math.max(1000,GS.subs); return ctRoundPay(Math.max(25,Math.pow(subs,0.82)/10*(0.6+Math.random())*mult)); }
+function ctShuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function ctInboxList(){ if(!Array.isArray(GS.inbox)) GS.inbox=[]; return GS.inbox; }
+function ctUnread(){ var n=0, l=ctInboxList(); for(var i=0;i<l.length;i++) if(l[i].status==="new") n++; return n; }
+function ctPending(){ var n=0, l=ctInboxList(); for(var i=0;i<l.length;i++) if(l[i].status==="new"||l[i].status==="read") n++; return n; }
+
+function ctMakeBrandMessage(){
+  var item=pick(CT_FLAT), cat=item.cat, kind=cat.kind;
+  var roll=Math.random(), senderKind=roll<0.62?"Brand":(roll<0.82?"Agency":"Local Shop");
+  var brand=pick(CT_BRANDS[kind]), from=brand;
+  if(senderKind==="Agency") from=pick(CT_AGENCIES);
+  if(senderKind==="Local Shop") from=pick(CT_SHOPS);
+  var mult=CT_KINDMULT[kind]*(senderKind==="Agency"?1.15:(senderKind==="Local Shop"?0.35:1));
+  var pay=ctPayFor(mult);
+  var feats=ctShuffle(cat.feats).slice(0,4);
+  var price=Math.max(cat.min,Math.round(cat.min+(cat.max-cat.min)*Math.random()));
+  var ch=(GS.channel&&GS.channel.name)||"bhai";
+  var greet=pick(["Assalam o Alaikum "+ch+"!","Hello "+ch+" bhai!","Salam "+ch+"! Umeed hai khairiyat se honge.","Hi "+ch+", aap ka content kamaal ka hai!"]);
+  var who=senderKind==="Agency"?("Hum "+from+" se baat kar rahe hain. Hamare client "+brand+" ka naya product *"+item.name+"* launch ho raha hai"):(senderKind==="Local Shop"?("Hum "+from+" se hain. Hamari dukaan par *"+item.name+"* ki bohat demand hai"):("Hum "+brand+" ki team se baat kar rahe hain. Hum apna product *"+item.name+"* launch kar rahe hain"));
+  var why=pick(["aur aap ki audience ka engagement humein bohat pasand aaya.","aur aap ke channel ki growth dekh kar hum aap ke saath kaam karna chahte hain.","aur humein lagta hai aap ki audience ko ye zaroor pasand aayega.","aur aap ka content hamari target audience se bilkul match karta hai."]);
+  var ask=pick(["Kya aap isay apni video mein promote karenge?","Kya aap is product ko apni audience tak pohancha sakte hain?","Hum chahte hain ke aap isay honestly review karein.","Kya aap is campaign ka hissa banna pasand karenge?"]);
+  var close=pick(["Agar aap raazi hain to Accept dabayein, payment foran aap ke wallet mein aa jayegi.","Accept karte hi payment aur free product aap tak pohanch jayega.","Aap ka jawab ka intezar rahega. Shukriya!"]);
+  var perk=pick(["Free product aap ke ghar bhej diya jayega.","Aap ki audience ke liye special discount code bhi milega: CT"+Math.floor(1000+Math.random()*9000),"Product ke saath early access bhi milega.","Free product aur ek thank-you gift box."]);
+  var subject=pick(["Paid Promotion: ","Sponsored Review: ","Campaign Offer: ","Product Launch: "])+item.name;
+  var col=pick(CT_AVCOL);
+  var desc=item.name+" ek "+cat.l.toLowerCase()+" hai jo "+feats[0]+", "+feats[1]+" aur "+feats[2]+" ke saath aata hai. Market mein iski retail price lagbhag "+ctMoney(price)+" hai.";
+  return {id:uid(),type:"brand",senderKind:senderKind,from:from,brand:brand,emoji:cat.e,c1:col[0],c2:col[1],subject:subject,
+    thread:[{w:"them",t:greet+" "+who+" "+why+" "+ask+" "+close}],
+    product:{name:item.name,cat:cat.l,emoji:cat.e,price:price,desc:desc,feats:feats},
+    deliver:ctShuffle(CT_DELIVER[kind]).slice(0,2),deadline:pick([5,7,10,14])+" din",perk:perk,pay:pay,status:"new",negotiated:false,t:Date.now()};
+}
+function ctMakeCollabMessage(){
+  var cr=pick(CT_CREATORS), col=pick(CT_AVCOL), type=pick(CT_COLLABS);
+  var subs=Math.max(1000,GS.subs);
+  var paid=Math.random()<0.3, pay=paid?ctPayFor(0.5):0;
+  var bonus=Math.max(60,Math.round(subs*(0.004+Math.random()*0.008)));
+  var ch=(GS.channel&&GS.channel.name)||"bhai";
+  var greet=pick(["Salam "+ch+" bhai!","Assalam o Alaikum "+ch+"!","Bhai "+ch+", kya haal hai?"]);
+  var body=greet+" Main "+cr+" hun. Aap ka content mujhe bohat pasand hai. Kya hum ek "+type[0]+" karein? Idea ye hai ke "+type[1]+". "+pick(["Dono ki audience ko maza aayega aur channel bhi grow karenge.","Mujhe yaqeen hai ke ye collab dono ke liye viral jaye ga.","Agar aap ready hain to Accept dabayein, hum aaj hi plan kar lete hain."]);
+  return {id:uid(),type:"collab",senderKind:"Creator",from:cr,emoji:"🎮",c1:col[0],c2:col[1],subject:"Collab Offer: "+type[0],
+    thread:[{w:"them",t:body}],collab:{type:type[0],idea:type[1],bonus:bonus,views:Math.round(bonus*(8+Math.random()*10))},
+    deliver:["Dono channels par collab content upload karna","Ek dusre ka video mein shoutout"],deadline:pick([3,5,7])+" din",perk:paid?"Is collab ke liye alag se payment bhi milegi.":"Collab se aap ki audience aur subscribers barhenge.",pay:pay,status:"new",negotiated:false,t:Date.now()};
+}
+function ctInboxArrive(n){
+  if(!GS.sponsorUnlocked) return 0;
+  var made=0;
+  for(var i=0;i<n;i++){
+    if(ctPending()>=14) break;
+    var m=Math.random()<0.78?ctMakeBrandMessage():ctMakeCollabMessage();
+    ctInboxList().unshift(m); made++;
+  }
+  if(GS.inbox.length>60) GS.inbox.length=60;
+  if(made){ var last=GS.inbox[0]; notify("📩","Naya message: "+last.from+" — "+last.subject,true); toast("📩 Naya message: "+last.from,"gold"); markDirty(); ctRefreshInboxUI(); }
+  return made;
+}
+function ctInboxTick(){ if(GS.sponsorUnlocked&&Math.random()<0.5) ctInboxArrive(1); }
+function ctInboxCatchUp(seconds){ if(!GS.sponsorUnlocked) return; var n=Math.min(4,Math.floor(seconds/900)); if(n>0) ctInboxArrive(n); }
+
+/* ---------- actions ---------- */
+function ctFindMsg(id){ var l=ctInboxList(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+function ctPayout(m,amount){
+  GS.earnings+=amount; bump("e",amount);
+  GS.sponsors.unshift({brand:m.from,amount:amount,t:Date.now()}); if(GS.sponsors.length>12) GS.sponsors.length=12;
+}
+function ctAccept(id){
+  var m=ctFindMsg(id); if(!m||(m.status!=="new"&&m.status!=="read")) return;
+  m.status="accepted"; m.doneT=Date.now();
+  m.thread.push({w:"me",t:"Main is offer ke liye raazi hun, shukriya! ✅"});
+  if(m.type==="brand"){
+    ctPayout(m,m.pay);
+    m.thread.push({w:"them",t:"Zabardast! 🎉 Payment "+ctMoney(m.pay)+" aap ke wallet mein bhej di gayi hai. "+m.perk});
+    notify("💰","Deal done: "+m.from+" ne "+ctMoney(m.pay)+" bheje!",true); toast("💰 +"+ctMoney(m.pay)+" • "+m.from,"gold"); sfx("mile");
+  } else {
+    var c=m.collab; GS.subs+=c.bonus; GS.views+=c.views; bump("s",c.bonus); bump("v",c.views);
+    if(m.pay>0) ctPayout(m,m.pay);
+    m.thread.push({w:"them",t:"Done! 🤝 Collab shuru karte hain. "+(m.pay>0?"Payment "+ctMoney(m.pay)+" bhi bhej di. ":"")+"Is collab se aap ko lagbhag +"+fmt(c.bonus)+" subscribers mile."});
+    notify("🤝","Collab with "+m.from+": +"+fmt(c.bonus)+" subscribers"+(m.pay>0?(" aur "+ctMoney(m.pay)):""),true); toast("🤝 Collab done: +"+fmt(c.bonus)+" subs","gold");
+    try{ checkMilestones(); checkUnlocks(); }catch(e){}
+  }
+  markDirty(); save(); ctRefreshInboxUI(); ctRenderDetail(id);
+}
+function ctDecline(id){
+  var m=ctFindMsg(id); if(!m||(m.status!=="new"&&m.status!=="read")) return;
+  m.status="declined"; m.doneT=Date.now();
+  m.thread.push({w:"me",t:"Maazrat, abhi ye offer mumkin nahi. Shukriya!"});
+  m.thread.push({w:"them",t:"Koi baat nahi, phir kabhi zaroor kaam karenge. 🙏"});
+  markDirty(); save(); ctRefreshInboxUI(); ctRenderDetail(id);
+}
+function ctNegotiate(id){
+  var m=ctFindMsg(id); if(!m||m.negotiated||m.pay<=0||(m.status!=="new"&&m.status!=="read")) return;
+  m.negotiated=true;
+  m.thread.push({w:"me",t:"Agar payment thori barha dein to main foran tayyar hun. 🙏"});
+  var r=Math.random();
+  if(r<0.55){ var np=ctRoundPay(m.pay*1.25); m.thread.push({w:"them",t:"Theek hai, hum aap ki payment "+ctMoney(m.pay)+" se barha kar "+ctMoney(np)+" kar dete hain. 👍"}); m.pay=np; toast("🤝 Payment barh gayi: "+ctMoney(np),"gold"); }
+  else if(r<0.75){ m.status="declined"; m.doneT=Date.now(); m.thread.push({w:"them",t:"Maazrat, hamara budget fix hai. Hum ye offer wapas le rahe hain."}); toast("😕 Brand ne offer wapas le li"); }
+  else { m.thread.push({w:"them",t:"Humari taraf se yahi final offer hai ("+ctMoney(m.pay)+"). Agar manzoor hai to Accept karein."}); toast("Brand ne wohi offer rakhi"); }
+  markDirty(); save(); ctRefreshInboxUI(); ctRenderDetail(id);
+}
+
+/* ---------- screen ---------- */
+var ctInboxTab="all", ctInboxOpenId=null;
+function ctAvatar(m,size){ return '<div class="ibx-av" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.5)+'px;background:linear-gradient(135deg,'+m.c1+','+m.c2+')">'+(m.type==="brand"?(m.product&&m.product.emoji||"🏷️"):"🎮")+'</div>'; }
+function ctBox(){ return document.getElementById("ctInbox"); }
+function openInbox(){
+  var box=ctBox();
+  if(!box){
+    box=document.createElement("div"); box.id="ctInbox"; document.body.appendChild(box);
+    box.addEventListener("click",function(ev){
+      var el=ev.target; while(el&&el!==box&&!(el.getAttribute&&el.getAttribute("data-ia"))) el=el.parentNode;
+      if(!el||el===box) return;
+      var a=el.getAttribute("data-ia"), id=el.getAttribute("data-id");
+      if(a==="close") closeInbox();
+      else if(a==="tab"){ ctInboxTab=el.getAttribute("data-tab"); ctInboxOpenId=null; ctRenderInbox(); }
+      else if(a==="open"){ ctInboxOpenId=id; var m=ctFindMsg(id); if(m&&m.status==="new"){ m.status="read"; markDirty(); } ctRenderInbox(); }
+      else if(a==="back"){ ctInboxOpenId=null; ctRenderInbox(); }
+      else if(a==="accept") ctAccept(id);
+      else if(a==="decline") ctDecline(id);
+      else if(a==="nego") ctNegotiate(id);
+      else if(a==="refresh"){ var n=ctInboxArrive(2); if(!n) toast("Abhi aur messages nahi hain"); }
+    });
+  }
+  document.body.classList.add("inInbox");
+  box.style.display="block"; ctInboxOpenId=null;
+  if(GS.sponsorUnlocked&&ctInboxList().length===0) ctInboxArrive(4);
+  ctRenderInbox();
+}
+function closeInbox(){ var b=ctBox(); if(b) b.style.display="none"; document.body.classList.remove("inInbox"); try{ renderSettings(); }catch(e){} }
+function ctRefreshInboxUI(){ var b=ctBox(); if(b&&b.style.display==="block"&&!ctInboxOpenId) ctRenderInbox(); try{ ctSettingsCard(); }catch(e){} }
+function ctSettingsCard(){
+  var el=document.getElementById("inboxCardInfo"), bd=document.getElementById("inboxCardBadge"); if(!el) return;
+  if(!GS.sponsorUnlocked){ el.textContent="🔒 1,000 subscribers par brands aap ko message karenge ("+fmt(GS.subs)+"/1K)"; if(bd) bd.style.display="none"; return; }
+  var u=ctUnread(), p=ctPending();
+  el.textContent=(u?(u+" naye messages • "):"")+p+" offers intezar mein • brands, products aur collabs";
+  if(bd){ bd.style.display=u?"inline-block":"none"; bd.textContent=u; }
+}
+function ctRenderInbox(){
+  var box=ctBox(); if(!box) return;
+  if(ctInboxOpenId){ ctRenderDetail(ctInboxOpenId); return; }
+  var l=ctInboxList(), tabs=[["all","Sab"],["brand","🏷️ Brands"],["collab","🤝 Collabs"],["done","✅ Done"]];
+  function inTab(m){ if(ctInboxTab==="all") return m.status==="new"||m.status==="read"; if(ctInboxTab==="done") return m.status==="accepted"||m.status==="declined"; return (m.type===ctInboxTab)&&(m.status==="new"||m.status==="read"); }
+  var rows="", shown=0;
+  for(var i=0;i<l.length;i++){ var m=l[i]; if(!inTab(m)) continue; shown++;
+    var tag=m.type==="brand"?'<span class="ibx-tag">'+(m.product.emoji)+" "+esc(m.product.cat)+'</span>':'<span class="ibx-tag">🤝 Collab</span>';
+    var st=m.status==="new"?'<span class="ibx-tag new">NEW</span>':(m.status==="accepted"?'<span class="ibx-tag ok">✅ Accepted</span>':(m.status==="declined"?'<span class="ibx-tag no">Declined</span>':''));
+    rows+='<div class="ibx-item'+(m.status==="new"?' unread':'')+'" data-ia="open" data-id="'+m.id+'">'+ctAvatar(m,46)+'<div class="ibx-mid"><div class="ibx-top"><b>'+esc(m.from)+'</b><span>'+timeAgo(m.t)+'</span></div><div class="ibx-sub">'+esc(m.subject)+'</div><div class="ibx-tags">'+(m.pay>0?'<span class="ibx-tag pay">💰 '+ctMoney(m.pay)+'</span>':'')+tag+st+'</div></div></div>';
+  }
+  if(!shown) rows='<div class="ibx-empty">'+(GS.sponsorUnlocked?(ctInboxTab==="done"?"Abhi koi deal complete nahi hui.":"Koi naya message nahi. Thori der baad brands aap ko message karenge."):"🔒 1,000 subscribers hone par brands aur creators aap ko message karenge.<br><br>Abhi: "+fmt(GS.subs)+" / 1,000")+'</div>';
+  var counts={brand:0,collab:0,done:0};
+  for(var j=0;j<l.length;j++){ var s=l[j]; if(s.status==="accepted"||s.status==="declined") counts.done++; else counts[s.type]++; }
+  var th=""; for(var t=0;t<tabs.length;t++){ var key=tabs[t][0], c=key==="all"?(counts.brand+counts.collab):counts[key]; th+='<button class="ibx-tab'+(ctInboxTab===key?' on':'')+'" data-ia="tab" data-tab="'+key+'">'+tabs[t][1]+(c?' <i>'+c+'</i>':'')+'</button>'; }
+  var earned=0,deals=0; for(var k=0;k<l.length;k++) if(l[k].status==="accepted"){ deals++; earned+=l[k].pay||0; }
+  box.innerHTML='<div class="ibx-head"><button class="ibx-back" data-ia="close">←</button><div class="ibx-title">📩 MESSAGES</div><button class="ibx-refresh" data-ia="refresh">⟳</button></div>'
+   +'<div class="ibx-stats"><div><b>'+deals+'</b><span>Deals done</span></div><div><b class="g">'+ctMoney(earned)+'</b><span>Deals se kamai</span></div><div><b>'+ctPending()+'</b><span>Pending</span></div></div>'
+   +'<div class="ibx-tabs">'+th+'</div><div class="ibx-list">'+rows+'</div>';
+}
+function ctRenderDetail(id){
+  var box=ctBox(), m=ctFindMsg(id); if(!box||!m){ ctInboxOpenId=null; ctRenderInbox(); return; }
+  ctInboxOpenId=id;
+  var open=(m.status==="new"||m.status==="read");
+  var th=""; for(var i=0;i<m.thread.length;i++){ var b=m.thread[i]; th+='<div class="ibx-bub '+(b.w==="me"?'me':'them')+'">'+esc(b.t).replace(/\*([^*]+)\*/g,'<b>$1</b>')+'</div>'; }
+  var prod="";
+  if(m.type==="brand"){
+    var p=m.product, fl=""; for(var f=0;f<p.feats.length;f++) fl+='<li>'+esc(p.feats[f])+'</li>';
+    prod='<div class="ibx-card"><div class="ibx-sec">🛍️ PRODUCT DETAILS</div><div class="ibx-prod"><div class="ibx-pe">'+p.emoji+'</div><div><div class="ibx-pn">'+esc(p.name)+'</div><div class="ibx-tags"><span class="ibx-tag">'+esc(p.cat)+'</span><span class="ibx-tag">Retail '+ctMoney(p.price)+'</span></div></div></div><p class="ibx-p">'+esc(p.desc)+'</p><div class="ibx-sec2">Khaas features</div><ul class="ibx-ul">'+fl+'</ul></div>';
+  } else {
+    prod='<div class="ibx-card"><div class="ibx-sec">🤝 COLLAB DETAILS</div><div class="ibx-pn">'+esc(m.collab.type)+'</div><p class="ibx-p">Plan: '+esc(m.collab.idea)+'.</p><div class="ibx-tags"><span class="ibx-tag ok">+'+fmt(m.collab.bonus)+' subscribers (andaza)</span><span class="ibx-tag">+'+fmt(m.collab.views)+' views</span></div></div>';
+  }
+  var dl=""; for(var d=0;d<m.deliver.length;d++) dl+='<li>'+esc(m.deliver[d])+'</li>';
+  var work='<div class="ibx-card"><div class="ibx-sec">📋 AAP KO KYA KARNA HAI</div><ul class="ibx-ul">'+dl+'</ul><div class="ibx-row"><span>⏳ Deadline</span><b>'+esc(m.deadline)+'</b></div><div class="ibx-row"><span>🎁 Perk</span><b style="text-align:right;max-width:62%">'+esc(m.perk)+'</b></div></div>';
+  var pay=m.pay>0?'<div class="ibx-card ibx-paycard"><div class="ibx-sec">💰 PAYMENT</div><div class="ibx-pay">'+ctMoney(m.pay)+'</div><div class="ibx-mut">'+(m.status==="accepted"?"✅ Wallet mein aa chuki hai":"Accept karte hi aap ke wallet mein")+'</div></div>':'';
+  var actions="";
+  if(open){ actions='<div class="ibx-actions"><button class="ibx-btn go" data-ia="accept" data-id="'+m.id+'">✅ ACCEPT'+(m.pay>0?' • '+ctMoney(m.pay):'')+'</button>'+((m.pay>0&&!m.negotiated)?'<button class="ibx-btn mid" data-ia="nego" data-id="'+m.id+'">🤝 ZYADA PAYMENT MAANGO</button>':'')+'<button class="ibx-btn no" data-ia="decline" data-id="'+m.id+'">❌ DECLINE</button></div>'; }
+  else actions='<div class="ibx-done '+(m.status==="accepted"?'ok':'no')+'">'+(m.status==="accepted"?'✅ Deal accepted':'❌ Offer declined')+'</div>';
+  box.innerHTML='<div class="ibx-head"><button class="ibx-back" data-ia="back">←</button><div class="ibx-title" style="font-size:15px">'+esc(m.from)+'</div><span class="ibx-kind">'+esc(m.senderKind)+'</span></div>'
+   +'<div class="ibx-detail"><div class="ibx-who">'+ctAvatar(m,58)+'<div><div class="ibx-pn">'+esc(m.subject)+'</div><div class="ibx-mut">'+esc(m.from)+' • '+timeAgo(m.t)+'</div></div></div>'
+   +'<div class="ibx-thread">'+th+'</div>'+prod+work+pay+actions+'<div style="height:30px"></div></div>';
+  box.scrollTop=0;
+}
+
 /* ---------------- sponsor ---------------- */
 function sponsorEvent(){
   if(!GS.sponsorUnlocked) return;
@@ -2044,6 +2282,7 @@ function startMaster(){
       markDirty();
     }
     if(tickN%90===0 && Math.random()<0.5) sponsorEvent();
+    if(tickN%45===0) ctInboxTick();
     if(tickN%5===0 && dirty){ GS.growthLastAt=Date.now(); save(); }
     if(tickN%4===0) syncUI();
     if(tickN%6===0) updateCardNums();
@@ -2098,6 +2337,7 @@ function renderHeader(){
   else $("homeAbout").classList.add("hidden");
 }
 function perfBadge(v){
+  if(v.performance==="SUPERDUPER") return '<span class="vbadge sd">💎 SUPER DUPER VIRAL</span>';
   if(v.performance==="SUPERVIRAL") return '<span class="vbadge sv">⚡ SUPER VIRAL</span>';
   if(v.performance==="VIRAL") return '<span class="vbadge v">🚀 VIRAL</span>';
   if(v.performance==="TRENDING") return '<span class="vbadge t">🔥 TRENDING</span>';
@@ -2363,7 +2603,7 @@ function renderTrending(){
   var html="";
   for(var i=0;i<scored.length;i++){
     var v=scored[i].v;
-    var badge=v.performance==="SUPERVIRAL"?'<span class="chip red" style="padding:2px 7px;background:linear-gradient(135deg,#ffb300,#ff2d55,#7b1fff);color:#fff">⚡ Super Viral</span>':v.performance==="VIRAL"?'<span class="chip red" style="padding:2px 7px">🚀 Viral</span>':(v.performance==="TRENDING"?'<span class="chip red" style="padding:2px 7px">🔥 Trending</span>':'');
+    var badge=v.performance==="SUPERDUPER"?'<span class="chip red" style="padding:2px 7px;background:linear-gradient(120deg,#00e5ff,#7b1fff,#ff2d95);color:#fff">💎 Super Duper Viral</span>':v.performance==="SUPERVIRAL"?'<span class="chip red" style="padding:2px 7px;background:linear-gradient(135deg,#ffb300,#ff2d55,#7b1fff);color:#fff">⚡ Super Viral</span>':v.performance==="VIRAL"?'<span class="chip red" style="padding:2px 7px">🚀 Viral</span>':(v.performance==="TRENDING"?'<span class="chip red" style="padding:2px 7px">🔥 Trending</span>':'');
     html+='<div class="trow" data-act="open-video" data-id="'+v.id+'"><span class="trend-n">'+(i+1)+'</span><img src="'+v.thumb+'" alt="">'+
       '<div style="min-width:0;flex:1"><div class="tt">'+esc(v.title)+'</div><div class="mm">'+esc(GS.channel.name)+' • 👁 '+fmt(v.views)+' • 👍 '+fmt(v.likes)+'</div><div style="margin-top:4px">'+badge+'</div></div></div>';
   }
@@ -2456,6 +2696,7 @@ function renderMoneyLive(){
   $("sponsorList").innerHTML=sp;
 }
 function renderSettings(){
+  try{ ctSettingsCard(); }catch(e){}
   $("setLogoPrev").src=GS.channel.logo;
   $("setNamePrev").textContent=GS.channel.name;
   $("setHandlePrev").textContent=GS.channel.handle;
@@ -2709,8 +2950,7 @@ function publishContent(){
   var performance, viralChance=5, viralReason="Regular upload";
   /* Viral chance system: GTA 6, celebrations and gaming clips get stronger
      discovery odds, while every upload still has a random outcome. */
-  if(WZ.sub==="gta6"||/gta\s*(6|vi)\b/i.test(title)) { viralChance=100; viralReason="GTA 6 hype"; performance="VIRAL"; }
-  else if(WZ.sub==="sheru"||/sheru\s*bhai/i.test(title)) { viralChance=92; viralReason="Sheru Bhai trend"; performance=roll<0.92?"VIRAL":(roll<0.98?"TRENDING":"GOOD"); }
+  if(ctIsDuperGame(WZ.sub,title)) { viralChance=95; viralReason="Duper Viral game boost"; performance="VIRAL"; }
   else if(WZ.kind==="celebration") { viralChance=78; viralReason="Milestone celebration"; performance=roll<0.78?"VIRAL":roll<0.94?"TRENDING":"NORMAL"; }
   else if(WZ.cat==="gaming" || WZ.kind==="short") { viralChance=48; viralReason="Gaming discovery"; performance=roll<0.48?"VIRAL":roll<0.75?"TRENDING":roll<0.92?"GOOD":"NORMAL"; }
   else if(WZ.sub==="othergames") { viralChance=55; viralReason="New game discovery"; performance=roll<0.55?"VIRAL":roll<0.82?"TRENDING":"NORMAL"; }
@@ -2736,7 +2976,8 @@ function publishContent(){
   /* no instant burst anymore — views, likes and comments all arrive only through
      the normal tier-timed growth ticks below, exactly like a real upload */
   if(performance==="TRENDING") notify("🔥","Your new upload is TRENDING!",true);
-  if(performance==="SUPERVIRAL") notify("⚡","Your new upload is going SUPER VIRAL!! 🔥🔥 "+(viralReason?"• "+viralReason:""),true);
+  if(performance==="SUPERDUPER") notify("💎","Your new upload is SUPER DUPER VIRAL!!! 💎🔥🔥 "+(viralReason?"• "+viralReason:""),true);
+  else if(performance==="SUPERVIRAL") notify("⚡","Your new upload is going SUPER VIRAL!! 🔥🔥 "+(viralReason?"• "+viralReason:""),true);
   else if(performance==="VIRAL") notify("🚀","Your new upload is going VIRAL! • "+viralReason,true);
   else if(performance==="TRENDING") notify("🔥","Your upload is TRENDING! Viral chance: "+viralChance+"%",true);
   markDirty(); save();
@@ -3773,6 +4014,7 @@ document.addEventListener("click",function(e){
     case "ls-start": startLive(); break;
     case "live-open": openLiveScreen(); break;
     case "live-end": endLive(); break;
+    case "open-inbox": openInbox(); break;
     case "live-poll": openLivePollMaker(); break;
     case "live-sc-reply": openScReply(Number(el.getAttribute("data-n"))); break;
     case "live-offer-accept": liveOfferAnswer(true); break;
@@ -4848,7 +5090,7 @@ function render(){
  var top=tv.slice().sort(function(a,b){return n(b.views)-n(a.views);}).slice(0,5);
  h+='<div class="ctTechPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔥 Tech Trending</b><span class="dim">'+(top.length?'Based on simulated performance':'Upload Tech content to start')+'</span></div>';
  if(!top.length)h+='<div class="dim" style="margin-top:8px">Mobile reviews, comparisons, AI tools aur website reviews yahan trend karenge.</div>';
- top.forEach(function(v){var score=n(v.views)+n(v.likes)*3+n(v.cc)*4;var st=score>400000?'SUPER VIRAL':score>100000?'VIRAL':score>25000?'TRENDING':score>5000?'GOOD':'NORMAL';h+='<div class="ctTrend"><span>'+E(v.title||'Tech Video')+'</span><b>'+st+'</b><small>'+fmt(v.views||0)+' views • +'+fmt(v.subsGained||0)+' subs</small></div>';});h+='</div>';
+ top.forEach(function(v){var score=n(v.views)+n(v.likes)*3+n(v.cc)*4;var st=score>1500000?'SUPER DUPER VIRAL':score>400000?'SUPER VIRAL':score>100000?'VIRAL':score>25000?'TRENDING':score>5000?'GOOD':'NORMAL';h+='<div class="ctTrend"><span>'+E(v.title||'Tech Video')+'</span><b>'+st+'</b><small>'+fmt(v.views||0)+' views • +'+fmt(v.subsGained||0)+' subs</small></div>';});h+='</div>';
  h+='<div class="ctTechPanel"><b>💡 Recommendations</b>'; if(!top.length)h+='<div class="ctRec">Start with a Mobile Review, Phone Comparison or Website Review.</div>'; else {var best=top[0];h+='<div class="ctRec">“'+E(best.title||'Your Tech video')+'” is your current top Tech content. Next try a comparison or follow-up test.</div><div class="ctRec">Tech polls aur questions se engagement build karo.</div><div class="ctRec">Battery + Camera + Gaming tests ko ek detailed review mein combine karo.</div>';} h+='</div>';
  h+='<div class="ctTechPanel"><b>📊 Tech Reviews & Tools</b>'; if(!lib.length)h+='<div class="dim" style="margin-top:8px">Abhi koi review tool result saved nahi.</div>'; lib.slice().reverse().slice(0,8).forEach(function(x){h+='<div class="ctLibrary"><div><b>'+E(x.title)+'</b><div class="dim">'+E(x.type)+' • '+(x.rating?Number(x.rating).toFixed(1)+'/10':'No rating')+'</div></div><button class="ctTechBtn" data-tech-publish="'+E(x.id)+'">Publish</button></div>';}); h+='</div>';
  h+='<div class="ctTechPanel"><b>📊 Live Tech Polls</b>'; (t.polls||[]).slice().reverse().slice(0,4).forEach(function(p){var total=(p.votes||[]).reduce(function(s,v){return s+n(v);},0);h+='<div class="ctPoll"><b>'+E(p.q)+'</b><div class="dim">'+fmt(total)+' simulated votes</div>';(p.options||[]).forEach(function(o,i){var pct=total?Math.round(n((p.votes||[])[i])/total*100):0;h+='<div class="ctPollOpt"><span>'+E(o)+'</span><b>'+pct+'%</b></div><div class="ctBar"><i style="width:'+pct+'%"></i></div>';});h+='</div>';}); if(!(t.polls||[]).length)h+='<div class="dim">No Tech polls yet.</div>'; h+='</div>';
