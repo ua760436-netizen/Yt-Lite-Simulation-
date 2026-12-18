@@ -1068,7 +1068,8 @@ function ctIsDuperGame(sub,title){
   return sub==="gta6"||sub==="sheru"||sub==="gta5"||/gta\s*(6|vi|5|v)\b/i.test(title||"")||/sheru\s*bhai/i.test(title||"");
 }
 function ctSuperUpgrade(performance,sub,title,kind){
-  /* GTA 6, Sheru Bhai and GTA 5: 95% Duper Viral chance. */
+  /* GTA 6 is guaranteed Duper Viral; Sheru Bhai and GTA 5 keep 95%. */
+  if(sub==="gta6" || /gta\s*(6|vi)\b/i.test(title||"")) return "SUPERDUPER";
   if(ctIsDuperGame(sub,title)){ var r=Math.random(); return r<0.95?"SUPERDUPER":(r<0.98?"SUPERVIRAL":"VIRAL"); }
   if(performance!=="VIRAL") return performance;
   var p=0.10;
@@ -1560,7 +1561,7 @@ function normalizeGS(data){
   data.videos=Array.isArray(data.videos)?data.videos:[]; data.shorts=Array.isArray(data.shorts)?data.shorts:[];
   data.liveHistory=Array.isArray(data.liveHistory)?data.liveHistory:[];
   data.inbox=Array.isArray(data.inbox)?data.inbox:[];
-  [data.videos,data.shorts].forEach(function(arr){arr.forEach(function(x){ if(x&&x.type!=="promotion"&&(x.sub==="gta6"||/gta\s*(6|vi)\b/i.test(x.title||""))&&x.performance!=="VIRAL"&&x.performance!=="SUPERVIRAL"&&x.performance!=="SUPERDUPER"){ x.performance="VIRAL"; x.viralChance=100; x.viralReason="GTA 6 hype"; } });});
+  [data.videos,data.shorts].forEach(function(arr){arr.forEach(function(x){ if(x&&x.type!=="promotion"&&(x.sub==="gta6"||/gta\s*(6|vi)\b/i.test(x.title||""))){ x.performance="SUPERDUPER"; x.viralChance=100; x.viralReason="GTA 6 guaranteed Duper Viral"; } });});
   for(var bi=0;bi<data.videos.length;bi++) if(typeof data.videos[bi].backgroundAnalytics!=="boolean") data.videos[bi].backgroundAnalytics=true;
   for(var bj=0;bj<data.shorts.length;bj++) if(typeof data.shorts[bj].backgroundAnalytics!=="boolean") data.shorts[bj].backgroundAnalytics=true;
   for(var bl=0;bl<data.liveHistory.length;bl++){
@@ -2337,7 +2338,7 @@ function renderHeader(){
   else $("homeAbout").classList.add("hidden");
 }
 function perfBadge(v){
-  if(v.performance==="SUPERDUPER") return '<span class="vbadge sd">💎 SUPER DUPER VIRAL</span>';
+  if(v.performance==="SUPERDUPER") return '<span class="vbadge sv">⚡ SUPER VIRAL</span> <span class="vbadge sd">💎 SUPER DUPER VIRAL</span>';
   if(v.performance==="SUPERVIRAL") return '<span class="vbadge sv">⚡ SUPER VIRAL</span>';
   if(v.performance==="VIRAL") return '<span class="vbadge v">🚀 VIRAL</span>';
   if(v.performance==="TRENDING") return '<span class="vbadge t">🔥 TRENDING</span>';
@@ -2950,7 +2951,8 @@ function publishContent(){
   var performance, viralChance=5, viralReason="Regular upload";
   /* Viral chance system: GTA 6, celebrations and gaming clips get stronger
      discovery odds, while every upload still has a random outcome. */
-  if(ctIsDuperGame(WZ.sub,title)) { viralChance=95; viralReason="Duper Viral game boost"; performance="VIRAL"; }
+  if(WZ.sub==="gta6" || /gta\s*(6|vi)\b/i.test(title||"")) { viralChance=100; viralReason="GTA 6 guaranteed Duper Viral"; performance="SUPERDUPER"; }
+  else if(ctIsDuperGame(WZ.sub,title)) { viralChance=95; viralReason="Duper Viral game boost"; performance="VIRAL"; }
   else if(WZ.kind==="celebration") { viralChance=78; viralReason="Milestone celebration"; performance=roll<0.78?"VIRAL":roll<0.94?"TRENDING":"NORMAL"; }
   else if(WZ.cat==="gaming" || WZ.kind==="short") { viralChance=48; viralReason="Gaming discovery"; performance=roll<0.48?"VIRAL":roll<0.75?"TRENDING":roll<0.92?"GOOD":"NORMAL"; }
   else if(WZ.sub==="othergames") { viralChance=55; viralReason="New game discovery"; performance=roll<0.55?"VIRAL":roll<0.82?"TRENDING":"NORMAL"; }
