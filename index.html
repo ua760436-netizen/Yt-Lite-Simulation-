@@ -569,6 +569,19 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge,body.inInbox #ctCloudToo
       <div id="vidList"></div>
     </section>
 
+    <!-- COMMUNITY -->
+    <section class="page" id="pg-community">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+        <div><div class="sec-t" style="font-size:20px;margin:0">💬 COMMUNITY</div><div class="dim" style="font-size:12px;margin-top:4px">Connect with your subscribers through posts and polls.</div></div>
+        <button class="btn btn-red" data-act="wz-post" style="padding:10px 13px;white-space:nowrap">＋ Create post</button>
+      </div>
+      <div class="card" style="padding:12px;margin-bottom:14px;background:var(--card2)">
+        <div style="font-weight:800;font-size:13px">📢 Your channel community</div>
+        <div class="dim" style="font-size:11px;margin-top:4px">Share updates, images and polls. Viewers can like and comment on your posts.</div>
+      </div>
+      <div id="communityFeed"></div>
+    </section>
+
     <!-- TRENDING -->
     <section class="page" id="pg-trending">
       <div class="sec-t" style="margin-bottom:14px">🔥 TRENDING <small>on CreatorTube</small></div>
@@ -751,6 +764,7 @@ body.inLive #ctCloudTools,body.inLive #ctCloudSyncBadge,body.inInbox #ctCloudToo
   <nav id="bottomNav">
     <button class="nbtn on" data-act="nav" data-page="home"><span class="ic">🏠</span>Home</button>
     <button class="nbtn" data-act="nav" data-page="videos"><span class="ic">🎥</span>Videos</button>
+    <button class="nbtn" data-act="nav" data-page="community"><span class="ic">💬</span>Community</button>
     <button class="createBtn" data-act="create-menu">＋</button>
     <button class="nbtn" data-act="nav" data-page="trending"><span class="ic">🔥</span>Trending</button>
     <button class="nbtn" data-act="nav" data-page="analytics"><span class="ic">📊</span>Analytics</button>
@@ -2744,6 +2758,7 @@ function showPage(p){
   for(var j=0;j<navs.length;j++) navs[j].classList.toggle("on",navs[j].getAttribute("data-page")===p);
   if(p==="home") renderHome();
   else if(p==="videos") renderVideosPage();
+  else if(p==="community") renderTabList("communityFeed","posts");
   else if(p==="trending") renderTrending();
   else if(p==="analytics") renderAnalyticsLive();
   else if(p==="money") renderMoneyLive();
@@ -3048,6 +3063,7 @@ function publishPost(){
   markDirty(); save();
   if(curPage==="home") renderHome();
   if(curPage==="videos") renderVideosPage();
+  if(curPage==="community") renderTabList("communityFeed","posts");
 }
 function renderPostComments(p){
   var el=$("pcw-"+p.id); if(!el) return;
