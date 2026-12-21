@@ -1079,11 +1079,12 @@ var CT_VIRAL_GAMES=[];
 POOLS.sheru={m:["bhai Sheru Bhai ka game dekh ke maza aa gaya 🦁", "safed sher ka swag alag hi level ka hai", "Skorax ne kamaal game banaya hai", "ye game offline bhi chal jata hai, best hai", "phone se car bulane wala idea OP hai 😂", "mahal tak pohanchne ka safar mast tha", "Sheru ka suit dekh ke dil khush ho gaya", "next mission ki video jaldi lao bhai", "ye Sheru Bhai trend poora viral hai 🔥", "bhai game ka link description mein daalo", "open world bohat bara hai, explore karne mein maza aata hai", "richest lion banne ke liye kitne mission hain?", "bhai outfits ki list bhi dikhao", "Sheru ki voice bohat zabardast hai", "bhai gold wali car kahan se milti hai?", "ye game GTA jaisa lagta hai lekin desi swag ke saath 😎", "ek number gameplay tha, subscribe kar diya", "baki games chor ke Sheru Bhai khelna shuru kar diya 😂", "aise hi aur Sheru Bhai videos lao", "Sheru Bhai ke saath sab ka din ban gaya ❤️"],s:["Sheru Bhai ki entry", "safed sher ka white-gold suit", "Sheru ka swag", "jungle se mahal tak ki kahani", "gold wali car", "in-game phone se car bulana", "outfit change wala part", "island ka open world", "richest lion banne wala mission", "Sheru ke desi Bhai dialogues", "game ka offline mode", "Sheru ki driving"],r:CT_GAME_R};
 /* SUPER VIRAL: a rare jump above VIRAL. Only an upload that already rolled VIRAL can become SUPER VIRAL. */
 function ctIsDuperGame(sub,title){
-  return sub==="gta6"||sub==="sheru"||sub==="gta5"||/gta\s*(6|vi|5|v)\b/i.test(title||"")||/sheru\s*bhai/i.test(title||"");
+  return sub==="gta6"||sub==="sheru"||sub==="gta5"||sub==="cod_mw4"||/call\s*of\s*duty|\bcod\b/i.test(title||"")||/gta\s*(6|vi|5|v)\b/i.test(title||"")||/sheru\s*bhai/i.test(title||"");
 }
 function ctSuperUpgrade(performance,sub,title,kind){
   /* GTA 6 is guaranteed Duper Viral; Sheru Bhai and GTA 5 keep 95%. */
   if(sub==="gta6" || /gta\s*(6|vi)\b/i.test(title||"")) return "SUPERDUPER";
+  if(sub==="cod_mw4" || /call\s*of\s*duty|\bcod\b/i.test(title||"")){ return Math.random()<0.98?"SUPERDUPER":"VIRAL"; }
   if(ctIsDuperGame(sub,title)){ var r=Math.random(); return r<0.95?"SUPERDUPER":(r<0.98?"SUPERVIRAL":"VIRAL"); }
   if(performance!=="VIRAL") return performance;
   var p=0.10;
@@ -2967,6 +2968,7 @@ function publishContent(){
   /* Viral chance system: GTA 6, celebrations and gaming clips get stronger
      discovery odds, while every upload still has a random outcome. */
   if(WZ.sub==="gta6" || /gta\s*(6|vi)\b/i.test(title||"")) { viralChance=100; viralReason="GTA 6 guaranteed Duper Viral"; performance="SUPERDUPER"; }
+  else if(WZ.sub==="cod_mw4" || /call\s*of\s*duty|\bcod\b/i.test(title||"")) { viralChance=98; viralReason="Call of Duty 98% Super Duper Viral chance"; performance="VIRAL"; }
   else if(ctIsDuperGame(WZ.sub,title)) { viralChance=95; viralReason="Duper Viral game boost"; performance="VIRAL"; }
   else if(WZ.kind==="celebration") { viralChance=78; viralReason="Milestone celebration"; performance=roll<0.78?"VIRAL":roll<0.94?"TRENDING":"NORMAL"; }
   else if(WZ.cat==="gaming" || WZ.kind==="short") { viralChance=48; viralReason="Gaming discovery"; performance=roll<0.48?"VIRAL":roll<0.75?"TRENDING":roll<0.92?"GOOD":"NORMAL"; }
