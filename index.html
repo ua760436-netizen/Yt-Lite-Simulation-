@@ -1970,6 +1970,15 @@ function tickSubs(which,offline){
   if(!offline && Math.random()<0.22) notify("🎉","You gained +"+gain+" subscribers!");
   afterGrow(offline);
 }
+function postEngagementTargets(){
+  var subs=Math.max(0,Number(GS.subs)||0);
+  /* Community engagement scales with channel size: roughly 5–10% likes and 0.5–1% comments. */
+  return {likes:randInt(Math.max(20,Math.floor(subs*.05)),Math.max(20,Math.floor(subs*.10))),comments:randInt(Math.max(5,Math.floor(subs*.005)),Math.max(5,Math.floor(subs*.01)))};
+}
+function postTarget(p,key){
+  var t=postEngagementTargets();
+  return t[key];
+}
 function pickPost(){
   if(!GS.posts.length) return null;
   var now=Date.now(), total=0, ws=[];
@@ -1980,18 +1989,21 @@ function pickPost(){
 }
 function tickPostLikes(which,offline){
   var p=pickPost(); if(!p) return;
-  var amt=randInt(1,3)+(which?1:0);
-  var cap=Math.max(0,Math.floor(Math.max(5,GS.subs+10)*0.35)-p.likes);
-  amt=Math.min(amt,cap); if(amt<=0) return;
-  p.likes+=amt; GS.likes+=amt; bump("l",amt); markDirty();
+  var target=postTarget(p,"likes"), remaining=Math.max(0,target-(Number(p.likes)||0));
+  if(remaining<=0) return;
+  var amt=Math.max(1,Math.ceil(remaining*(which?.025:.035)));
+  amt=Math.min(amt,remaining);
+  p.likes=(Number(p.likes)||0)+amt; GS.likes+=amt; bump("l",amt); markDirty();
   if(!offline && Math.random()<0.04) notify("👍","Someone liked your post!");
 }
 function tickPostComments(which,offline){
   var p=pickPost(); if(!p) return;
   p.comments=p.comments||[];
-  var user=pick(ALL_USERS);
-  p.comments.push({id:uid(),user:user,text:pick(POST_POOL),likes:randInt(0,4),likedByMe:false,t:Date.now(),replies:[]});
-  p.cc=(p.cc||0)+1; GS.comments++; bump("c",1); markDirty();
+  var target=postTarget(p,"comments"), current=Math.max(Number(p.cc)||0,p.comments.length);
+  if(current>=target) return;
+  var amt=Math.min(target-current,Math.max(1,Math.ceil((target-current)*(which?.06:.08))));
+  for(var i=0;i<amt;i++) p.comments.push({id:uid(),user:pick(ALL_USERS),text:pick(POST_POOL),likes:randInt(0,4),likedByMe:false,t:Date.now()-i*1000,replies:[]});
+  p.cc=current+amt; GS.comments+=amt; bump("c",amt); markDirty();
   if(!offline && Math.random()<0.06) notify("💬","New comment on your post!");
 }
 function tickPolls(which,offline){
@@ -2499,11 +2511,15 @@ function ensurePostEngagement(){
     var p=GS.posts[i]; p.comments=Array.isArray(p.comments)?p.comments:[];
     if(p.cc==null) p.cc=p.comments.length;
     if(p.likes==null) p.likes=0;
-    if(p.comments.length<3){
-      var need=Math.min(3-p.comments.length,3);
-      for(var j=0;j<need;j++) p.comments.push({id:uid(),user:pick(ALL_USERS),text:pick(POST_POOL),likes:randInt(0,4),likedByMe:false,t:Date.now()-randInt(1,20)*60000,replies:[]});
-      p.cc=p.comments.length;
-    }
+    var targets=postEngagementTargets();
+    var likeTarget=targets.likes, commentTarget=targets.comments;
+    if(p.likes<likeTarget){ var addLikes=likeTarget-p.likes; p.likes+=addLikes; GS.likes+=addLikes; bump("l",addLikes); }
+    var current=Math.max(Number(p.cc)||0,p.comments.length);
+    if(current<commentTarget){
+      var need=commentTarget-current;
+      for(var j=0;j<need;j++) p.comments.push({id:uid(),user:pick(ALL_USERS),text:pick(POST_POOL),likes:randInt(0,4),likedByMe:false,t:Date.now()-randInt(1,120)*60000,replies:[]});
+      p.cc=commentTarget; GS.comments+=need; bump("c",need);
+    }else p.cc=current;
   }
 }
 function backgroundLiveCount(){
@@ -3051,9 +3067,12 @@ function publishPost(){
     poll={question:pq,options:[{text:po1,votes:0},{text:po2,votes:0}],votedByMe:null};
   }
   if(!text&&!pendingPostImg&&!poll){ toast("Write something first ✍️"); return; }
-  var p={id:uid(),text:text,img:pendingPostImg,poll:poll,createdAt:Date.now(),likes:0,likedByMe:false,comments:[],cc:0};
+  var targets=postEngagementTargets();
+  var seed= Math.max(3,Math.ceil(targets.comments*.35));
+  var initialLikes=Math.max(5,Math.ceil(targets.likes*.35));
+  var p={id:uid(),text:text,img:pendingPostImg,poll:poll,createdAt:Date.now(),likes:initialLikes,likedByMe:false,comments:[],cc:0};
   GS.posts.unshift(p);
-  var seed=randInt(3,6);
+  GS.likes+=initialLikes; bump("l",initialLikes);
   for(var i=0;i<seed;i++){
     p.comments.push({id:uid(),user:pick(ALL_USERS),text:pick(POST_POOL),likes:randInt(0,4),likedByMe:false,t:Date.now(),replies:[]});
   }
