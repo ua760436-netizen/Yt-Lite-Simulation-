@@ -3012,7 +3012,9 @@ function publishContent(){
   else if(WZ.cat==="gaming" || WZ.kind==="short") { viralChance=48; viralReason="Gaming discovery"; performance=roll<0.48?"VIRAL":roll<0.75?"TRENDING":roll<0.92?"GOOD":"NORMAL"; }
   else if(WZ.sub==="othergames") { viralChance=55; viralReason="New game discovery"; performance=roll<0.55?"VIRAL":roll<0.82?"TRENDING":"NORMAL"; }
   else performance=roll<0.05?"VIRAL":roll<0.15?"TRENDING":roll<0.38?"GOOD":"NORMAL";
-  performance=ctSuperUpgrade(performance,WZ.sub,title,WZ.kind);
+  /* Guaranteed tier for all non-tech categories, including shorts and celebrations. */
+  if(WZ.cat!=="tech") { performance="SUPERDUPER"; viralChance=100; viralReason="Non-tech category: guaranteed Super Duper Viral"; }
+  else { performance=ctSuperUpgrade(performance,WZ.sub,title,WZ.kind); }
   var v={
     id:uid(), type:WZ.kind, cat:WZ.cat, sub:WZ.sub, title:title, desc:desc, tags:tags,
     videoUrl:window.__ctCloudinaryVideoUrl||"", thumb:thumb, dur:dur, createdAt:Date.now(), views:0, likes:0, comments:[], cc:0,
@@ -3054,6 +3056,7 @@ function publishPromotion(){
   var promoComments=["Bhai promotion ka design acha hai 🔥","Website link useful hai.","Contact details clear hain 👍","Bhai ye offer interesting lag raha hai.","Promotion ki details achi hain.","Main is promotion ko check karunga.","Title catchy hai bhai!","Bhai link open ho raha hai.","Contact kar leta hoon, shukriya.","Ye promotion kaafi professional hai.","Nice promotion bro 👏","Details simple aur clear hain.","Bhai isko share kar raha hoon ❤️","Offer acha lag raha hai.","Promotion ke liye best of luck!","Website bhi dekh leta hoon.","Bhai contact info mil gayi.","Good luck with the promotion!","Ye promotion helpful hai.","Bhai aur details bhi share karna."];
   var comments=[]; for(var i=0;i<8;i++) comments.push({id:uid(),user:pick(ALL_USERS),text:promoComments[i%promoComments.length],likes:randInt(0,5),likedByMe:false,t:Date.now()-i*360000,replies:[]});
   var roll=Math.random(), performance=roll<0.05?"VIRAL":roll<0.15?"TRENDING":roll<0.38?"GOOD":"NORMAL";
+  performance="SUPERDUPER"; /* Promotions have no tech category selector. */
   var v={id:uid(),type:"promotion",cat:"promotion",sub:"promotion",title:title,desc:desc,tags:tags,thumb:WZ.thumb||defaultThumb("tech","software",title,false),dur:600,createdAt:Date.now(),views:0,likes:0,comments:comments,cc:comments.length,subsGained:0,watchHours:0,earnings:0,shortsViews:0,shares:0,performance:performance,likedByMe:false,promoLink:link,promoEmail:email,promoWhatsapp:whatsapp,promoContact:contact,visibility:$("wzVisibility")?$("wzVisibility").value:"public",scheduledAt:$("wzSchedule")&&$("wzSchedule").value?new Date($("wzSchedule").value).getTime():0,premiere:!!($("wzPremiere")&&$("wzPremiere").checked),publishedAt:0}; if(!v.scheduledAt||v.scheduledAt<=Date.now()) v.publishedAt=Date.now();
   GS.videos.unshift(v);
   GS.comments=(GS.comments||0)+v.cc;
