@@ -4570,18 +4570,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function openLB(){
     var modal=q('ctTop5Modal'), body=q('ctTop5Body'); if(!modal||!body)return;
     var base=[
-      ['MrBeast',515000000,'Global'],['T-Series',314000000,'India'],['Cocomelon - Nursery Rhymes',202000000,'Global'],['SET India',190000000,'India'],['Vlad and Niki',150000000,'Global'],
-      ['Stokes Twins',145000000,'Global'],['Kids Diana Show',138000000,'Global'],['KIMPRO',135000000,'South Korea'],['Like Nastya',133000000,'Global'],['Zee Music Company',123000000,'India'],
-      ['PewDiePie',110000000,'Sweden'],['WWE',108000000,'Global'],['Goldmines',106000000,'India'],['Sony SAB',102000000,'India'],['Alan’s Universe',95000000,'Global'],
-      ['BLACKPINK',96000000,'South Korea'],['ChuChu TV',97000000,'India'],['A4',90000000,'Global'],
+      ['MrBeast',515000000,'Global'],['T-Series',314000000,'Global'],['Cocomelon - Nursery Rhymes',202000000,'Global'],['SET India',190000000,'India'],['Vlad and Niki',150000000,'Global'],
+      ['Stokes Twins',145000000,'Global'],['Kids Diana Show',138000000,'Global'],['KIMPRO',135000000,'Global'],['Like Nastya',133000000,'Global'],['Zee Music Company',123000000,'Global'],
       ['Techno Gamerz',52900000,'Gaming'],['Ducky Bhai',10200000,'Pakistan'],['Rajab’s Family',9310000,'Pakistan']
     ];
     var mine=Number(window.GS&&GS.subs||0), myName=window.GS&&GS.channel&&GS.channel.name?GS.channel.name:'My Channel';
     var all=base.map(function(x){return {name:x[0],subs:x[1],tag:x[2],me:false}});
     all.push({name:myName,subs:mine,tag:'You',me:true});
     all.sort(function(a,b){return b.subs-a.subs});
-    var top=all.slice(0,20), myIndex=all.findIndex(function(x){return x.me});
-    body.innerHTML='<div style="font-size:12px;opacity:.7;margin-bottom:8px">Top 20 • Curated world & Asian creators, including gaming • Approximate counts (not live). Your rank is among these channels.</div>'+top.map(function(x,i){return '<div class="ctLBRow '+(x.me?'me':'')+'"><div class="ctLBRank">'+(i<3?['🥇','🥈','🥉'][i]:('#'+(i+1)))+'</div><div><div class="ctLBName">'+escTop(x.name)+(x.me?' ⭐':'')+'</div><div class="ctLBMeta">'+fmtTop(x.subs)+' subscribers • '+escTop(x.tag)+'</div></div><div class="ctLBBadge">'+(x.me?'YOU':'TOP')+'</div></div>'}).join('')+(myIndex>=20?'<div style="margin-top:12px;padding:10px;border:1px solid #ffffff12;border-radius:10px"><b>Your Rank: #'+(myIndex+1)+'</b> • '+fmtTop(mine)+' subscribers</div>':'');
+    var top=all.slice(0,10), myIndex=all.findIndex(function(x){return x.me});
+    body.innerHTML='<div style="font-size:12px;opacity:.7;margin-bottom:8px">Real-creator snapshot + aapka channel dynamic rank.</div>'+top.map(function(x,i){return '<div class="ctLBRow '+(x.me?'me':'')+'"><div class="ctLBRank">'+(i<3?['🥇','🥈','🥉'][i]:('#'+(i+1)))+'</div><div><div class="ctLBName">'+escTop(x.name)+(x.me?' ⭐':'')+'</div><div class="ctLBMeta">'+fmtTop(x.subs)+' subscribers • '+escTop(x.tag)+'</div></div><div class="ctLBBadge">'+(x.me?'YOU':'TOP')+'</div></div>'}).join('')+(myIndex>=10?'<div style="margin-top:12px;padding:10px;border:1px solid #ffffff12;border-radius:10px"><b>Your Rank: #'+(myIndex+1)+'</b> • '+fmtTop(mine)+' subscribers</div>':'');
     modal.classList.remove('hidden');modal.setAttribute('aria-hidden','false');
   }
   function closeLB(){var m=q('ctTop5Modal');if(m){m.classList.add('hidden');m.setAttribute('aria-hidden','true')}}
