@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CreatorTube Recovery</title>
+<style>body{font-family:sans-serif;background:#111;color:#eee;padding:16px;max-width:480px;margin:auto}input,button{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:8px;border:0;font-size:15px}button{background:#e0243f;color:#fff}.c{background:#222;border-radius:10px;padding:12px;margin:10px 0}</style></head><body>
+<h3>CreatorTube Recovery</h3>
+<p>Yeh sirf parhta hai. Cloud mein kuch badalta ya delete nahi karta.</p>
+<button id="g">Google se login</button>
+<input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password"><button id="l">Email se login</button>
+<p id="s"></p><div id="out"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:'AIzaSyABQ-7DR9ADj7vYmS9UuFVb7DUSmDzN-XE',authDomain:'yt-lite-simulation.firebaseapp.com',projectId:'yt-lite-simulation',appId:'1:198642786075:web:707b184391e59a5843fdbe'});
+var auth=firebase.auth(),db=firebase.firestore(),$=function(i){return document.getElementById(i)};
+function say(t){$('s').textContent=t}
+function fail(e){say('Error: '+(e.message||e))}
+$('g').onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(fail)};
+$('l').onclick=function(){auth.signInWithEmailAndPassword($('e').value.trim(),$('p').value).catch(fail)};
+function unpack(t){var o=JSON.parse(t);if(o&&o.__ctv===3)return JSON.parse(o.d.replace(/"@@IMG(\d+)@@"/g,function(m,n){var im=o.i[+n];return im===undefined?m:JSON.stringify(im)}));return o}
+function save(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function card(html,label,fn){var d=document.createElement('div');d.className='c';d.innerHTML=html;if(fn){var b=document.createElement('button');b.textContent=label;b.onclick=fn;d.appendChild(b)}$('out').appendChild(d)}
+function esc(s){return String(s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c]})}
+auth.onAuthStateChanged(function(u){
+ if(!u)return;
+ say('Cloud se data parh raha hai, intezar karein…');
+ db.collection('users').doc(u.uid).collection('creatorTube').get({source:'server'}).then(function(snap){
+  var groups={},items=[];
+  snap.forEach(function(doc){
+   var x=doc.data();items.push({id:doc.id,data:x});
+   var m=/^v(.+)_(\d+)$/.exec(doc.id);
+   if(m&&typeof x.data==='string')(groups[m[1]]=groups[m[1]]||[])[+m[2]]=x.data;
+   else if(doc.id==='main'&&typeof x.text==='string')groups[(x.clientTs||0)+'-main']=[x.text];
+  });
+  $('out').innerHTML='';
+  card('<b>Pehle yeh: poora raw backup</b><br>'+items.length+' documents','⬇ Raw backup download',function(){save('raw-all.json',JSON.stringify({app:'CreatorTube-raw',part:1,of:1,items:items}))});
+  Object.keys(groups).sort().reverse().forEach(function(rev){
+   var date=new Date(parseInt(rev,10)).toLocaleString(),p=null;
+   try{p=unpack(Array.from(groups[rev],function(c){if(c===undefined)throw 0;return c}).join(''))}catch(e){}
+   if(!p||!p.gs){card('<b>'+date+'</b><br>Adhura save ('+groups[rev].filter(Boolean).length+' tukre)');return}
+   var g=p.gs,subs=Number(g.subs)||0;
+   card('<b>'+date+'</b><br>'+esc(g.channel&&g.channel.name||'')+'<br><b>'+subs.toLocaleString('en-US')+' subscribers</b><br>Videos: '+(g.videos||[]).length+' • Shorts: '+(g.shorts||[]).length,'⬇ Yeh backup download',function(){save('backup-'+subs+'.json',JSON.stringify(p))});
+  });
+  say('Ho gaya. Neeche saare saves hain.');
+ }).catch(fail);
+});
+</script></body></html>
